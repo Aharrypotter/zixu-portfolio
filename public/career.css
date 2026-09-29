@@ -27,3 +27,5 @@
 .community-grid article{border-top:1px solid #d7dbe2;padding-top:20px}.community-grid small{font:10px/1.8 monospace;letter-spacing:.06em}
 .community-grid h3{font-size:17px;color:#202124;margin:12px 0}.community-grid p{font-size:14px;line-height:1.9;margin:0}.community-content>a{font-size:13px;color:#2855d9;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:680px){.community-grid{grid-template-columns:1fr;gap:20px}.community-note>summary{align-items:flex-start;flex-wrap:wrap;gap:4px 16px}.community-note{margin-top:28px}}
+
+.capability-links{list-style:none;padding:0;margin:22px 0;display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.7}.capability-links a{color:#3159a9;text-underline-offset:4px}.capability-links a:hover{text-decoration:underline}.experience-detail{margin-top:12px}.experience-detail summary{font-size:12px;color:#59616d;cursor:pointer;line-height:1.8}.experience-detail[open] summary{color:#2855d9}.experience-detail p{margin-top:10px}

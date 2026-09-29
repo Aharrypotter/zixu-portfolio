@@ -78,36 +78,83 @@
   document.querySelectorAll('.site-header nav a').forEach(a => {
     const url = new URL(a.href); if (path(url) === path(new URL(location.href)) && !url.hash) a.setAttribute('aria-current', 'page');
   });
-  const curtain = document.querySelector('.page-curtain');
-  const label = curtain?.querySelector('span');
-  const key = 'zixu-page-entry';
-  try {
-    const saved = JSON.parse(sessionStorage.getItem(key) || 'null'); sessionStorage.removeItem(key);
-    if (saved && Date.now() - saved.at < 5000 && saved.path === location.pathname && !reduced.matches) {
-      label.textContent = saved.label;
-      curtain.animate([{transform:'translateY(0)'},{transform:'translateY(-120%)'}], {duration:220,easing:'cubic-bezier(.7,0,.3,1)'});
-    }
-  } catch { /* Navigation works without session storage. */ }
-  let navigating = false;
+  // Navigation stays native; motion never delays following a link.
   document.addEventListener('click', event => {
     const a = event.target.closest('a[href]');
     if (!a || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || a.hasAttribute('download') || (a.target && a.target !== '_self')) return;
     const url = new URL(a.href, location.href);
-    if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) return;
-    if (path(url) === path(new URL(location.href)) || !(/\/$|\.html$/.test(url.pathname))) return;
-    if (english()) url.searchParams.set('lang','en');
-    if (reduced.matches || !curtain?.animate) { if (url.href !== a.href) { event.preventDefault(); location.assign(url.href); } return; }
-    event.preventDefault(); if (navigating) return; navigating = true;
-    const title = a.querySelector('h3')?.textContent || a.textContent.trim();
-    label.textContent = title.slice(0,55);
-    try { sessionStorage.setItem(key, JSON.stringify({at:Date.now(),path:url.pathname,label:label.textContent})); } catch {}
-    let done = false;
-    const go = () => { if(done)return; done = true; location.assign(url.href); };
-    const animation = curtain.animate([{transform:'translateY(120%)'},{transform:'translateY(0)'}], {duration:180,easing:'cubic-bezier(.7,0,.3,1)',fill:'forwards'});
-    animation.finished.then(go,go); setTimeout(go,300);
+    if (english() && url.origin === location.origin && /^https?:$/.test(url.protocol) && path(url) !== path(new URL(location.href)) && /\/$|\.html$/.test(url.pathname)) {
+      url.searchParams.set('lang', 'en');
+      event.preventDefault(); location.assign(url.href);
+    }
   });
-  window.addEventListener('pageshow', event => { if (event.persisted) { navigating = false; curtain?.getAnimations().forEach(a => a.cancel()); } });
+  // A user can reduce motion further; the OS preference always takes precedence.
+  let quiet = false;
+  try { quiet = localStorage.getItem('zixu-quiet-motion') === 'true'; } catch {}
+  const motionButton = document.createElement('button');
+  motionButton.type = 'button'; motionButton.className = 'motion-control';
+  document.querySelector('footer')?.append(motionButton);
+  const applyMotion = () => {
+    const off = quiet || reduced.matches;
+    root.dataset.motion = off ? 'reduced' : 'system';
+    motionButton.setAttribute('aria-pressed', String(off));
+    motionButton.disabled = reduced.matches;
+    motionButton.textContent = reduced.matches ? (english() ? 'Reduced motion · system' : '已减少动效 · 系统设置') : quiet ? (english() ? 'Reduced motion · on' : '减少动效 · 已开启') : (english() ? 'Reduce motion' : '减少动效');
+    if (off) document.getAnimations?.().forEach(animation => animation.cancel());
+  };
+  motionButton.addEventListener('click', () => {
+    quiet = !quiet;
+    try { localStorage.setItem('zixu-quiet-motion', String(quiet)); } catch {}
+    applyMotion();
+  });
+  reduced.addEventListener('change', applyMotion);
+  new MutationObserver(applyMotion).observe(root, {attributes:true, attributeFilter:['lang']});
+  applyMotion();
+
+  // Reading position follows the existing section links, including deep links.
+  const toc = document.querySelector('.toc');
+  if (toc) {
+    const entries = Array.from(toc.querySelectorAll('a[href^="#"]')).flatMap(link => {
+      let id; try { id = decodeURIComponent(link.hash.slice(1)); } catch { return []; }
+      const section = document.getElementById(id);
+      return section ? [{link, section}] : [];
+    });
+    if (entries.length) {
+      const status = document.createElement('p'); status.className = 'reading-position';
+      toc.prepend(status);
+      let pending = false;
+      const update = () => {
+        pending = false;
+        let current = 0;
+        entries.forEach((entry, i) => {
+          const offset = (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) + (parseFloat(getComputedStyle(entry.section).scrollMarginTop) || 0) + 24;
+          if (entry.section.getBoundingClientRect().top <= Math.max(140, offset)) current = i;
+        });
+        entries.forEach((entry, i) => {
+          if (i === current) entry.link.setAttribute('aria-current', 'location');
+          else entry.link.removeAttribute('aria-current');
+        });
+        status.textContent = english() ? `Section ${current + 1} / ${entries.length}` : `正在阅读 ${current + 1} / ${entries.length}`;
+      };
+      const schedule = () => { if (!pending) { pending = true; requestAnimationFrame(update); } };
+      entries.forEach(({link, section}) => link.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+        section.scrollIntoView({behavior: root.dataset.motion === 'reduced' ? 'instant' : 'smooth', block:'start'});
+        const heading = section.querySelector('h2, h3') || section;
+        heading.setAttribute('tabindex', '-1');
+        heading.focus({preventScroll:true});
+        schedule();
+      }));
+      window.addEventListener('scroll', schedule, {passive:true});
+      window.addEventListener('resize', schedule);
+      window.addEventListener('pageshow', schedule);
+      new MutationObserver(schedule).observe(root, {attributes:true, attributeFilter:['lang']});
+      update();
+    }
+  }
   root.classList.add('editorial-ready');
 })();
 
-function revealPortfolioHash(){const id=decodeURIComponent(location.hash.slice(1));if(!id)return;const el=document.getElementById(id);if(!el)return;let parent=el.parentElement;let opened=false;while(parent){if(parent.tagName==='DETAILS'&&!parent.open){parent.open=true;opened=true;}parent=parent.parentElement;}if(opened)el.scrollIntoView();}window.addEventListener('hashchange',revealPortfolioHash);revealPortfolioHash();
+function revealPortfolioHash(){let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}if(!id)return;const el=document.getElementById(id);if(!el)return;let parent=el.parentElement;let opened=false;while(parent){if(parent.tagName==='DETAILS'&&!parent.open){parent.open=true;opened=true;}parent=parent.parentElement;}if(opened)el.scrollIntoView();}window.addEventListener('hashchange',revealPortfolioHash);revealPortfolioHash();
