@@ -34,7 +34,7 @@ const tr = values=>values[language==='zh'?0:1];
 const params = new URLSearchParams(location.search);
 let category=categories.some(c=>c[0]===params.get('category'))?params.get('category'):'all';
 let resourceType=resourceTypes.some(c=>c[0]===params.get('resource'))?params.get('resource'):'all';
-if(params.get('lang')==='en')language='en';
+if(['en','zh'].includes(params.get('lang')))language=params.get('lang');
 const matches=p=>category==='all'||p.categories.includes(category);
 const typeLabel=type=>resourceTypes.find(t=>t[0]===type)[language==='zh'?1:2];
 function externalLink(r){

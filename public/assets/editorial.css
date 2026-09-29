@@ -13,3 +13,7 @@ html[data-motion="reduced"]{scroll-behavior:auto!important}
 html[data-motion="reduced"] *,html[data-motion="reduced"] *::before,html[data-motion="reduced"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 @media(prefers-reduced-motion:reduce){html,html *,html *::before,html *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:800px){.reading-position{width:100%;margin-bottom:8px}}
+/* A readable bilingual switch, with the current language emphasized. */
+#language{min-width:84px;white-space:nowrap;font-size:13px;letter-spacing:0;padding:8px 10px}
+#language span{opacity:.6}#language .is-current{opacity:1;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+html[lang="en"] .article-hero h1,html[lang="en"] .series-hero h1{overflow-wrap:break-word}

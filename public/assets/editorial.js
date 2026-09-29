@@ -42,7 +42,7 @@
   }));
   const legacyLanguage = document.querySelector('.career-home, #work-list, #pr-results');
   if (!legacyLanguage) {
-    root.lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh-CN';
+    root.lang = (globalThis.PortfolioLanguage?.initial || new URLSearchParams(location.search).get('lang')) === 'en' ? 'en' : 'zh-CN';
     const button = document.querySelector('#language');
     const apply = () => {
       translate(document);

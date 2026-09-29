@@ -7,7 +7,7 @@ if(typeof module!=='undefined')module.exports={filterPRs};
 if(typeof document!=='undefined'){
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const initial=new URLSearchParams(location.search);
-let lang=initial.get('lang')==='en'?'en':'zh',data=null,page=1;
+let lang=globalThis.PortfolioLanguage?.initial||(initial.get('lang')==='en'?'en':'zh'),data=null,page=1;
 const state={query:initial.get('q')||'',repo:initial.get('repo')||'all',status:['active','all','merged','open','draft','closed'].includes(initial.get('status'))?initial.get('status'):'active',sort:initial.get('sort')==='created'?'created':'updated'};
 const labels={active:['默认（隐藏未合并关闭）','Default (hide closed unmerged)'],all:['全部状态','All statuses'],merged:['已合并','Merged'],open:['开放中','Open'],draft:['草稿','Draft'],closed:['未合并关闭','Closed unmerged']};
 const tr=(zh,en)=>lang==='zh'?zh:en;

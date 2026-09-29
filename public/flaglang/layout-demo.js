@@ -28,8 +28,9 @@
     const offset = address(selected, mode.value);
     buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === selected)));
     slots.forEach((slot, i) => { slot.className = i === offset ? 'active' : ''; });
-    result.textContent = `逻辑坐标 (${Math.floor(selected / 4)}, ${selected % 4}) → 物理位置 ${offset}（元素偏移）`;
+    result.textContent = document.documentElement.lang === 'en' ? `Logical coordinate (${Math.floor(selected / 4)}, ${selected % 4}) → Physical position ${offset} (element offset)` : `逻辑坐标 (${Math.floor(selected / 4)}, ${selected % 4}) → 物理位置 ${offset}（元素偏移）`;
   }
   mode.addEventListener('change', render);
+  new MutationObserver(render).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
   render();
 })();
