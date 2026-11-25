@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff"><meta name="description" content="BW1000 vs BW1101 · 海光型号对比，设备结构与性能参数。">
+<title>BW1000 vs BW1101 · 海光型号对比 · zixu</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../source.css?v=20261125-2">
+<link rel="stylesheet" href="../hardware.css?v=20261125-12">
+<script defer src="../hardware.js?v=20261125-4"></script></head>
+<body><a class="skip-link" href="#hardware-main">跳至正文</a>
+<header class="portfolio-nav"><a class="portfolio-brand" href="../../index.html">zixu <span>/ SYSTEMS ENGINEER</span></a>
+<nav aria-label="个人网站导航"><a href="../../work/index.html">项目成果</a><a href="../../writing/index.html">技术文章</a><a href="../index.html">硬件架构</a><a href="../../index.html#about">关于</a><a href="../../index.html#contact">联系</a></nav>
+<button type="button" class="theme" id="theme" aria-label="切换为深色主题">LIGHT</button></header>
+<main class="wrap" id="hardware-main"><div class="reader-nav"><nav class="crumbs" aria-label="当前位置">
+<a href="../index.html">硬件架构</a><span><a href="./index.html">海光</a></span><span aria-current="page">型号对比</span>
+</nav><nav class="model-switch" aria-label="海光型号">
+<a href="../Hygon-BW1000/index.html">BW1000</a><a href="../Hygon-BW1101/index.html">BW1101</a><span aria-current="page">型号对比</span>
+</nav></div>
+<article class="hygon-compare" aria-labelledby="hygon-compare-title">
+<header class="hygon-hero"><span class="pkicker">HYGON DCU / 型号对比</span>
+<h1 id="hygon-compare-title">BW1000 vs BW1101</h1>
+<p class="plede">两款卡都采用 Wave64 和 4 SIMD / CU。BW1101 的活动 CU 从 80 个减至 64 个，可见 HBM 从 65,520 MiB 增至 147,440 MiB，已验证原生 FP8 矩阵运算。</p>
+<nav class="jump" aria-label="本页目录"><a href="#architecture">硬件结构</a><a href="#precision">精度与算力</a><a href="#validation">待验证项</a></nav></header>
+<section id="architecture" class="sec hygon-section" aria-labelledby="architecture-title">
+<h2 id="architecture-title">硬件结构</h2>
+<div class="se-pair"><section class="se-card">
+<div class="se-heading"><h3><a href="../Hygon-BW1000/index.html#m4-cu">BW1000</a></h3><span>gfx936</span></div>
+<p><strong>80 CU</strong><span>8 SE × 10 个活动 CU</span></p>
+<div class="se-grid" aria-hidden="true"><div class="se-tile"><span>SE 0</span><div class="se-cus" style="--cu-columns:5"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="se-tile"><span>SE 1</span><div class="se-cus" style="--cu-columns:5"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="se-tile"><span>SE 2</span><div class="se-cus" style="--cu-columns:5"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="se-tile"><span>SE 3</span><div class="se-cus" style="--cu-columns:5"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="se-tile"><span>SE 4</span><div class="se-cus" style="--cu-columns:5"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="se-tile"><span>SE 5</span><div class="se-cus" style="--cu-columns:5"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="se-tile"><span>SE 6</span><div class="se-cus" style="--cu-columns:5"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="se-tile"><span>SE 7</span><div class="se-cus" style="--cu-columns:5"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></section><section class="se-card">
+<div class="se-heading"><h3><a href="../Hygon-BW1101/index.html#cu">BW1101</a></h3><span>gfx938</span></div>
+<p><strong>64 CU</strong><span>8 SE × 8 个活动 CU</span></p>
+<div class="se-grid" aria-hidden="true"><div class="se-tile"><span>SE 0</span><div class="se-cus" style="--cu-columns:4"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="se-tile"><span>SE 1</span><div class="se-cus" style="--cu-columns:4"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="se-tile"><span>SE 2</span><div class="se-cus" style="--cu-columns:4"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="se-tile"><span>SE 3</span><div class="se-cus" style="--cu-columns:4"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="se-tile"><span>SE 4</span><div class="se-cus" style="--cu-columns:4"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="se-tile"><span>SE 5</span><div class="se-cus" style="--cu-columns:4"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="se-tile"><span>SE 6</span><div class="se-cus" style="--cu-columns:4"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="se-tile"><span>SE 7</span><div class="se-cus" style="--cu-columns:4"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></section></div>
+<p class="hygon-note">每个小格代表一个活动 CU。分组为逻辑计数，不代表芯片上的物理位置。</p>
+<table class="hygon-table" aria-label="结构">
+<thead><tr><th scope="col">结构</th><th scope="col">BW1000</th><th scope="col">BW1101</th></tr></thead>
+<tbody><tr><th scope="row">ISA 目标</th><td>gfx936</td><td>gfx938</td></tr><tr><th scope="row">CU / SIMD</th><td>80 CU · 4 SIMD / CU</td><td>64 CU · 4 SIMD / CU</td></tr><tr><th scope="row">Wave</th><td>Wave64</td><td>Wave64</td></tr><tr><th scope="row">VGPR</th><td>每 CU 768 KiB<small>按原页的寄存器个数换算</small></td><td>物理容量待确认<small>HIP 的 regsPerBlock 不是每 CU 容量</small></td></tr><tr><th scope="row">LDS / L1 / L2</th><td>64 KiB / CU · 32 KB · 8 MB</td><td>64 KiB / CU · 32 KiB · 8 MiB</td></tr><tr><th scope="row">HBM 可见容量</th><td>65,520 MiB</td><td>147,440 MiB</td></tr><tr><th scope="row">片外互连</th><td>HSW · PCIe Gen5 ×16<small>每卡 7 条 HSW 链路</small></td><td>HSW · PCIe 32 GT/s ×16<small>每卡 7 条 HSW 链路</small></td></tr></tbody></table>
+<p class="hygon-note">BW1000 的 L1/L2 容量单位沿用原页。查看<a href="../Hygon-BW1000/index.html#m4-memory">BW1000 访存路径</a>或<a href="../Hygon-BW1101/index.html#memory">BW1101 访存路径</a>。</p>
+<h3>矩阵操作数如何搬运</h3>
+<table class="hygon-table" aria-label="矩阵搬运">
+<thead><tr><th scope="col">矩阵搬运</th><th scope="col">BW1000</th><th scope="col">BW1101</th></tr></thead>
+<tbody><tr><th scope="row">Global → LDS</th><td>汇编接受<small>matrix_load_b8 / b16 带 lds 修饰，未验证独立执行</small></td><td>在编译产物中观察到<small>部分 FP8 prefill 使用 matrix_load_64x16_b8 … lds</small></td></tr><tr><th scope="row">LDS 矩阵格式读</th><td>汇编接受部分 ds_read_m*<small>原页测试的 Triton 路径未生成</small></td><td>Triton BF16 生成<small>ds_read_m32x16_b16，对应测试结果通过</small></td></tr></tbody></table>
+<p class="hygon-note">指令存在或出现在编译产物中，不能据此确认独立搬运引擎的数量。查看
+<a href="../Hygon-BW1000/index.html#m4-cu">BW1000 CU 图</a>或<a href="../Hygon-BW1101/index.html#cu">BW1101 CU 图</a>。</p>
+</section>
+<section id="precision" class="sec hygon-section" aria-labelledby="precision-title">
+<h2 id="precision-title">原生矩阵精度</h2>
+<p>这里对比 <code>v_mmac</code> 的输入精度。K 表示 16×16×K 指令块沿归约维的长度。</p>
+<table class="hygon-table" aria-label="输入精度">
+<thead><tr><th scope="col">输入精度</th><th scope="col">BW1000</th><th scope="col">BW1101</th></tr></thead>
+<tbody><tr class="hygon-focus"><th scope="row">FP8</th><td>未验证原生执行<small>gfx936 汇编拒绝所测 FP8 MMAC</small></td><td>原生执行已验证<small>K = 32 · gfx938 汇编通过</small></td></tr><tr><th scope="row">BF16</th><td>原生实测<small>K = 16</small></td><td>原生执行验证<small>K = 16</small></td></tr><tr><th scope="row">FP16</th><td>原生实测<small>K = 16</small></td><td>原生执行验证<small>K = 16</small></td></tr><tr><th scope="row">TF32</th><td>原生实测<small>K = 8</small></td><td>原生执行验证<small>K = 8</small></td></tr><tr><th scope="row">FP32</th><td>原生实测<small>K = 4 或 8</small></td><td>原生执行验证<small>已验证 K = 4</small></td></tr><tr><th scope="row">FP64</th><td>原生实测<small>K = 4</small></td><td>原生执行验证<small>K = 4</small></td></tr><tr><th scope="row">INT8</th><td>原生实测<small>K = 32</small></td><td>原生执行验证<small>K = 32</small></td></tr><tr><th scope="row">INT4</th><td>原生实测<small>K = 64</small></td><td>原生执行验证<small>K = 64</small></td></tr></tbody></table>
+<p class="hygon-note"><strong>2026-11-25 编译复核</strong>：同一编译器修订号下，BF16 对照在两目标均通过；所测 FP8 MMAC 在 gfx936 被拒、在 gfx938 通过。此次未运行设备 kernel。</p>
+<p class="hygon-note">BW1000 的 FP8 结论限于已测工具链。海光的 <a href="https://github.com/HYGON-AI/inference-cookbook-das/blob/main/docs/model-deployment/vllm/qwen3.5.md">Qwen3.5 部署说明</a>也把该版本的 FP8 配置列在 BW1100 平台。部署支持与原生指令能力分别判断。</p>
+<h3>已有实测吞吐</h3>
+<table class="hygon-table" aria-label="原生 MMAC">
+<thead><tr><th scope="col">原生 MMAC</th><th scope="col">BW1000</th><th scope="col">BW1101</th></tr></thead>
+<tbody><tr><th scope="row">FP8</th><td>—</td><td>616.2 TFLOPS</td></tr><tr><th scope="row">BF16</th><td>437 TFLOPS</td><td>274.1 TFLOPS</td></tr><tr><th scope="row">INT8</th><td>873 TOPS</td><td>601.5 TOPS</td></tr></tbody></table>
+<p class="hygon-note">两列来自不同环境的指令微基准。数值用于了解量级，不能当作同条件加速比，也不代表模型端到端性能。</p>
+<section class="bw-rating" id="bw1101-ratings" aria-labelledby="bw1101-ratings-title">
+<h4 id="bw1101-ratings-title">BW1101 标称算力与实测</h4>
+<p id="bw1101-ratings-note">标称值来自参考规格表，来源尚未独立核实。Boost 档频率与设备查询上限一致。</p>
+<table class="hygon-table" aria-labelledby="bw1101-ratings-title" aria-describedby="bw1101-ratings-note">
+<thead><tr><th scope="col">项目</th><th scope="col">基频标称<small>1.20 GHz</small></th>
+<th scope="col">Boost 标称<small>1.35 GHz</small></th><th scope="col">实测<small>原生指令</small></th></tr></thead>
+<tbody><tr><th scope="row">FP8 矩阵<small>TFLOPS</small></th><td>629</td><td>708</td><td class="rating-measured">616.2</td></tr><tr><th scope="row">INT8 矩阵<small>TOPS</small></th><td>629</td><td>708</td><td class="rating-measured">601.5</td></tr><tr><th scope="row">Matrix<small>TFLOPS · 精度未注明</small></th><td>315</td><td>354</td><td class="rating-measured">—</td></tr></tbody></table>
+<p><code>Matrix</code> 沿用原表字段，输入精度未注明，不能与 BF16 实测值配对。</p>
+</section>
+</section>
+<section id="validation" class="sec hygon-section" aria-labelledby="validation-title">
+<h2 id="validation-title">还有哪些结构待验证</h2>
+<dl class="hygon-open">
+<div><dt>VGPR 寄存器文件</dt><dd>BW1101 每 CU 的物理容量和分区仍待核对。线程分配上限和溢出记录不能单独回答这个问题。</dd></div>
+<div><dt>L1 / L2 Cache</dt><dd>两卡缺少同口径的命中延迟。BW1101 已观察到跨 CU 复用，物理分区和地址映射未确认。</dd></div>
+<div><dt>HBM</dt><dd>可见容量已查询。BW1101 的 HBM 代际、物理堆栈数量和控制器布局未确认。</dd></div>
+<div><dt>Matrix Load</dt><dd>两卡均有工具链线索。独立搬运的硬件执行、吞吐及与计算重叠仍需对照验证。</dd></div>
+</dl>
+</section>
+</article></main>
+<footer class="hardware-footer wrap"><span>© 2026 ZIXU WANG / HARDWARE REFERENCE<br>
+BW1000 数据参考 <a href="https://page.linspace.xyz/hardware">linspace</a> 的设备记录。BW1101 来自本站设备查询与实验。</span><a href="#hardware-main">回到正文 ↑</a></footer>
+</body></html>

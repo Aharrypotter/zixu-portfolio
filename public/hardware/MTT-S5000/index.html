@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff"><meta name="description" content="MTT S5000 · 硬件架构，设备结构与性能参数。">
+<title>MTT S5000 · 硬件架构 · zixu</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../source.css?v=20261125-2">
+<link rel="stylesheet" href="../hardware.css?v=20261125-12">
+<script defer src="../hardware.js?v=20261125-4"></script></head>
+<body><a class="skip-link" href="#hardware-main">跳至正文</a>
+<header class="portfolio-nav"><a class="portfolio-brand" href="../../index.html">zixu <span>/ SYSTEMS ENGINEER</span></a>
+<nav aria-label="个人网站导航"><a href="../../work/index.html">项目成果</a><a href="../../writing/index.html">技术文章</a><a href="../index.html">硬件架构</a><a href="../../index.html#about">关于</a><a href="../../index.html#contact">联系</a></nav>
+<button type="button" class="theme" id="theme" aria-label="切换为深色主题">LIGHT</button></header>
+<main class="wrap" id="hardware-main"><div class="reader-nav">
+<nav class="crumbs" aria-label="当前位置"><a href="../index.html">硬件架构</a><span>摩尔线程</span><span aria-current="page">MTT S5000</span></nav>
+<div class="reader-actions"><details class="device-switch"><summary>切换设备</summary>
+<nav aria-label="选择设备"><a href="../Hygon-BW1101/index.html">Hygon BW1101</a><a href="../H20-3e/index.html">H20-3e</a><a href="../PPU-ZW810E/index.html">PPU-ZW810E</a><span aria-current="page">MTT S5000</span><a href="../MetaX-C550/index.html">MetaX C550</a><a href="../Hygon-BW1000/index.html">Hygon BW1000</a><a href="../Ascend-910C/index.html">Ascend 910C</a></nav></details><a class="compare-link" href="../compare/index.html">七卡横向对比</a></div></div><section class="panel" id="view-m2" aria-labelledby="device-title" data-c="mtt"><div class="phead"><span class="pkicker">摩尔线程 · PH1</span><h1 id="device-title">MTT S5000</h1><p class="plede">MTT S5000 没有公开的架构资料，SM 内部结构与缓存的共用关系主要由微基准推断。</p></div><div class="legend"><span class="legend-l">数据标注</span><span class="tag t-m">实测</span><span class="tag t-q">查询</span><span class="tag t-a">架构</span><span class="tag t-s">SDK</span><span class="tag t-i">推断</span></div><div class="stats"><div class="stat"><span class="stat-k">计算单元</span><span class="stat-n"><span class="stat-v">60</span><span class="stat-u">SM</span></span></div><div class="stat"><span class="stat-k">BF16 矩阵</span><span class="stat-n"><span class="stat-v">458</span><span class="stat-u">TFLOPS</span></span></div><div class="stat"><span class="stat-k">INT8 矩阵</span><span class="stat-n"><span class="stat-v">918</span><span class="stat-u">TOPS</span></span></div><div class="stat"><span class="stat-k">FP32 向量</span><span class="stat-n"><span class="stat-v">27.4</span><span class="stat-u">TFLOPS</span></span></div><div class="stat"><span class="stat-k">copy 带宽</span><span class="stat-n"><span class="stat-v">1.39</span><span class="stat-u">TB/s</span></span></div><div class="stat"><span class="stat-k">显存</span><span class="stat-n"><span class="stat-v">81,920</span><span class="stat-u">MiB · GDDR6</span></span></div><div class="stat"><span class="stat-k">末级缓存</span><span class="stat-n"><span class="stat-v">60</span><span class="stat-u">MB</span></span></div><div class="stat"><span class="stat-k">功耗</span><span class="stat-n"><span class="stat-v">950</span><span class="stat-u">W</span></span></div></div><nav class="jump"><a href="#m2-chip">芯片结构</a><a href="#m2-sm">SM 内部</a><a href="#m2-limits">资源上限</a><a href="#m2-memory">存储层次</a><a href="#m2-compute">算力</a><a href="#m2-params">完整参数</a></nav><section class="sec" id="m2-chip"><h3 class="sub-h">芯片结构</h3><figure class="fig" data-fit="1" aria-label="MTT S5000 芯片结构：60 个 SM 的分布与片外连接"><figcaption class="fig-cap"><span class="fig-cap-t">60 个 SM 的分布与片外连接</span><span class="fig-cap-n">SDK 架构代号 PH1 · MUSA 计算能力 3.1 · SM 空载 1750 MHz · 功耗上限 950 W · 显存 GDDR6（Samsung）81,920 MiB</span></figcaption><div class="fig-plate" style="--fw:1100"><svg class="fig-svg" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 48 1100 900" font-family="Noto Sans SC, sans-serif">
+<polyline points="384.0,87.0 436.0,87.0" fill="none" stroke="var(--kf)" stroke-width="2.2"/>
+<polyline points="564.0,87.0 616.0,87.0" fill="none" stroke="var(--kf)" stroke-width="2.2"/>
+<polyline points="500.0,98.0 500.0,150.0" fill="none" stroke="var(--kf)" stroke-width="2.2"/>
+<rect x="100.0" y="70.0" width="290.0" height="34.0" rx="6" fill="var(--kx)" stroke="var(--kn)" stroke-width="1.2"/>
+<text x="245.0" y="90.4" font-size="12" fill="var(--ka)" text-anchor="middle">主机 CPU（2 个 NUMA 节点，各连 4 张 MTT）</text>
+<rect x="430.0" y="70.0" width="140.0" height="34.0" rx="6" fill="var(--ky)" stroke="var(--kf)" stroke-width="1.2"/>
+<text x="500.0" y="90.4" font-size="12" fill="var(--ka)" text-anchor="middle">PCIe 交换机</text>
+<rect x="610.0" y="70.0" width="290.0" height="34.0" rx="6" fill="var(--kx)" stroke="var(--kn)" stroke-width="1.2"/>
+<text x="755.0" y="90.4" font-size="12" fill="var(--ka)" text-anchor="middle">网卡（每 1 张 MTT 一块，共用 PCIe 交换机）</text>
+<text x="510.0" y="123.0" font-size="11.5" fill="var(--kb)" text-anchor="start">PCIe Gen5 ×16 · 实测 主机→GPU 57 GB/s，GPU→主机 56 GB/s</text>
+<rect x="20.0" y="132.0" width="1060.0" height="618.0" rx="16" fill="var(--kC)" stroke="var(--kb)" stroke-width="1.4"/>
+<rect x="40.0" y="144.0" width="290.0" height="32.0" rx="6" fill="var(--kx)" stroke="var(--kn)" stroke-width="1.2"/>
+<text x="185.0" y="163.4" font-size="12" fill="var(--ka)" text-anchor="middle">复制引擎 ×1（异步拷贝）</text>
+<rect x="345.0" y="144.0" width="270.0" height="32.0" rx="6" fill="var(--ky)" stroke="var(--kf)" stroke-width="1.2"/>
+<text x="480.0" y="163.4" font-size="12" fill="var(--ka)" text-anchor="middle">PCIe 主机接口</text>
+<rect x="630.0" y="144.0" width="430.0" height="32.0" rx="6" fill="var(--kx)" stroke="var(--kn)" stroke-width="1.2"/>
+<text x="845.0" y="163.4" font-size="12" fill="var(--ka)" text-anchor="middle">调度器：cluster 的 CTA 落在同一 SM 组内（cluster ≤ 6）</text>
+<rect x="30.0" y="188.0" width="245.0" height="194.0" rx="8" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<text x="152.5" y="204.0" font-size="11.5" font-weight="bold" fill="var(--ka)" text-anchor="middle">SM 组 0：SM 0–7（8 个）</text>
+<rect x="38.0" y="212.0" width="112.0" height="62.0" rx="5" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<rect x="42.0" y="216.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="67.0" y="234.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">0</text>
+<rect x="96.0" y="216.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="121.0" y="234.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">1</text>
+<rect x="42.0" y="246.0" width="104.0" height="24.0" rx="3" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="94.0" y="260.9" font-size="10.5" fill="var(--ka)" text-anchor="middle">L1 128 KB</text>
+<rect x="156.0" y="212.0" width="112.0" height="62.0" rx="5" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<rect x="160.0" y="216.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="185.0" y="234.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">2</text>
+<rect x="214.0" y="216.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="239.0" y="234.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">3</text>
+<rect x="160.0" y="246.0" width="104.0" height="24.0" rx="3" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="212.0" y="260.9" font-size="10.5" fill="var(--ka)" text-anchor="middle">L1 128 KB</text>
+<rect x="38.0" y="280.0" width="112.0" height="62.0" rx="5" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<rect x="42.0" y="284.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="67.0" y="302.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">4</text>
+<rect x="96.0" y="284.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="121.0" y="302.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">5</text>
+<rect x="42.0" y="314.0" width="104.0" height="24.0" rx="3" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="94.0" y="328.9" font-size="10.5" fill="var(--ka)" text-anchor="middle">L1 128 KB</text>
+<rect x="156.0" y="280.0" width="112.0" height="62.0" rx="5" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<rect x="160.0" y="284.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="185.0" y="302.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">6</text>
+<rect x="214.0" y="284.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="239.0" y="302.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">7</text>
+<rect x="160.0" y="314.0" width="104.0" height="24.0" rx="3" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="212.0" y="328.9" font-size="10.5" fill="var(--ka)" text-anchor="middle">L1 128 KB</text>
+<rect x="38.0" y="348.0" width="229.0" height="26.0" rx="4" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="152.5" y="364.1" font-size="11" fill="var(--ka)" text-anchor="middle">组内中间级缓存 约 1.5–2 MB</text>
+<rect x="285.0" y="188.0" width="245.0" height="194.0" rx="8" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<text x="407.5" y="204.0" font-size="11.5" font-weight="bold" fill="var(--ka)" text-anchor="middle">SM 组 1：SM 8–15（8 个）</text>
+<rect x="293.0" y="212.0" width="112.0" height="62.0" rx="5" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<rect x="297.0" y="216.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="322.0" y="234.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">8</text>
+<rect x="351.0" y="216.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="376.0" y="234.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">9</text>
+<rect x="297.0" y="246.0" width="104.0" height="24.0" rx="3" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="349.0" y="260.9" font-size="10.5" fill="var(--ka)" text-anchor="middle">L1 128 KB</text>
+<rect x="411.0" y="212.0" width="112.0" height="62.0" rx="5" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<rect x="415.0" y="216.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="440.0" y="234.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">10</text>
+<rect x="469.0" y="216.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="494.0" y="234.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">11</text>
+<rect x="415.0" y="246.0" width="104.0" height="24.0" rx="3" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="467.0" y="260.9" font-size="10.5" fill="var(--ka)" text-anchor="middle">L1 128 KB</text>
+<rect x="293.0" y="280.0" width="112.0" height="62.0" rx="5" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<rect x="297.0" y="284.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="322.0" y="302.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">12</text>
+<rect x="351.0" y="284.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="376.0" y="302.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">13</text>
+<rect x="297.0" y="314.0" width="104.0" height="24.0" rx="3" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="349.0" y="328.9" font-size="10.5" fill="var(--ka)" text-anchor="middle">L1 128 KB</text>
+<rect x="411.0" y="280.0" width="112.0" height="62.0" rx="5" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<rect x="415.0" y="284.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="440.0" y="302.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">14</text>
+<rect x="469.0" y="284.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="494.0" y="302.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">15</text>
+<rect x="415.0" y="314.0" width="104.0" height="24.0" rx="3" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="467.0" y="328.9" font-size="10.5" fill="var(--ka)" text-anchor="middle">L1 128 KB</text>
+<rect x="293.0" y="348.0" width="229.0" height="26.0" rx="4" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="407.5" y="364.1" font-size="11" fill="var(--ka)" text-anchor="middle">组内中间级缓存 约 1.5–2 MB</text>
+<rect x="540.0" y="188.0" width="245.0" height="194.0" rx="8" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<text x="662.5" y="204.0" font-size="11.5" font-weight="bold" fill="var(--ka)" text-anchor="middle">SM 组 2：SM 16–23（8 个）</text>
+<rect x="548.0" y="212.0" width="112.0" height="62.0" rx="5" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<rect x="552.0" y="216.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="577.0" y="234.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">16</text>
+<rect x="606.0" y="216.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="631.0" y="234.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">17</text>
+<rect x="552.0" y="246.0" width="104.0" height="24.0" rx="3" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="604.0" y="260.9" font-size="10.5" fill="var(--ka)" text-anchor="middle">L1 128 KB</text>
+<rect x="666.0" y="212.0" width="112.0" height="62.0" rx="5" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<rect x="670.0" y="216.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="695.0" y="234.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">18</text>
+<rect x="724.0" y="216.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="749.0" y="234.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">19</text>
+<rect x="670.0" y="246.0" width="104.0" height="24.0" rx="3" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="722.0" y="260.9" font-size="10.5" fill="var(--ka)" text-anchor="middle">L1 128 KB</text>
+<rect x="548.0" y="280.0" width="112.0" height="62.0" rx="5" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<rect x="552.0" y="284.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="577.0" y="302.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">20</text>
+<rect x="606.0" y="284.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="631.0" y="302.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">21</text>
+<rect x="552.0" y="314.0" width="104.0" height="24.0" rx="3" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="604.0" y="328.9" font-size="10.5" fill="var(--ka)" text-anchor="middle">L1 128 KB</text>
+<rect x="666.0" y="280.0" width="112.0" height="62.0" rx="5" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<rect x="670.0" y="284.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="695.0" y="302.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">22</text>
+<rect x="724.0" y="284.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="749.0" y="302.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">23</text>
+<rect x="670.0" y="314.0" width="104.0" height="24.0" rx="3" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="722.0" y="328.9" font-size="10.5" fill="var(--ka)" text-anchor="middle">L1 128 KB</text>
+<rect x="548.0" y="348.0" width="229.0" height="26.0" rx="4" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="662.5" y="364.1" font-size="11" fill="var(--ka)" text-anchor="middle">组内中间级缓存 约 1.5–2 MB</text>
+<rect x="795.0" y="188.0" width="245.0" height="194.0" rx="8" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<text x="917.5" y="204.0" font-size="11.5" font-weight="bold" fill="var(--ka)" text-anchor="middle">SM 组 3：SM 24–31（8 个）</text>
+<rect x="803.0" y="212.0" width="112.0" height="62.0" rx="5" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<rect x="807.0" y="216.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="832.0" y="234.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">24</text>
+<rect x="861.0" y="216.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="886.0" y="234.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">25</text>
+<rect x="807.0" y="246.0" width="104.0" height="24.0" rx="3" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="859.0" y="260.9" font-size="10.5" fill="var(--ka)" text-anchor="middle">L1 128 KB</text>
+<rect x="921.0" y="212.0" width="112.0" height="62.0" rx="5" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<rect x="925.0" y="216.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="950.0" y="234.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">26</text>
+<rect x="979.0" y="216.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="1004.0" y="234.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">27</text>
+<rect x="925.0" y="246.0" width="104.0" height="24.0" rx="3" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="977.0" y="260.9" font-size="10.5" fill="var(--ka)" text-anchor="middle">L1 128 KB</text>
+<rect x="803.0" y="280.0" width="112.0" height="62.0" rx="5" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<rect x="807.0" y="284.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="832.0" y="302.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">28</text>
+<rect x="861.0" y="284.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="886.0" y="302.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">29</text>
+<rect x="807.0" y="314.0" width="104.0" height="24.0" rx="3" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="859.0" y="328.9" font-size="10.5" fill="var(--ka)" text-anchor="middle">L1 128 KB</text>
+<rect x="921.0" y="280.0" width="112.0" height="62.0" rx="5" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<rect x="925.0" y="284.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="950.0" y="302.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">30</text>
+<rect x="979.0" y="284.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="1004.0" y="302.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">31</text>
+<rect x="925.0" y="314.0" width="104.0" height="24.0" rx="3" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="977.0" y="328.9" font-size="10.5" fill="var(--ka)" text-anchor="middle">L1 128 KB</text>
+<rect x="803.0" y="348.0" width="229.0" height="26.0" rx="4" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="917.5" y="364.1" font-size="11" fill="var(--ka)" text-anchor="middle">组内中间级缓存 约 1.5–2 MB</text>
+<rect x="30.0" y="392.0" width="1020.0" height="62.0" rx="6" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="540.0" y="417.7" font-size="12" font-weight="bold" fill="var(--ka)" text-anchor="middle">L2 缓存（末级）· 全芯片共享 60 MB · 可驻留上限 50 MB</text>
+<text x="540.0" y="435.1" font-size="12" fill="var(--ka)" text-anchor="middle">实测只读 2.3 TB/s（32 MB 区域）· 命中延迟 403–461 周期（只与读取者所在 SM 有关）</text>
+<rect x="30.0" y="464.0" width="245.0" height="194.0" rx="8" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<text x="152.5" y="480.0" font-size="11.5" font-weight="bold" fill="var(--ka)" text-anchor="middle">SM 组 4：SM 32–39（8 个）</text>
+<rect x="38.0" y="488.0" width="112.0" height="62.0" rx="5" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<rect x="42.0" y="492.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="67.0" y="510.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">32</text>
+<rect x="96.0" y="492.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="121.0" y="510.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">33</text>
+<rect x="42.0" y="522.0" width="104.0" height="24.0" rx="3" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="94.0" y="536.9" font-size="10.5" fill="var(--ka)" text-anchor="middle">L1 128 KB</text>
+<rect x="156.0" y="488.0" width="112.0" height="62.0" rx="5" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<rect x="160.0" y="492.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="185.0" y="510.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">34</text>
+<rect x="214.0" y="492.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="239.0" y="510.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">35</text>
+<rect x="160.0" y="522.0" width="104.0" height="24.0" rx="3" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="212.0" y="536.9" font-size="10.5" fill="var(--ka)" text-anchor="middle">L1 128 KB</text>
+<rect x="38.0" y="556.0" width="112.0" height="62.0" rx="5" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<rect x="42.0" y="560.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="67.0" y="578.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">36</text>
+<rect x="96.0" y="560.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="121.0" y="578.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">37</text>
+<rect x="42.0" y="590.0" width="104.0" height="24.0" rx="3" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="94.0" y="604.9" font-size="10.5" fill="var(--ka)" text-anchor="middle">L1 128 KB</text>
+<rect x="156.0" y="556.0" width="112.0" height="62.0" rx="5" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<rect x="160.0" y="560.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="185.0" y="578.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">38</text>
+<rect x="214.0" y="560.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="239.0" y="578.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">39</text>
+<rect x="160.0" y="590.0" width="104.0" height="24.0" rx="3" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="212.0" y="604.9" font-size="10.5" fill="var(--ka)" text-anchor="middle">L1 128 KB</text>
+<rect x="38.0" y="624.0" width="229.0" height="26.0" rx="4" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="152.5" y="640.1" font-size="11" fill="var(--ka)" text-anchor="middle">组内中间级缓存 约 1.5–2 MB</text>
+<rect x="285.0" y="464.0" width="245.0" height="194.0" rx="8" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<text x="407.5" y="480.0" font-size="11.5" font-weight="bold" fill="var(--ka)" text-anchor="middle">SM 组 5：SM 40–47（8 个）</text>
+<rect x="293.0" y="488.0" width="112.0" height="62.0" rx="5" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<rect x="297.0" y="492.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="322.0" y="510.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">40</text>
+<rect x="351.0" y="492.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="376.0" y="510.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">41</text>
+<rect x="297.0" y="522.0" width="104.0" height="24.0" rx="3" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="349.0" y="536.9" font-size="10.5" fill="var(--ka)" text-anchor="middle">L1 128 KB</text>
+<rect x="411.0" y="488.0" width="112.0" height="62.0" rx="5" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<rect x="415.0" y="492.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="440.0" y="510.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">42</text>
+<rect x="469.0" y="492.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="494.0" y="510.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">43</text>
+<rect x="415.0" y="522.0" width="104.0" height="24.0" rx="3" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="467.0" y="536.9" font-size="10.5" fill="var(--ka)" text-anchor="middle">L1 128 KB</text>
+<rect x="293.0" y="556.0" width="112.0" height="62.0" rx="5" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<rect x="297.0" y="560.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="322.0" y="578.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">44</text>
+<rect x="351.0" y="560.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="376.0" y="578.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">45</text>
+<rect x="297.0" y="590.0" width="104.0" height="24.0" rx="3" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="349.0" y="604.9" font-size="10.5" fill="var(--ka)" text-anchor="middle">L1 128 KB</text>
+<rect x="411.0" y="556.0" width="112.0" height="62.0" rx="5" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<rect x="415.0" y="560.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="440.0" y="578.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">46</text>
+<rect x="469.0" y="560.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="494.0" y="578.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">47</text>
+<rect x="415.0" y="590.0" width="104.0" height="24.0" rx="3" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="467.0" y="604.9" font-size="10.5" fill="var(--ka)" text-anchor="middle">L1 128 KB</text>
+<rect x="293.0" y="624.0" width="229.0" height="26.0" rx="4" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="407.5" y="640.1" font-size="11" fill="var(--ka)" text-anchor="middle">组内中间级缓存 约 1.5–2 MB</text>
+<rect x="540.0" y="464.0" width="245.0" height="194.0" rx="8" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<text x="662.5" y="480.0" font-size="11.5" font-weight="bold" fill="var(--ka)" text-anchor="middle">SM 组 6：SM 48–53（6 个）</text>
+<rect x="548.0" y="488.0" width="112.0" height="62.0" rx="5" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<rect x="552.0" y="492.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="577.0" y="510.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">48</text>
+<rect x="606.0" y="492.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="631.0" y="510.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">49</text>
+<rect x="552.0" y="522.0" width="104.0" height="24.0" rx="3" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="604.0" y="536.9" font-size="10.5" fill="var(--ka)" text-anchor="middle">L1 128 KB</text>
+<rect x="666.0" y="488.0" width="112.0" height="62.0" rx="5" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<rect x="670.0" y="492.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="695.0" y="510.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">50</text>
+<rect x="724.0" y="492.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="749.0" y="510.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">51</text>
+<rect x="670.0" y="522.0" width="104.0" height="24.0" rx="3" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="722.0" y="536.9" font-size="10.5" fill="var(--ka)" text-anchor="middle">L1 128 KB</text>
+<rect x="548.0" y="556.0" width="112.0" height="62.0" rx="5" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<rect x="552.0" y="560.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="577.0" y="578.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">52</text>
+<rect x="606.0" y="560.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="631.0" y="578.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">53</text>
+<rect x="552.0" y="590.0" width="104.0" height="24.0" rx="3" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="604.0" y="604.9" font-size="10.5" fill="var(--ka)" text-anchor="middle">L1 128 KB</text>
+<rect x="666.0" y="556.0" width="112.0" height="62.0" rx="5" fill="none" stroke="var(--ko)" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="722.0" y="582.0" font-size="11.5" fill="var(--kc)" text-anchor="middle">编号缺失</text>
+<text x="722.0" y="600.0" font-size="11" fill="var(--kc)" text-anchor="middle">SM 54–55</text>
+<rect x="548.0" y="624.0" width="229.0" height="26.0" rx="4" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="662.5" y="640.1" font-size="11" fill="var(--ka)" text-anchor="middle">组内中间级缓存 约 1.5–2 MB</text>
+<rect x="795.0" y="464.0" width="245.0" height="194.0" rx="8" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<text x="917.5" y="480.0" font-size="11.5" font-weight="bold" fill="var(--ka)" text-anchor="middle">SM 组 7：SM 56–61（6 个）</text>
+<rect x="803.0" y="488.0" width="112.0" height="62.0" rx="5" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<rect x="807.0" y="492.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="832.0" y="510.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">56</text>
+<rect x="861.0" y="492.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="886.0" y="510.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">57</text>
+<rect x="807.0" y="522.0" width="104.0" height="24.0" rx="3" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="859.0" y="536.9" font-size="10.5" fill="var(--ka)" text-anchor="middle">L1 128 KB</text>
+<rect x="921.0" y="488.0" width="112.0" height="62.0" rx="5" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<rect x="925.0" y="492.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="950.0" y="510.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">58</text>
+<rect x="979.0" y="492.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="1004.0" y="510.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">59</text>
+<rect x="925.0" y="522.0" width="104.0" height="24.0" rx="3" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="977.0" y="536.9" font-size="10.5" fill="var(--ka)" text-anchor="middle">L1 128 KB</text>
+<rect x="803.0" y="556.0" width="112.0" height="62.0" rx="5" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<rect x="807.0" y="560.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="832.0" y="578.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">60</text>
+<rect x="861.0" y="560.0" width="50.0" height="26.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="886.0" y="578.0" font-size="11.5" fill="var(--ka)" text-anchor="middle">61</text>
+<rect x="807.0" y="590.0" width="104.0" height="24.0" rx="3" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="859.0" y="604.9" font-size="10.5" fill="var(--ka)" text-anchor="middle">L1 128 KB</text>
+<rect x="921.0" y="556.0" width="112.0" height="62.0" rx="5" fill="none" stroke="var(--ko)" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="977.0" y="582.0" font-size="11.5" fill="var(--kc)" text-anchor="middle">编号缺失</text>
+<text x="977.0" y="600.0" font-size="11" fill="var(--kc)" text-anchor="middle">SM 62–63</text>
+<rect x="803.0" y="624.0" width="229.0" height="26.0" rx="4" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="917.5" y="640.1" font-size="11" fill="var(--ka)" text-anchor="middle">组内中间级缓存 约 1.5–2 MB</text>
+<rect x="30.0" y="668.0" width="18.0" height="18.0" rx="6" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="56.0" y="682.0" font-size="11.5" fill="var(--kb)" text-anchor="start">SM：两两配对（编号 2k、2k+1）共用一个 L1 缓存</text>
+<text x="30.0" y="708.0" font-size="11.5" fill="var(--kb)" text-anchor="start">格内数字为 SM 编号（__musa_get_special_register(9)）；虚线框为编号空缺</text>
+<text x="30.0" y="730.0" font-size="11.5" fill="var(--kb)" text-anchor="start">cluster：大小 1–6 可启动，7 起启动失败；组内 8 或 6 个 SM</text>
+<polyline points="805.0,722.0 805.0,774.0" fill="none" stroke="var(--kf)" stroke-width="2.2"/>
+<rect x="560.0" y="666.0" width="490.0" height="62.0" rx="6" fill="var(--ky)" stroke="var(--kf)" stroke-width="1.2"/>
+<text x="805.0" y="691.7" font-size="12" fill="var(--ka)" text-anchor="middle">MTLink 互连 · 每卡 14 条链路（mthreads-gmi）</text>
+<text x="805.0" y="709.1" font-size="12" fill="var(--ka)" text-anchor="middle">连到 7 张卡，每张 2 条：8 卡全互联</text>
+<rect x="560.0" y="768.0" width="490.0" height="36.0" rx="6" fill="var(--ky)" stroke="var(--kf)" stroke-width="1.2"/>
+<text x="805.0" y="789.4" font-size="12" fill="var(--ka)" text-anchor="middle">实测 P2P：单向 35 GB/s，双向 68 GB/s</text>
+<polyline points="280.0,750.0 280.0,774.0" fill="none" stroke="var(--kj)" stroke-width="2.2"/>
+<rect x="20.0" y="768.0" width="520.0" height="98.0" rx="8" fill="var(--kA)" stroke="var(--kj)" stroke-width="1.2"/>
+<text x="32.0" y="791.0" font-size="12" font-weight="bold" fill="var(--ka)" text-anchor="start">显存 81,920 MiB · GDDR6（Samsung） · 640 位总线</text>
+<text x="32.0" y="811.0" font-size="12" fill="var(--ka)" text-anchor="start">20 Gb/s/引脚 → 理论 1.60 TB/s · 实测 copy 1.39 TB/s（理论的 87%）</text>
+<text x="32.0" y="831.0" font-size="12" fill="var(--ka)" text-anchor="start">持续满载 2 秒为 1.37 TB/s，SM 1799 MHz（639 W）</text>
+<text x="32.0" y="853.0" font-size="11" fill="var(--kc)" text-anchor="start">类型与厂商取自 MTML（枚举只有 LPDDR4 / GDDR6 两项）；GDDR6 没有堆栈，颗粒数未给出</text>
+<text x="22.0" y="888.0" font-size="11.5" fill="var(--kc)" text-anchor="start">SM 编号按 8 个一组对齐到 0–63，实测只出现 0–53 与 56–61 共 60 个：后两组各缺末尾一对，为什么缺设备属性与 gmi 都没有说明。</text>
+<text x="22.0" y="908.0" font-size="11.5" fill="var(--kc)" text-anchor="start">SM 对与组：同时走各自的环，两个 SM 共用 L1 时延迟升高；同组 8 个 SM 各走 256 KB 环才把组内中间级挤出，容量与共用范围均为推断。</text>
+<text x="22.0" y="928.0" font-size="11.5" fill="var(--kc)" text-anchor="start">主机：2 路 CPU、2 个 NUMA 节点，每个节点各 4 个 PCIe Gen5 ×16 根端口；每个根端口下经 1 级交换机接 1 张 MTT 与 1 块网卡（sysfs）。</text>
+</svg></div><div class="fig-foot"><button type="button" class="fig-btn" aria-pressed="false">1:1</button></div></figure></section>
+<section class="sec" id="m2-sm"><h3 class="sub-h">SM 内部结构</h3><figure class="fig" data-fit="1" aria-label="SM 内部结构（60 个 SM 相同）"><figcaption class="fig-cap"><span class="fig-cap-t">60 个 SM 相同</span><span class="fig-cap-n">发射单元划分、各类指令的路数、缓存共用为微基准推断；矩阵单元、张量块搬运单元、异步屏障的接口来自 SDK 头文件；容量为设备查询</span></figcaption><div class="fig-plate" style="--fw:1100"><svg class="fig-svg" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 48 1100 852" font-family="Noto Sans SC, sans-serif">
+<defs><marker id="mtt-sm-ah6b7685" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--kc)"/></marker><marker id="mtt-sm-aheb6834" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--kf)"/></marker></defs>
+<rect x="20.0" y="70.0" width="660.0" height="812.0" rx="12" fill="var(--kC)" stroke="var(--kb)" stroke-width="1.4"/>
+<text x="36.0" y="96.0" font-size="15" font-weight="bold" fill="var(--ka)" text-anchor="start">SM（流式多处理器）</text>
+<rect x="36.0" y="108.0" width="300.0" height="46.0" rx="6" fill="var(--kx)" stroke="var(--kn)" stroke-width="1.2"/>
+<text x="186.0" y="126.1" font-size="11" fill="var(--ka)" text-anchor="middle">warp 调度：warp w 进入单元 w mod 4（推断）</text>
+<text x="186.0" y="142.1" font-size="11" fill="var(--ka)" text-anchor="middle">单个 warp 约 0.21 条/周期（约 4 周期发 1 条）</text>
+<rect x="344.0" y="108.0" width="320.0" height="46.0" rx="6" fill="var(--kx)" stroke="var(--kn)" stroke-width="1.2"/>
+<text x="504.0" y="126.1" font-size="11" fill="var(--ka)" text-anchor="middle">cluster 同步：__musa_cluster_sync()</text>
+<text x="504.0" y="142.1" font-size="11" fill="var(--ka)" text-anchor="middle">cluster 大小 ≤ 6，CTA 落在同一 SM 组</text>
+<rect x="36.0" y="164.0" width="628.0" height="30.0" rx="6" fill="var(--kx)" stroke="var(--kn)" stroke-width="1.2"/>
+<text x="350.0" y="182.1" font-size="11" fill="var(--ka)" text-anchor="middle">同步：异步屏障 64 个（id 0–63；测到的 id 64–70 与 id−64 为同一个） · 命名屏障 bar.sync 编译挂起不可用</text>
+<rect x="36.0" y="204.0" width="150.0" height="132.0" rx="8" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<text x="44.0" y="222.0" font-size="12" font-weight="bold" fill="var(--ka)" text-anchor="start">发射单元 0</text>
+<text x="44.0" y="238.0" font-size="10.5" fill="var(--kc)" text-anchor="start">warp 0, 4, …</text>
+<rect x="42.0" y="248.0" width="67.0" height="40.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="75.5" y="263.1" font-size="11" font-weight="bold" fill="var(--ka)" text-anchor="middle">FP32</text>
+<text x="75.5" y="279.1" font-size="11" fill="var(--ka)" text-anchor="middle">约 31 路</text>
+<rect x="113.0" y="248.0" width="67.0" height="40.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="146.5" y="263.1" font-size="11" font-weight="bold" fill="var(--ka)" text-anchor="middle">INT32</text>
+<text x="146.5" y="279.1" font-size="11" fill="var(--ka)" text-anchor="middle">约 11 路</text>
+<rect x="42.0" y="292.0" width="67.0" height="40.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="75.5" y="307.1" font-size="11" font-weight="bold" fill="var(--ka)" text-anchor="middle">FP64</text>
+<text x="75.5" y="323.1" font-size="11" fill="var(--ka)" text-anchor="middle">约 12 路</text>
+<rect x="113.0" y="292.0" width="67.0" height="40.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="146.5" y="307.1" font-size="11" font-weight="bold" fill="var(--ka)" text-anchor="middle">FP16x2</text>
+<text x="146.5" y="323.1" font-size="11" fill="var(--ka)" text-anchor="middle">约 10 路</text>
+<rect x="194.0" y="204.0" width="150.0" height="132.0" rx="8" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<text x="202.0" y="222.0" font-size="12" font-weight="bold" fill="var(--ka)" text-anchor="start">发射单元 1</text>
+<text x="202.0" y="238.0" font-size="10.5" fill="var(--kc)" text-anchor="start">warp 1, 5, …</text>
+<rect x="200.0" y="248.0" width="67.0" height="40.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="233.5" y="263.1" font-size="11" font-weight="bold" fill="var(--ka)" text-anchor="middle">FP32</text>
+<text x="233.5" y="279.1" font-size="11" fill="var(--ka)" text-anchor="middle">约 31 路</text>
+<rect x="271.0" y="248.0" width="67.0" height="40.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="304.5" y="263.1" font-size="11" font-weight="bold" fill="var(--ka)" text-anchor="middle">INT32</text>
+<text x="304.5" y="279.1" font-size="11" fill="var(--ka)" text-anchor="middle">约 11 路</text>
+<rect x="200.0" y="292.0" width="67.0" height="40.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="233.5" y="307.1" font-size="11" font-weight="bold" fill="var(--ka)" text-anchor="middle">FP64</text>
+<text x="233.5" y="323.1" font-size="11" fill="var(--ka)" text-anchor="middle">约 12 路</text>
+<rect x="271.0" y="292.0" width="67.0" height="40.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="304.5" y="307.1" font-size="11" font-weight="bold" fill="var(--ka)" text-anchor="middle">FP16x2</text>
+<text x="304.5" y="323.1" font-size="11" fill="var(--ka)" text-anchor="middle">约 10 路</text>
+<rect x="352.0" y="204.0" width="150.0" height="132.0" rx="8" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<text x="360.0" y="222.0" font-size="12" font-weight="bold" fill="var(--ka)" text-anchor="start">发射单元 2</text>
+<text x="360.0" y="238.0" font-size="10.5" fill="var(--kc)" text-anchor="start">warp 2, 6, …</text>
+<rect x="358.0" y="248.0" width="67.0" height="40.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="391.5" y="263.1" font-size="11" font-weight="bold" fill="var(--ka)" text-anchor="middle">FP32</text>
+<text x="391.5" y="279.1" font-size="11" fill="var(--ka)" text-anchor="middle">约 31 路</text>
+<rect x="429.0" y="248.0" width="67.0" height="40.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="462.5" y="263.1" font-size="11" font-weight="bold" fill="var(--ka)" text-anchor="middle">INT32</text>
+<text x="462.5" y="279.1" font-size="11" fill="var(--ka)" text-anchor="middle">约 11 路</text>
+<rect x="358.0" y="292.0" width="67.0" height="40.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="391.5" y="307.1" font-size="11" font-weight="bold" fill="var(--ka)" text-anchor="middle">FP64</text>
+<text x="391.5" y="323.1" font-size="11" fill="var(--ka)" text-anchor="middle">约 12 路</text>
+<rect x="429.0" y="292.0" width="67.0" height="40.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="462.5" y="307.1" font-size="11" font-weight="bold" fill="var(--ka)" text-anchor="middle">FP16x2</text>
+<text x="462.5" y="323.1" font-size="11" fill="var(--ka)" text-anchor="middle">约 10 路</text>
+<rect x="510.0" y="204.0" width="150.0" height="132.0" rx="8" fill="var(--ks)" stroke="var(--kn)" stroke-width="1.2"/>
+<text x="518.0" y="222.0" font-size="12" font-weight="bold" fill="var(--ka)" text-anchor="start">发射单元 3</text>
+<text x="518.0" y="238.0" font-size="10.5" fill="var(--kc)" text-anchor="start">warp 3, 7, …</text>
+<rect x="516.0" y="248.0" width="67.0" height="40.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="549.5" y="263.1" font-size="11" font-weight="bold" fill="var(--ka)" text-anchor="middle">FP32</text>
+<text x="549.5" y="279.1" font-size="11" fill="var(--ka)" text-anchor="middle">约 31 路</text>
+<rect x="587.0" y="248.0" width="67.0" height="40.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="620.5" y="263.1" font-size="11" font-weight="bold" fill="var(--ka)" text-anchor="middle">INT32</text>
+<text x="620.5" y="279.1" font-size="11" fill="var(--ka)" text-anchor="middle">约 11 路</text>
+<rect x="516.0" y="292.0" width="67.0" height="40.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="549.5" y="307.1" font-size="11" font-weight="bold" fill="var(--ka)" text-anchor="middle">FP64</text>
+<text x="549.5" y="323.1" font-size="11" fill="var(--ka)" text-anchor="middle">约 12 路</text>
+<rect x="587.0" y="292.0" width="67.0" height="40.0" rx="4" fill="var(--kq)" stroke="var(--kd)" stroke-width="1.2"/>
+<text x="620.5" y="307.1" font-size="11" font-weight="bold" fill="var(--ka)" text-anchor="middle">FP16x2</text>
+<text x="620.5" y="323.1" font-size="11" fill="var(--ka)" text-anchor="middle">约 10 路</text>
+<text x="36.0" y="354.0" font-size="10.5" fill="var(--kc)" text-anchor="start">4 个发射单元结构相同；FP16x2 的一条 half2 FMA 被拆成 2 条标量 half FMA</text>
+<rect x="36.0" y="368.0" width="628.0" height="56.0" rx="6" fill="var(--kt)" stroke="var(--kg)" stroke-width="1.2"/>
+<text x="350.0" y="391.1" font-size="11" font-weight="bold" fill="var(--ka)" text-anchor="middle">TCE 矩阵单元（SQMMA 指令，4 个 warp 为一组发射）</text>
+<text x="350.0" y="407.1" font-size="11" fill="var(--ka)" text-anchor="middle">BF16 / FP16 约 3,974、FP8 / INT8 约 7,900、TF32 约 1,948 FLOP/周期/SM（按 gmi 频率折算）</text>
+<rect x="36.0" y="436.0" width="628.0" height="30.0" rx="6" fill="var(--kB)" stroke="var(--kl)" stroke-width="1.2"/>
+<text x="350.0" y="454.2" font-size="11.5" fill="var(--ka)" text-anchor="middle">向量寄存器文件 131,072 × 32 位（512 KB）；Triton 内核用到每线程 256 个</text>
+<rect x="36.0" y="486.0" width="196.0" height="68.0" rx="6" fill="var(--kx)" stroke="var(--kn)" stroke-width="1.2"/>
+<text x="134.0" y="507.1" font-size="11" font-weight="bold" fill="var(--ka)" text-anchor="middle">LD/ST（向量访存）</text>
+<text x="134.0" y="523.1" font-size="11" fill="var(--ka)" text-anchor="middle">全局 load / store</text>
+<text x="134.0" y="539.0" font-size="11" fill="var(--ka)" text-anchor="middle">memcpy.g2s → 共享内存</text>
+<rect x="242.0" y="486.0" width="196.0" height="68.0" rx="6" fill="var(--kx)" stroke="var(--kn)" stroke-width="1.2"/>
+<text x="340.0" y="507.1" font-size="11" font-weight="bold" fill="var(--ka)" text-anchor="middle">共享内存读取</text>
+<text x="340.0" y="523.1" font-size="11" fill="var(--ka)" text-anchor="middle">SQMMA 描述符直接读</text>
+<text x="340.0" y="539.0" font-size="11" fill="var(--ka)" text-anchor="middle">没有 ldmatrix</text>
+<rect x="448.0" y="486.0" width="216.0" height="68.0" rx="6" fill="var(--ky)" stroke="var(--kf)" stroke-width="1.2"/>
+<text x="556.0" y="507.1" font-size="11" font-weight="bold" fill="var(--ka)" text-anchor="middle">TME（张量块搬运单元）</text>
+<text x="556.0" y="523.1" font-size="11" fill="var(--ka)" text-anchor="middle">tme.ld.tile.1d–5d / tme.st</text>
+<text x="556.0" y="539.0" font-size="11" fill="var(--ka)" text-anchor="middle">全局张量块 → 共享内存</text>
+<rect x="36.0" y="576.0" width="196.0" height="54.0" rx="6" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="134.0" y="597.9" font-size="11.5" font-weight="bold" fill="var(--ka)" text-anchor="middle">L1 缓存 128 KB（SM 对共用）</text>
+<text x="134.0" y="614.6" font-size="11.5" fill="var(--ka)" text-anchor="middle">命中 170 周期</text>
+<rect x="242.0" y="576.0" width="422.0" height="54.0" rx="6" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="453.0" y="597.9" font-size="11.5" font-weight="bold" fill="var(--ka)" text-anchor="middle">共享内存 192 KB，独立于 L1</text>
+<text x="453.0" y="614.6" font-size="11.5" fill="var(--ka)" text-anchor="middle">依赖 load 69 周期 · 读带宽 v4 178 B/周期</text>
+<rect x="36.0" y="652.0" width="628.0" height="30.0" rx="6" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="350.0" y="670.2" font-size="11.5" fill="var(--ka)" text-anchor="middle">组内中间级缓存 约 1.5–2 MB → L2 60 MB → 显存</text>
+<text x="36.0" y="708.0" font-size="10.5" fill="var(--kc)" text-anchor="start">FP32 / INT32 / FP64 / FP16x2 的“路”= 该类指令每周期完成的线程操作数 ÷ 4（吞吐折算，不是单元个数）</text>
+<text x="36.0" y="728.0" font-size="10.5" fill="var(--kc)" text-anchor="start">橙色为 TME 通路：从 L2 / 显存按块取数，写入共享内存，用异步屏障通知完成，不经寄存器</text>
+<text x="36.0" y="748.0" font-size="10.5" fill="var(--kc)" text-anchor="start">SM 编号对齐到 0–63，实测只出现 0–53 与 56–61（共 60 个）</text>
+<text x="36.0" y="768.0" font-size="10.5" fill="var(--kc)" text-anchor="start">没有跨 CTA 的共享内存通路（map_shared_rank 经全局内存中转）；bar.sync 命名屏障 mcc 后端挂起</text>
+<text x="36.0" y="802.0" font-size="12.5" font-weight="bold" fill="var(--ka)" text-anchor="start">实测：发射结构</text>
+<text x="36.0" y="824.0" font-size="11" fill="var(--kb)" text-anchor="start">活跃 warp 数 1 / 4 / 8 / 16 / 32：0.21 / 0.84 / 1.68 / 3.04 / 3.57 条/周期（FP32 FMA）</text>
+<text x="36.0" y="843.0" font-size="11" fill="var(--kb)" text-anchor="start">8 个 warp 全在同一发射单元（w mod 4 相同）合计 0.89；其余取法 1.25–1.67</text>
+<text x="36.0" y="862.0" font-size="11" fill="var(--kb)" text-anchor="start">随机取 8 个 warp：同一单元内最多 k 个，k = 2 / 4 / 6 合计 1.67 / 1.40–1.51 / 1.05，随 k 单调下降</text>
+<text x="700.0" y="96.0" font-size="15" font-weight="bold" fill="var(--ka)" text-anchor="start">Triton / MUSA 概念落在哪里</text>
+<rect x="700.0" y="112.0" width="380.0" height="70.0" rx="6" fill="var(--ks)" stroke="var(--kv)" stroke-width="1.2"/>
+<rect x="700.0" y="112.0" width="4.0" height="70.0" rx="0" fill="var(--kd)" stroke="none" stroke-width="1.2"/>
+<text x="716.0" y="133.0" font-size="13" font-weight="bold" fill="var(--ka)" text-anchor="start">program（CTA）</text>
+<text x="716.0" y="154.0" font-size="12" fill="var(--kb)" text-anchor="start">整个生命周期驻留在一个 SM 上；</text>
+<text x="716.0" y="173.0" font-size="12" fill="var(--kb)" text-anchor="start">cluster 内的 CTA 落在同一 SM 组（≤ 6）</text>
+<rect x="700.0" y="192.0" width="380.0" height="70.0" rx="6" fill="var(--ks)" stroke="var(--kv)" stroke-width="1.2"/>
+<rect x="700.0" y="192.0" width="4.0" height="70.0" rx="0" fill="var(--kd)" stroke="none" stroke-width="1.2"/>
+<text x="716.0" y="213.0" font-size="13" font-weight="bold" fill="var(--ka)" text-anchor="start">num_warps</text>
+<text x="716.0" y="234.0" font-size="12" fill="var(--kb)" text-anchor="start">tl.dot 要 num_warps ≥ 4 才生成 SQMMA：</text>
+<text x="716.0" y="253.0" font-size="12" fill="var(--kb)" text-anchor="start">1、2 个 warp 退化为 FMA（2.5、1.9 TFLOPS）</text>
+<rect x="700.0" y="272.0" width="380.0" height="89.0" rx="6" fill="var(--ks)" stroke="var(--kv)" stroke-width="1.2"/>
+<rect x="700.0" y="272.0" width="4.0" height="89.0" rx="0" fill="var(--kd)" stroke="none" stroke-width="1.2"/>
+<text x="716.0" y="293.0" font-size="13" font-weight="bold" fill="var(--ka)" text-anchor="start">tl.dot</text>
+<text x="716.0" y="314.0" font-size="12" fill="var(--kb)" text-anchor="start">后端生成 SQMMA：操作数由描述符指向共享内存，</text>
+<text x="716.0" y="333.0" font-size="12" fill="var(--kb)" text-anchor="start">累加器在寄存器；BF16、FP16、TF32、INT8、</text>
+<text x="716.0" y="352.0" font-size="12" fill="var(--kb)" text-anchor="start">FP8 都有原生指令，没有 ldmatrix</text>
+<rect x="700.0" y="371.0" width="380.0" height="89.0" rx="6" fill="var(--ks)" stroke="var(--kv)" stroke-width="1.2"/>
+<rect x="700.0" y="371.0" width="4.0" height="89.0" rx="0" fill="var(--kd)" stroke="none" stroke-width="1.2"/>
+<text x="716.0" y="392.0" font-size="13" font-weight="bold" fill="var(--ka)" text-anchor="start">TensorDescriptor.load</text>
+<text x="716.0" y="413.0" font-size="12" fill="var(--kb)" text-anchor="start">编译成 tme.ld.tile.2d，用异步屏障通知完成；</text>
+<text x="716.0" y="432.0" font-size="12" fill="var(--kb)" text-anchor="start">tle.load(指针张量, is_async=True) 编译成</text>
+<text x="716.0" y="451.0" font-size="12" fill="var(--kb)" text-anchor="start">memcpy.g2s（逐线程异步拷贝）</text>
+<rect x="700.0" y="470.0" width="380.0" height="70.0" rx="6" fill="var(--ks)" stroke="var(--kv)" stroke-width="1.2"/>
+<rect x="700.0" y="470.0" width="4.0" height="70.0" rx="0" fill="var(--kd)" stroke="none" stroke-width="1.2"/>
+<text x="716.0" y="491.0" font-size="13" font-weight="bold" fill="var(--ka)" text-anchor="start">warp 分组</text>
+<text x="716.0" y="512.0" font-size="12" fill="var(--kb)" text-anchor="start">异步屏障可让不同 warp 组分别同步（64 个）；</text>
+<text x="716.0" y="531.0" font-size="12" fill="var(--kb)" text-anchor="start">Triton mthreads 后端源码里另有 warp_specialize</text>
+<rect x="700.0" y="550.0" width="380.0" height="70.0" rx="6" fill="var(--ks)" stroke="var(--kv)" stroke-width="1.2"/>
+<rect x="700.0" y="550.0" width="4.0" height="70.0" rx="0" fill="var(--kd)" stroke="none" stroke-width="1.2"/>
+<text x="716.0" y="571.0" font-size="13" font-weight="bold" fill="var(--ka)" text-anchor="start">计时</text>
+<text x="716.0" y="592.0" font-size="12" fill="var(--kb)" text-anchor="start">clock64 空载 1750 MHz；get.timer 与它同步增长、</text>
+<text x="716.0" y="611.0" font-size="12" fill="var(--kb)" text-anchor="start">不是 ns；各 SM 的 clock64 不同步，极差约 442 万周期</text>
+<rect x="700.0" y="630.0" width="380.0" height="214.0" rx="6" fill="var(--kt)" stroke="var(--kg)" stroke-width="1.2"/>
+<text x="716.0" y="651.0" font-size="12.5" font-weight="bold" fill="var(--ka)" text-anchor="start">实测：矩阵单元与 TME</text>
+<text x="716.0" y="671.0" font-size="12" fill="var(--kb)" text-anchor="start">BF16 458、FP16 460、TF32 223 TFLOPS；</text>
+<text x="716.0" y="691.0" font-size="12" fill="var(--kb)" text-anchor="start">INT8 918、FP8 917 TOPS（操作数常驻共享内存）</text>
+<text x="716.0" y="711.0" font-size="12" fill="var(--kb)" text-anchor="start">每 SM 1 个 program 最多 364 T，2 个 4-warp 最高</text>
+<text x="716.0" y="731.0" font-size="12" fill="var(--kb)" text-anchor="start">TME 搬运带宽 1.50 TB/s，异步拷贝 1.50、</text>
+<text x="716.0" y="751.0" font-size="12" fill="var(--kb)" text-anchor="start">直接 load 1.30</text>
+<text x="716.0" y="771.0" font-size="12" fill="var(--kb)" text-anchor="start">依赖读一块 64×64（周期）：TME 4,124、</text>
+<text x="716.0" y="791.0" font-size="12" fill="var(--kb)" text-anchor="start">异步拷贝 4,714、直接 load 5,811</text>
+<text x="716.0" y="811.0" font-size="12" fill="var(--kb)" text-anchor="start">BF16 GEMM 8192³：A、B 走 TME 241 TFLOPS，</text>
+<text x="716.0" y="831.0" font-size="12" fill="var(--kb)" text-anchor="start">普通 tl.load 流水 147（降成 memcpy.g2s），库 377</text>
+<polyline points="134.0,465.0 134.0,487.0" fill="none" stroke="var(--kc)" stroke-width="1.4" marker-end="url(#mtt-sm-ah6b7685)"/>
+<polyline points="134.0,553.0 134.0,577.0" fill="none" stroke="var(--kc)" stroke-width="1.4" marker-end="url(#mtt-sm-ah6b7685)"/>
+<polyline points="134.0,629.0 134.0,653.0" fill="none" stroke="var(--kc)" stroke-width="1.4" marker-end="url(#mtt-sm-ah6b7685)"/>
+<polyline points="231.0,544.0 237.0,544.0 237.0,603.0 243.0,603.0" fill="none" stroke="var(--kc)" stroke-width="1.4" marker-end="url(#mtt-sm-ah6b7685)"/>
+<polyline points="340.0,577.0 340.0,553.0" fill="none" stroke="var(--kc)" stroke-width="1.4" marker-end="url(#mtt-sm-ah6b7685)"/>
+<polyline points="340.0,487.0 340.0,465.0" fill="none" stroke="var(--kc)" stroke-width="1.4" marker-end="url(#mtt-sm-ah6b7685)"/>
+<polyline points="556.0,553.0 556.0,577.0" fill="none" stroke="var(--kf)" stroke-width="2" marker-end="url(#mtt-sm-aheb6834)"/>
+<polyline points="663.0,667.0 672.0,667.0 672.0,520.0 663.0,520.0" fill="none" stroke="var(--kf)" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#mtt-sm-aheb6834)"/>
+</svg></div><div class="fig-foot"><button type="button" class="fig-btn" aria-pressed="false">1:1</button></div></figure></section>
+<section class="sec" id="m2-limits"><h3 class="sub-h">执行资源上限与占用率</h3><figure class="fig" data-fit="1" aria-label="执行资源上限与占用率速算"><figcaption class="fig-cap"><span class="fig-cap-n">上限为设备查询；每 SM 驻留数为实测，与占用率 API 不一致；两张图按实测规律计算</span></figcaption><div class="fig-plate" style="--fw:1100"><svg class="fig-svg" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 54 1100 712" font-family="Noto Sans SC, sans-serif">
+<rect x="20.0" y="76.0" width="480.0" height="108.0" rx="6" fill="var(--ks)" stroke="var(--kv)" stroke-width="1.2"/>
+<rect x="20.0" y="76.0" width="4.0" height="108.0" rx="0" fill="var(--kd)" stroke="none" stroke-width="1.2"/>
+<text x="36.0" y="97.0" font-size="13" font-weight="bold" fill="var(--ka)" text-anchor="start">每个 SM</text>
+<text x="36.0" y="118.0" font-size="12" fill="var(--kb)" text-anchor="start">线程：属性 3,072，实测同时驻留至多 2,048（64 个 warp）</text>
+<text x="36.0" y="137.0" font-size="12" fill="var(--kb)" text-anchor="start">驻留 CTA：属性 256，实测 32 线程的 CTA 同时驻留 32 个</text>
+<text x="36.0" y="156.0" font-size="12" fill="var(--kb)" text-anchor="start">向量寄存器 131,072 × 32 位（512 KB）</text>
+<text x="36.0" y="175.0" font-size="12" fill="var(--kb)" text-anchor="start">共享内存 192 KB（独立于 L1）</text>
+<rect x="20.0" y="198.0" width="480.0" height="89.0" rx="6" fill="var(--ks)" stroke="var(--kv)" stroke-width="1.2"/>
+<rect x="20.0" y="198.0" width="4.0" height="89.0" rx="0" fill="var(--kd)" stroke="none" stroke-width="1.2"/>
+<text x="36.0" y="219.0" font-size="13" font-weight="bold" fill="var(--ka)" text-anchor="start">每个 CTA（Triton program）</text>
+<text x="36.0" y="240.0" font-size="12" fill="var(--kb)" text-anchor="start">线程 ≤ 1,024（num_warps ≤ 32）</text>
+<text x="36.0" y="259.0" font-size="12" fill="var(--kb)" text-anchor="start">动态共享内存 ≤ 196,596 B（191.988 KB）；每个 kernel 另占 12 B 静态</text>
+<text x="36.0" y="278.0" font-size="12" fill="var(--kb)" text-anchor="start">cluster（num_ctas）≤ 6，同一 cluster 的 CTA 落在一个 SM 组</text>
+<rect x="20.0" y="301.0" width="480.0" height="89.0" rx="6" fill="var(--ks)" stroke="var(--kv)" stroke-width="1.2"/>
+<rect x="20.0" y="301.0" width="4.0" height="89.0" rx="0" fill="var(--kd)" stroke="none" stroke-width="1.2"/>
+<text x="36.0" y="322.0" font-size="13" font-weight="bold" fill="var(--ka)" text-anchor="start">每个线程</text>
+<text x="36.0" y="343.0" font-size="12" fill="var(--kb)" text-anchor="start">寄存器：Triton 内核用到每线程 256 个且无溢出；mcc 内核超过 80 个即溢出</text>
+<text x="36.0" y="362.0" font-size="12" fill="var(--kb)" text-anchor="start">分配粒度不超过 4：粒度 8 与实测的驻留台阶不符</text>
+<text x="36.0" y="381.0" font-size="12" fill="var(--kb)" text-anchor="start">台阶：每线程 63–67 个驻留 7 个、71–80 个驻留 6 个（256 线程的 CTA）</text>
+<rect x="20.0" y="404.0" width="480.0" height="191.0" rx="6" fill="var(--ks)" stroke="var(--kv)" stroke-width="1.2"/>
+<rect x="20.0" y="404.0" width="4.0" height="191.0" rx="0" fill="var(--kd)" stroke="none" stroke-width="1.2"/>
+<text x="36.0" y="425.0" font-size="13" font-weight="bold" fill="var(--ka)" text-anchor="start">num_warps × 每 SM CTA 数 → FP32 吞吐</text>
+<text x="36.0" y="446.0" font-size="12" fill="var(--kb)" text-anchor="start">每 SM 每周期 warp 级 FMA 指令数，最高 3.56</text>
+<text x="36.0" y="470.0" font-size="12" font-weight="bold" fill="var(--ka)" text-anchor="start">num_warps</text>
+<text x="196.0" y="470.0" font-size="12" font-weight="bold" fill="var(--ka)" text-anchor="middle">1 个 CTA</text>
+<text x="268.0" y="470.0" font-size="12" font-weight="bold" fill="var(--ka)" text-anchor="middle">2 个 CTA</text>
+<text x="340.0" y="470.0" font-size="12" font-weight="bold" fill="var(--ka)" text-anchor="middle">4 个 CTA</text>
+<text x="412.0" y="470.0" font-size="12" font-weight="bold" fill="var(--ka)" text-anchor="middle">8 个 CTA</text>
+<polyline points="36.0,477.0 484.0,477.0" fill="none" stroke="var(--ko)" stroke-width="1"/>
+<text x="36.0" y="496.0" font-size="12" fill="var(--kb)" text-anchor="start">1</text>
+<text x="196.0" y="496.0" font-size="12" fill="var(--kb)" text-anchor="middle">0.21</text>
+<text x="268.0" y="496.0" font-size="12" fill="var(--kb)" text-anchor="middle">0.42</text>
+<text x="340.0" y="496.0" font-size="12" fill="var(--kb)" text-anchor="middle">0.84</text>
+<text x="412.0" y="496.0" font-size="12" fill="var(--kb)" text-anchor="middle">1.45</text>
+<text x="36.0" y="516.0" font-size="12" fill="var(--kb)" text-anchor="start">2</text>
+<text x="196.0" y="516.0" font-size="12" fill="var(--kb)" text-anchor="middle">0.42</text>
+<text x="268.0" y="516.0" font-size="12" fill="var(--kb)" text-anchor="middle">0.84</text>
+<text x="340.0" y="516.0" font-size="12" fill="var(--kb)" text-anchor="middle">1.67</text>
+<text x="412.0" y="516.0" font-size="12" fill="var(--kb)" text-anchor="middle">2.89</text>
+<text x="36.0" y="536.0" font-size="12" fill="var(--kb)" text-anchor="start">4</text>
+<text x="196.0" y="536.0" font-size="12" fill="var(--kb)" text-anchor="middle">0.84</text>
+<text x="268.0" y="536.0" font-size="12" fill="var(--kb)" text-anchor="middle">1.67</text>
+<text x="340.0" y="536.0" font-size="12" fill="var(--kb)" text-anchor="middle">2.84</text>
+<text x="412.0" y="536.0" font-size="12" font-weight="bold" fill="var(--ka)" text-anchor="middle">3.56</text>
+<text x="36.0" y="556.0" font-size="12" fill="var(--kb)" text-anchor="start">8</text>
+<text x="196.0" y="556.0" font-size="12" fill="var(--kb)" text-anchor="middle">1.67</text>
+<text x="268.0" y="556.0" font-size="12" fill="var(--kb)" text-anchor="middle">2.89</text>
+<text x="340.0" y="556.0" font-size="12" font-weight="bold" fill="var(--ka)" text-anchor="middle">3.56</text>
+<text x="412.0" y="556.0" font-size="12" fill="var(--kb)" text-anchor="middle">—</text>
+<text x="36.0" y="580.0" font-size="11" fill="var(--kc)" text-anchor="start">粗体：达到该表最高值的 90% 以上；单个 warp 只有 0.21</text>
+<text x="540.0" y="88.0" font-size="13" font-weight="bold" fill="var(--ka)" text-anchor="start">每 CTA 线程数 → 每 SM 驻留 CTA 数（实测）</text>
+<text x="540.0" y="107.0" font-size="11.5" fill="var(--kc)" text-anchor="start">占用率 API 给的值更大（如 32 线程 96 个、1,024 线程 3 个）</text>
+<polyline points="656.0,122.0 656.0,278.0" fill="none" stroke="var(--kr)" stroke-width="1"/>
+<text x="656.0" y="293.0" font-size="11" fill="var(--kc)" text-anchor="middle">0</text>
+<polyline points="736.0,122.0 736.0,278.0" fill="none" stroke="var(--kr)" stroke-width="1"/>
+<text x="736.0" y="293.0" font-size="11" fill="var(--kc)" text-anchor="middle">8</text>
+<polyline points="816.0,122.0 816.0,278.0" fill="none" stroke="var(--kr)" stroke-width="1"/>
+<text x="816.0" y="293.0" font-size="11" fill="var(--kc)" text-anchor="middle">16</text>
+<polyline points="896.0,122.0 896.0,278.0" fill="none" stroke="var(--kr)" stroke-width="1"/>
+<text x="896.0" y="293.0" font-size="11" fill="var(--kc)" text-anchor="middle">24</text>
+<polyline points="976.0,122.0 976.0,278.0" fill="none" stroke="var(--kr)" stroke-width="1"/>
+<text x="976.0" y="293.0" font-size="11" fill="var(--kc)" text-anchor="middle">32</text>
+<text x="976.0" y="309.0" font-size="11" fill="var(--kc)" text-anchor="end">CTA / SM</text>
+<text x="540.0" y="139.0" font-size="12" fill="var(--kb)" text-anchor="start">32 线程</text>
+<path d="M656.0,126.0 h316.0 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-316.0 z" fill="var(--ke)"/>
+<text x="982.0" y="139.0" font-size="11.5" fill="var(--ka)" text-anchor="start">32 CTA</text>
+<text x="540.0" y="165.0" font-size="12" fill="var(--kb)" text-anchor="start">64 线程</text>
+<path d="M656.0,152.0 h236.0 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-236.0 z" fill="var(--ke)"/>
+<text x="902.0" y="165.0" font-size="11.5" fill="var(--ka)" text-anchor="start">24 CTA</text>
+<text x="540.0" y="191.0" font-size="12" fill="var(--kb)" text-anchor="start">128 线程</text>
+<path d="M656.0,178.0 h156.0 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-156.0 z" fill="var(--ke)"/>
+<text x="822.0" y="191.0" font-size="11.5" fill="var(--ka)" text-anchor="start">16 CTA</text>
+<text x="540.0" y="217.0" font-size="12" fill="var(--kb)" text-anchor="start">256 线程</text>
+<path d="M656.0,204.0 h76.0 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-76.0 z" fill="var(--ke)"/>
+<text x="742.0" y="217.0" font-size="11.5" fill="var(--ka)" text-anchor="start">8 CTA</text>
+<text x="540.0" y="243.0" font-size="12" fill="var(--kb)" text-anchor="start">512 线程</text>
+<path d="M656.0,230.0 h36.0 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-36.0 z" fill="var(--ke)"/>
+<text x="702.0" y="243.0" font-size="11.5" fill="var(--ka)" text-anchor="start">4 CTA</text>
+<text x="540.0" y="269.0" font-size="12" fill="var(--kb)" text-anchor="start">1,024 线程</text>
+<path d="M656.0,256.0 h16.0 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-16.0 z" fill="var(--ke)"/>
+<text x="682.0" y="269.0" font-size="11.5" fill="var(--ka)" text-anchor="start">2 CTA</text>
+<text x="540.0" y="343.0" font-size="13" font-weight="bold" fill="var(--ka)" text-anchor="start">共享内存 → 每 SM 驻留 CTA 数（实测）</text>
+<text x="540.0" y="362.0" font-size="11.5" fill="var(--kc)" text-anchor="start">与占用率 API 一致；单 CTA 最多 192 KB</text>
+<polyline points="656.0,377.0 656.0,507.0" fill="none" stroke="var(--kr)" stroke-width="1"/>
+<text x="656.0" y="522.0" font-size="11" fill="var(--kc)" text-anchor="middle">0</text>
+<polyline points="736.0,377.0 736.0,507.0" fill="none" stroke="var(--kr)" stroke-width="1"/>
+<text x="736.0" y="522.0" font-size="11" fill="var(--kc)" text-anchor="middle">1</text>
+<polyline points="816.0,377.0 816.0,507.0" fill="none" stroke="var(--kr)" stroke-width="1"/>
+<text x="816.0" y="522.0" font-size="11" fill="var(--kc)" text-anchor="middle">2</text>
+<polyline points="896.0,377.0 896.0,507.0" fill="none" stroke="var(--kr)" stroke-width="1"/>
+<text x="896.0" y="522.0" font-size="11" fill="var(--kc)" text-anchor="middle">3</text>
+<polyline points="976.0,377.0 976.0,507.0" fill="none" stroke="var(--kr)" stroke-width="1"/>
+<text x="976.0" y="522.0" font-size="11" fill="var(--kc)" text-anchor="middle">4</text>
+<text x="976.0" y="538.0" font-size="11" fill="var(--kc)" text-anchor="end">CTA / SM</text>
+<text x="540.0" y="394.0" font-size="12" fill="var(--kb)" text-anchor="start">48 KB</text>
+<path d="M656.0,381.0 h236.0 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-236.0 z" fill="var(--ke)"/>
+<text x="902.0" y="394.0" font-size="11.5" fill="var(--ka)" text-anchor="start">3 CTA</text>
+<text x="540.0" y="420.0" font-size="12" fill="var(--kb)" text-anchor="start">64 KB</text>
+<path d="M656.0,407.0 h156.0 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-156.0 z" fill="var(--ke)"/>
+<text x="822.0" y="420.0" font-size="11.5" fill="var(--ka)" text-anchor="start">2 CTA</text>
+<text x="540.0" y="446.0" font-size="12" fill="var(--kb)" text-anchor="start">96 KB</text>
+<path d="M656.0,433.0 h76.0 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-76.0 z" fill="var(--ke)"/>
+<text x="742.0" y="446.0" font-size="11.5" fill="var(--ka)" text-anchor="start">1 CTA</text>
+<text x="540.0" y="472.0" font-size="12" fill="var(--kb)" text-anchor="start">129 KB</text>
+<path d="M656.0,459.0 h76.0 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-76.0 z" fill="var(--ke)"/>
+<text x="742.0" y="472.0" font-size="11.5" fill="var(--ka)" text-anchor="start">1 CTA</text>
+<text x="540.0" y="498.0" font-size="12" fill="var(--kb)" text-anchor="start">191 KB</text>
+<path d="M656.0,485.0 h76.0 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-76.0 z" fill="var(--ke)"/>
+<text x="742.0" y="498.0" font-size="11.5" fill="var(--ka)" text-anchor="start">1 CTA</text>
+<rect x="540.0" y="560.0" width="480.0" height="70.0" rx="6" fill="var(--ks)" stroke="var(--kv)" stroke-width="1.2"/>
+<rect x="540.0" y="560.0" width="4.0" height="70.0" rx="0" fill="var(--kd)" stroke="none" stroke-width="1.2"/>
+<text x="556.0" y="581.0" font-size="13" font-weight="bold" fill="var(--ka)" text-anchor="start">含 tl.dot 的 kernel</text>
+<text x="556.0" y="602.0" font-size="12" fill="var(--kb)" text-anchor="start">num_warps ≥ 4 才生成 SQMMA；</text>
+<text x="556.0" y="621.0" font-size="12" fill="var(--kb)" text-anchor="start">每 SM 2 个 4-warp program 时矩阵单元最高（扫描了 1、2 个）</text>
+<rect x="20.0" y="652.0" width="1060.0" height="94.0" rx="6" fill="var(--kt)" stroke="var(--kg)" stroke-width="1.2"/>
+<text x="36.0" y="673.0" font-size="12.5" font-weight="bold" fill="var(--ka)" text-anchor="start">本机不能直接套用“min（寄存器，共享内存，属性线程数 ÷ 每 CTA 线程数）”估算驻留数</text>
+<text x="36.0" y="693.0" font-size="12" fill="var(--kb)" text-anchor="start">实测每 SM 至多 2,048 线程，CTA 按 128 线程（4 个 warp）的粒度占线程槽：驻留数 = 2,048 ÷ 向上取整到 128 的线程数</text>
+<text x="36.0" y="713.0" font-size="12" fill="var(--kb)" text-anchor="start">14 档线程数里 12 档吻合；例外是 32 线程的 CTA（驻留 32 个，CTA 槽上限）与 64 线程的（24–25 个，各 SM 不一致）</text>
+<text x="36.0" y="733.0" font-size="12" fill="var(--kb)" text-anchor="start">属性报 3,072 线程与 256 个 CTA，占用率 API 按此计算，比实测多；写 kernel 的 grid 与 wave 数按实测算</text>
+</svg></div><div class="fig-foot"><button type="button" class="fig-btn" aria-pressed="false">1:1</button></div></figure></section>
+<section class="sec" id="m2-memory"><h3 class="sub-h">存储层次</h3><figure class="fig" data-fit="1" aria-label="存储层次：容量、延迟、带宽"><figcaption class="fig-cap"><span class="fig-cap-n">延迟为单线程 pointer chasing 实测（预热后 3 次取最小），按 1750 MHz 折算 ns；带宽为实测，另有标注的除外</span></figcaption><div class="fig-plate" style="--fw:1100"><svg class="fig-svg" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 56 1100 642" font-family="Noto Sans SC, sans-serif">
+<text x="20.0" y="90.0" font-size="12.5" font-weight="bold" fill="var(--ka)" text-anchor="start">层级</text>
+<text x="300.0" y="90.0" font-size="12.5" font-weight="bold" fill="var(--ka)" text-anchor="start">容量</text>
+<text x="560.0" y="90.0" font-size="12.5" font-weight="bold" fill="var(--ka)" text-anchor="start">访问延迟</text>
+<text x="850.0" y="90.0" font-size="12.5" font-weight="bold" fill="var(--ka)" text-anchor="start">带宽</text>
+<text x="640.0" y="90.0" font-size="11" fill="var(--kc)" text-anchor="start">粗条：最小值；细线：延伸到最大值</text>
+<polyline points="20.0,100.0 1080.0,100.0" fill="none" stroke="var(--ko)" stroke-width="1"/>
+<polygon points="116,112 164,112 176,162 104,162" fill="var(--kB)" stroke="var(--kl)" stroke-width="1.2"/>
+<text x="140.0" y="140.8" font-size="10.5" font-weight="bold" fill="var(--ka)" text-anchor="middle">寄存器</text>
+<text x="300.0" y="133.0" font-size="12" fill="var(--kb)" text-anchor="start">每 SM 512 KB</text>
+<text x="300.0" y="151.0" font-size="12" fill="var(--kb)" text-anchor="start">全芯片 30 MB</text>
+<text x="560.0" y="142.0" font-size="12" fill="var(--kb)" text-anchor="start">指令直接读写</text>
+<text x="850.0" y="142.0" font-size="12" fill="var(--kb)" text-anchor="start">—</text>
+<polyline points="20.0,166.0 1080.0,166.0" fill="none" stroke="var(--kr)" stroke-width="1"/>
+<polygon points="104,170 176,170 188,220 92,220" fill="var(--kB)" stroke="var(--kl)" stroke-width="1.2"/>
+<text x="140.0" y="199.5" font-size="12.5" font-weight="bold" fill="var(--ka)" text-anchor="middle">共享内存</text>
+<text x="300.0" y="191.0" font-size="12" fill="var(--kb)" text-anchor="start">每 SM 192 KB（独立于 L1）</text>
+<text x="300.0" y="209.0" font-size="12" fill="var(--kb)" text-anchor="start">全芯片 11.2 MB</text>
+<path d="M560.0,172.0 h14.1 a4,4 0 0 1 4,4 v2.0 a4,4 0 0 1 -4,4 h-14.1 z" fill="var(--ke)"/>
+<text x="560.0" y="200.0" font-size="11.5" fill="var(--kb)" text-anchor="start">依赖 load 69 周期 ≈ 39 ns</text>
+<text x="850.0" y="191.0" font-size="12" fill="var(--kb)" text-anchor="start">每 SM 约 178 B/周期（v4 读）</text>
+<text x="850.0" y="209.0" font-size="12" fill="var(--kb)" text-anchor="start">全芯片 ≈ 18.7 TB/s（推算）</text>
+<polyline points="20.0,224.0 1080.0,224.0" fill="none" stroke="var(--kr)" stroke-width="1"/>
+<polygon points="92,228 188,228 200,278 80,278" fill="var(--kB)" stroke="var(--kl)" stroke-width="1.2"/>
+<text x="140.0" y="257.5" font-size="12.5" font-weight="bold" fill="var(--ka)" text-anchor="middle">L1 缓存</text>
+<text x="300.0" y="249.0" font-size="12" fill="var(--kb)" text-anchor="start">每 2 个 SM 共用 128 KB（推断）</text>
+<text x="300.0" y="267.0" font-size="12" fill="var(--kb)" text-anchor="start">全芯片 30 对共 3.0 MB</text>
+<path d="M560.0,230.0 h40.7 a4,4 0 0 1 4,4 v2.0 a4,4 0 0 1 -4,4 h-40.7 z" fill="var(--ke)"/>
+<text x="560.0" y="258.0" font-size="11.5" fill="var(--kb)" text-anchor="start">170 周期 ≈ 97 ns</text>
+<text x="850.0" y="258.0" font-size="12" fill="var(--kb)" text-anchor="start">只读 4.3 TB/s（64 KB 区域）</text>
+<polyline points="20.0,282.0 1080.0,282.0" fill="none" stroke="var(--kr)" stroke-width="1"/>
+<polygon points="80,286 200,286 212,336 68,336" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="140.0" y="315.5" font-size="12.5" font-weight="bold" fill="var(--ka)" text-anchor="middle">中间级缓存</text>
+<text x="300.0" y="307.0" font-size="12" fill="var(--kb)" text-anchor="start">同组 SM 共用约 1.5–2 MB（推断）</text>
+<text x="300.0" y="325.0" font-size="12" fill="var(--kb)" text-anchor="start">8 个 SM 的组 / 6 个 SM 的组</text>
+<path d="M560.0,288.0 h53.4 a4,4 0 0 1 4,4 v2.0 a4,4 0 0 1 -4,4 h-53.4 z" fill="var(--ke)"/>
+<text x="560.0" y="316.0" font-size="11.5" fill="var(--kb)" text-anchor="start">218 周期 ≈ 125 ns</text>
+<text x="850.0" y="316.0" font-size="12" fill="var(--kb)" text-anchor="start">只读 2.8 TB/s（1 MB 区域）</text>
+<polyline points="20.0,340.0 1080.0,340.0" fill="none" stroke="var(--kr)" stroke-width="1"/>
+<polygon points="68,344 212,344 224,394 56,394" fill="var(--ku)" stroke="var(--ke)" stroke-width="1.2"/>
+<text x="140.0" y="373.5" font-size="12.5" font-weight="bold" fill="var(--ka)" text-anchor="middle">L2 缓存</text>
+<text x="300.0" y="365.0" font-size="12" fill="var(--kb)" text-anchor="start">60 MB，全芯片共享</text>
+<text x="300.0" y="383.0" font-size="12" fill="var(--kb)" text-anchor="start">可驻留上限 50 MB</text>
+<path d="M560.0,346.0 h101.9 a4,4 0 0 1 4,4 v2.0 a4,4 0 0 1 -4,4 h-101.9 z" fill="var(--ke)"/>
+<polyline points="665.9,351.0 681.2,351.0" fill="none" stroke="var(--ke)" stroke-width="2"/>
+<circle cx="681.2" cy="351.0" r="3" fill="var(--ke)" stroke="var(--kE)" stroke-width="2"/>
+<text x="560.0" y="374.0" font-size="11.5" fill="var(--kb)" text-anchor="start">403–461 周期 ≈ 230–263 ns</text>
+<text x="560.0" y="389.0" font-size="11.5" fill="var(--kb)" text-anchor="start">随读取者的 SM 位置变化</text>
+<text x="850.0" y="374.0" font-size="12" fill="var(--kb)" text-anchor="start">只读 2.3 TB/s（32 MB 区域）</text>
+<polyline points="20.0,398.0 1080.0,398.0" fill="none" stroke="var(--kr)" stroke-width="1"/>
+<polygon points="56,402 224,402 236,452 44,452" fill="var(--kA)" stroke="var(--kj)" stroke-width="1.2"/>
+<text x="140.0" y="431.5" font-size="12.5" font-weight="bold" fill="var(--ka)" text-anchor="middle">显存（GDDR6）</text>
+<text x="300.0" y="423.0" font-size="12" fill="var(--kb)" text-anchor="start">81,920 MiB · GDDR6</text>
+<text x="300.0" y="441.0" font-size="12" fill="var(--kb)" text-anchor="start">640 位总线（Samsung 颗粒）</text>
+<path d="M560.0,404.0 h156.9 a4,4 0 0 1 4,4 v2.0 a4,4 0 0 1 -4,4 h-156.9 z" fill="var(--ke)"/>
+<polyline points="720.9,409.0 768.2,409.0" fill="none" stroke="var(--ke)" stroke-width="2"/>
+<circle cx="768.2" cy="409.0" r="3" fill="var(--ke)" stroke="var(--kE)" stroke-width="2"/>
+<text x="560.0" y="432.0" font-size="11.5" fill="var(--kb)" text-anchor="start">350 ns（256 MB）～ 453 ns（4 GB）</text>
+<text x="560.0" y="447.0" font-size="11.5" fill="var(--kb)" text-anchor="start">大区域含 TLB 未命中</text>
+<text x="850.0" y="423.0" font-size="12" fill="var(--kb)" text-anchor="start">copy 1.39 TB/s（理论 1.60）</text>
+<text x="850.0" y="441.0" font-size="12" fill="var(--kb)" text-anchor="start">只读 1.48 TB/s</text>
+<polyline points="20.0,456.0 1080.0,456.0" fill="none" stroke="var(--kr)" stroke-width="1"/>
+<polygon points="44,460 236,460 248,510 32,510" fill="var(--ky)" stroke="var(--kf)" stroke-width="1.2"/>
+<text x="140.0" y="489.5" font-size="12.5" font-weight="bold" fill="var(--ka)" text-anchor="middle">对端卡（MTLink）</text>
+<text x="300.0" y="481.0" font-size="12" fill="var(--kb)" text-anchor="start">7 张卡 × 81,920 MiB</text>
+<text x="300.0" y="499.0" font-size="12" fill="var(--kb)" text-anchor="start">全部直连，每张 2 条链路</text>
+<text x="560.0" y="490.0" font-size="12" fill="var(--kb)" text-anchor="start">—</text>
+<text x="850.0" y="481.0" font-size="12" fill="var(--kb)" text-anchor="start">P2P 单向 35 GB/s</text>
+<text x="850.0" y="499.0" font-size="12" fill="var(--kb)" text-anchor="start">双向 68 GB/s</text>
+<polyline points="20.0,514.0 1080.0,514.0" fill="none" stroke="var(--kr)" stroke-width="1"/>
+<polygon points="32,518 248,518 260,568 20,568" fill="var(--ky)" stroke="var(--kf)" stroke-width="1.2"/>
+<text x="140.0" y="547.5" font-size="12.5" font-weight="bold" fill="var(--ka)" text-anchor="middle">主机内存（PCIe Gen5 ×16）</text>
+<text x="300.0" y="548.0" font-size="12" fill="var(--kb)" text-anchor="start">—</text>
+<text x="560.0" y="548.0" font-size="12" fill="var(--kb)" text-anchor="start">—</text>
+<text x="850.0" y="539.0" font-size="12" fill="var(--kb)" text-anchor="start">主机→GPU 57 GB/s</text>
+<text x="850.0" y="557.0" font-size="12" fill="var(--kb)" text-anchor="start">GPU→主机 56 GB/s</text>
+<polyline points="20.0,572.0 1080.0,572.0" fill="none" stroke="var(--kr)" stroke-width="1"/>
+<text x="560.0" y="588.0" font-size="11" fill="var(--kc)" text-anchor="middle">0 ns</text>
+<text x="606.0" y="588.0" font-size="11" fill="var(--kc)" text-anchor="middle">100 ns</text>
+<text x="652.0" y="588.0" font-size="11" fill="var(--kc)" text-anchor="middle">200 ns</text>
+<text x="698.0" y="588.0" font-size="11" fill="var(--kc)" text-anchor="middle">300 ns</text>
+<text x="744.0" y="588.0" font-size="11" fill="var(--kc)" text-anchor="middle">400 ns</text>
+<text x="790.0" y="588.0" font-size="11" fill="var(--kc)" text-anchor="middle">500 ns</text>
+<rect x="20.0" y="604.0" width="1060.0" height="74.0" rx="6" fill="var(--kt)" stroke="var(--kg)" stroke-width="1.2"/>
+<text x="36.0" y="625.0" font-size="12.5" font-weight="bold" fill="var(--ka)" text-anchor="start">Little 定律：在途字节数 = 带宽 × 延迟</text>
+<text x="36.0" y="645.0" font-size="12" fill="var(--kb)" text-anchor="start">跑满显存需要在途 ≈ 1.39 TB/s × 369 ns（1 GiB 区域）≈ 0.51 MB：60 个 SM 平均每个 ≈ 9 KB</text>
+<text x="36.0" y="665.0" font-size="12" fill="var(--kb)" text-anchor="start">L1 与中间级缓存的容量、共用范围由“两个或多个 SM 同时走各自的环，共用则互相挤出、延迟升高”得出，均为推断</text>
+</svg></div><div class="fig-foot"><button type="button" class="fig-btn" aria-pressed="false">1:1</button></div></figure></section>
+<section class="sec" id="m2-compute"><h3 class="sub-h">算力与 roofline</h3><figure class="fig" data-fit="1" aria-label="算力与 roofline"><figcaption class="fig-cap"><span class="fig-cap-n">TCE 矩阵单元（SQMMA）为 tl.dot 的峰值（矩阵乘满载时 SM 1938 MHz），向量单元为 FMA 的峰值（SM 1865 MHz）；60 个 SM，空载 1750 MHz</span></figcaption><div class="fig-plate" style="--fw:1100"><svg class="fig-svg" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 58 1100 550" font-family="Noto Sans SC, sans-serif">
+<text x="20.0" y="92.0" font-size="13" font-weight="bold" fill="var(--ka)" text-anchor="start">各精度实测峰值（TFLOPS；INT8 为 TOPS）</text>
+<polyline points="190.0,126.0 190.0,398.0" fill="none" stroke="var(--kr)" stroke-width="1"/>
+<text x="190.0" y="413.0" font-size="11" fill="var(--kc)" text-anchor="middle">0</text>
+<polyline points="252.5,126.0 252.5,398.0" fill="none" stroke="var(--kr)" stroke-width="1"/>
+<text x="252.5" y="413.0" font-size="11" fill="var(--kc)" text-anchor="middle">250</text>
+<polyline points="315.0,126.0 315.0,398.0" fill="none" stroke="var(--kr)" stroke-width="1"/>
+<text x="315.0" y="413.0" font-size="11" fill="var(--kc)" text-anchor="middle">500</text>
+<polyline points="377.5,126.0 377.5,398.0" fill="none" stroke="var(--kr)" stroke-width="1"/>
+<text x="377.5" y="413.0" font-size="11" fill="var(--kc)" text-anchor="middle">750</text>
+<polyline points="440.0,126.0 440.0,398.0" fill="none" stroke="var(--kr)" stroke-width="1"/>
+<text x="440.0" y="413.0" font-size="11" fill="var(--kc)" text-anchor="middle">1,000</text>
+<text x="20.0" y="148.0" font-size="12" fill="var(--kb)" text-anchor="start">FP8 · 矩阵单元</text>
+<path d="M190.0,133.0 h225.2 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-225.2 z" fill="var(--ke)"/>
+<text x="425.2" y="148.0" font-size="11.5" fill="var(--ka)" text-anchor="start">917</text>
+<text x="20.0" y="182.0" font-size="12" fill="var(--kb)" text-anchor="start">INT8 · 矩阵单元</text>
+<path d="M190.0,167.0 h225.5 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-225.5 z" fill="var(--ke)"/>
+<text x="425.5" y="182.0" font-size="11.5" fill="var(--ka)" text-anchor="start">918</text>
+<text x="20.0" y="216.0" font-size="12" fill="var(--kb)" text-anchor="start">BF16 · 矩阵单元</text>
+<path d="M190.0,201.0 h110.4 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-110.4 z" fill="var(--ke)"/>
+<text x="310.4" y="216.0" font-size="11.5" fill="var(--ka)" text-anchor="start">458</text>
+<text x="20.0" y="250.0" font-size="12" fill="var(--kb)" text-anchor="start">FP16 · 矩阵单元</text>
+<path d="M190.0,235.0 h110.9 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-110.9 z" fill="var(--ke)"/>
+<text x="310.9" y="250.0" font-size="11.5" fill="var(--ka)" text-anchor="start">460</text>
+<text x="20.0" y="284.0" font-size="12" fill="var(--kb)" text-anchor="start">TF32 · 矩阵单元</text>
+<path d="M190.0,269.0 h51.7 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-51.7 z" fill="var(--ke)"/>
+<text x="251.7" y="284.0" font-size="11.5" fill="var(--ka)" text-anchor="start">223</text>
+<text x="20.0" y="318.0" font-size="12" fill="var(--kb)" text-anchor="start">FP32 · 向量单元</text>
+<path d="M190.0,303.0 h2.8 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-2.8 z" fill="var(--ke)"/>
+<text x="202.8" y="318.0" font-size="11.5" fill="var(--ka)" text-anchor="start">27.4</text>
+<text x="20.0" y="352.0" font-size="12" fill="var(--kb)" text-anchor="start">FP16x2 · 向量单元</text>
+<path d="M190.0,337.0 h0.5 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-0.5 z" fill="var(--ke)"/>
+<text x="200.5" y="352.0" font-size="11.5" fill="var(--ka)" text-anchor="start">18.2</text>
+<text x="20.0" y="386.0" font-size="12" fill="var(--kb)" text-anchor="start">FP64 · 向量单元</text>
+<rect x="190.0" y="371.0" width="2.6" height="20" fill="var(--ke)"/>
+<text x="198.6" y="386.0" font-size="11.5" fill="var(--ka)" text-anchor="start">10.4</text>
+<text x="20.0" y="445.0" font-size="11.5" fill="var(--kc)" text-anchor="start">库（torch → muBLAS，8192³）：BF16 377、FP16 368、TF32 186、</text>
+<text x="20.0" y="463.0" font-size="11.5" fill="var(--kc)" text-anchor="start">SGEMM 27.1；FP8 e4m3 707、e5m2 720（_scaled_mm）；DGEMM（4096³）13.2</text>
+<text x="20.0" y="481.0" font-size="11.5" fill="var(--kc)" text-anchor="start">torch_musa 没有 torch._int_mm；</text>
+<text x="20.0" y="499.0" font-size="11.5" fill="var(--kc)" text-anchor="start">Triton INT8 GEMM 8192³ 最高 258 TOPS（B 为 [K,N]，未调优）</text>
+<text x="20.0" y="517.0" font-size="11.5" fill="var(--kc)" text-anchor="start">矩阵单元峰值：tl.dot，每 SM 2 个 4-warp program，操作数常驻共享内存</text>
+<text x="20.0" y="535.0" font-size="11.5" fill="var(--kc)" text-anchor="start">BF16 的 tl.dot 峰值比库 GEMM 高 21%，二者口径不同（前者不含访存）</text>
+<text x="20.0" y="553.0" font-size="11.5" fill="var(--kc)" text-anchor="start">比例：FP8 = INT8 ≈ 2.0 × BF16，TF32 ≈ 0.5 × BF16</text>
+<text x="540.0" y="92.0" font-size="13" font-weight="bold" fill="var(--ka)" text-anchor="start">Roofline（显存带宽 1.39 TB/s）</text>
+<polyline points="600.0,100.0 600.0,470.0" fill="none" stroke="var(--kr)" stroke-width="1"/>
+<polyline points="600.0,470.0 1060.0,470.0" fill="none" stroke="var(--kr)" stroke-width="1"/>
+<text x="600.0" y="486.0" font-size="11" fill="var(--kc)" text-anchor="middle">0.1</text>
+<text x="594.0" y="474.0" font-size="11" fill="var(--kc)" text-anchor="end">0.1</text>
+<polyline points="715.0,100.0 715.0,470.0" fill="none" stroke="var(--kr)" stroke-width="1"/>
+<polyline points="600.0,377.5 1060.0,377.5" fill="none" stroke="var(--kr)" stroke-width="1"/>
+<text x="715.0" y="486.0" font-size="11" fill="var(--kc)" text-anchor="middle">1</text>
+<text x="594.0" y="381.5" font-size="11" fill="var(--kc)" text-anchor="end">1</text>
+<polyline points="830.0,100.0 830.0,470.0" fill="none" stroke="var(--kr)" stroke-width="1"/>
+<polyline points="600.0,285.0 1060.0,285.0" fill="none" stroke="var(--kr)" stroke-width="1"/>
+<text x="830.0" y="486.0" font-size="11" fill="var(--kc)" text-anchor="middle">10</text>
+<text x="594.0" y="289.0" font-size="11" fill="var(--kc)" text-anchor="end">10</text>
+<polyline points="945.0,100.0 945.0,470.0" fill="none" stroke="var(--kr)" stroke-width="1"/>
+<polyline points="600.0,192.5 1060.0,192.5" fill="none" stroke="var(--kr)" stroke-width="1"/>
+<text x="945.0" y="486.0" font-size="11" fill="var(--kc)" text-anchor="middle">100</text>
+<text x="594.0" y="196.5" font-size="11" fill="var(--kc)" text-anchor="end">100</text>
+<polyline points="1060.0,100.0 1060.0,470.0" fill="none" stroke="var(--kr)" stroke-width="1"/>
+<polyline points="600.0,100.0 1060.0,100.0" fill="none" stroke="var(--kr)" stroke-width="1"/>
+<text x="1060.0" y="486.0" font-size="11" fill="var(--kc)" text-anchor="middle">1000</text>
+<text x="594.0" y="104.0" font-size="11" fill="var(--kc)" text-anchor="end">1000</text>
+<text x="830.0" y="506.0" font-size="12" fill="var(--kb)" text-anchor="middle">算术强度（FLOP / 字节）</text>
+<text x="552.0" y="285.0" font-size="12" fill="var(--kb)" text-anchor="middle" transform="rotate(-90 552.0 285.0)">可达算力（TFLOPS）</text>
+<polyline points="600.0,456.8 1039.3,103.4" fill="none" stroke="var(--kp)" stroke-width="2"/>
+<polyline points="1004.6,131.4 1060.0,131.4" fill="none" stroke="var(--ke)" stroke-width="2"/>
+<circle cx="1004.6" cy="131.4" r="4.5" fill="var(--ke)" stroke="var(--kE)" stroke-width="2"/>
+<polyline points="1039.3,103.4 1060.0,103.4" fill="none" stroke="var(--kf)" stroke-width="2"/>
+<circle cx="1039.3" cy="103.4" r="4.5" fill="var(--kf)" stroke="var(--kE)" stroke-width="2"/>
+<circle cx="625.5" cy="436.3" r="4.5" fill="var(--ka)" stroke="var(--kE)" stroke-width="2"/>
+<text x="633.5" y="452.3" font-size="11.5" fill="var(--ka)" text-anchor="start">逐元素加法 0.17</text>
+<circle cx="715.0" cy="364.3" r="4.5" fill="var(--ka)" stroke="var(--kE)" stroke-width="2"/>
+<text x="723.0" y="380.3" font-size="11.5" fill="var(--ka)" text-anchor="start">decode 线性层 T=1</text>
+<circle cx="853.1" cy="253.2" r="4.5" fill="var(--ka)" stroke="var(--kE)" stroke-width="2"/>
+<text x="861.1" y="269.2" font-size="11.5" fill="var(--ka)" text-anchor="start">T=16</text>
+<circle cx="986.1" cy="146.3" r="4.5" fill="var(--ka)" stroke="var(--kE)" stroke-width="2"/>
+<text x="994.1" y="162.3" font-size="11.5" fill="var(--ka)" text-anchor="start">T=256</text>
+<polyline points="600.0,526.0 618.0,526.0" fill="none" stroke="var(--kp)" stroke-width="2"/>
+<text x="624.0" y="530.0" font-size="11" fill="var(--kb)" text-anchor="start">显存屋顶 1.39 TB/s</text>
+<polyline points="835.8,526.0 853.8,526.0" fill="none" stroke="var(--ke)" stroke-width="2"/>
+<text x="859.8" y="530.0" font-size="11" fill="var(--kb)" text-anchor="start">BF16 屋顶 458 TFLOPS · 拐点 330</text>
+<polyline points="600.0,546.0 618.0,546.0" fill="none" stroke="var(--kf)" stroke-width="2"/>
+<text x="624.0" y="550.0" font-size="11" fill="var(--kb)" text-anchor="start">INT8 / FP8 屋顶 918 · 拐点 661</text>
+<text x="600.0" y="570.0" font-size="11" fill="var(--kc)" text-anchor="start">线性层：[T, 4096] × [4096, 4096]，BF16；算术强度 ≈ T</text>
+<text x="600.0" y="588.0" font-size="11" fill="var(--kc)" text-anchor="start">拐点（FLOP / 字节）= 屋顶 ÷ 显存带宽；INT8 屋顶为 TOPS、FP8 为 TFLOPS，数值相同</text>
+</svg></div><div class="fig-foot"><button type="button" class="fig-btn" aria-pressed="false">1:1</button></div></figure></section>
+<section class="sec" id="m2-params"><h3 class="sub-h">参数表</h3><div class="dtable"><div class="dt-group">芯片</div>
+<div class="dt-row"><div class="dt-k">架构、计算能力</div><div class="dt-v">PH1（SDK 中的架构代号），MUSA 计算能力 3.1</div><div class="dt-s"><span class="tag t-q">查询</span><span class="tag t-s">SDK</span></div></div>
+<div class="dt-row"><div class="dt-k">SM 数</div><div class="dt-v">60；SM 编号按 8 个一组对齐到 0–63，实测只出现 0–53 与 56–61，后两组各缺末尾一对</div><div class="dt-s"><span class="tag t-q">查询</span><span class="tag t-m">实测</span></div></div>
+<div class="dt-row"><div class="dt-k">SM 分组</div><div class="dt-v">8 组：6 组各 8 个相邻编号的 SM，2 组（48–53、56–61）各 6 个；cluster 的 CTA 总落在同一组内。每组的 SM 两两（2k、2k+1）配成一对共用 L1，组内共用约 1.5–2 MB 中间级缓存</div><div class="dt-s"><span class="tag t-m">实测</span><span class="tag t-i">推断</span></div></div>
+<div class="dt-row"><div class="dt-k">SM 频率</div><div class="dt-v">空载 1750 MHz（clock64 与 mthreads‑gmi 一致；设备属性 clockRate 报 1500 MHz，不符）；负载下 mthreads‑gmi 报告 1651–1945 MHz，随负载变化</div><div class="dt-s"><span class="tag t-m">实测</span></div></div>
+<div class="dt-row"><div class="dt-k">功耗上限</div><div class="dt-v">950 W（可调范围 600–950 W）</div><div class="dt-s"><span class="tag t-q">查询</span></div></div>
+<div class="dt-group">SM</div>
+<div class="dt-row"><div class="dt-k">每 SM 组成</div><div class="dt-v">4 个发射单元，warp w 在单元 w mod 4（推断）；单个 warp 约 0.21 条/周期（约 4 周期发 1 条），32 个 warp 约 3.57–3.90 条/周期；FP32 FMA 每 SM 每周期 253 FLOP；矩阵单元由 4 个 warp 为一组发射（SQMMA）</div><div class="dt-s"><span class="tag t-s">SDK</span><span class="tag t-m">实测</span><span class="tag t-i">推断</span></div></div>
+<div class="dt-row"><div class="dt-k">每 SM 线程、warp、CTA 上限</div><div class="dt-v">实测同时驻留 2,048 线程（64 个 warp）、32 个 CTA，CTA 按 4 个 warp（128 线程）的粒度占线程槽；设备属性与占用率 API 报 3,072 线程、256 个 CTA，比实测多</div><div class="dt-s"><span class="tag t-q">查询</span><span class="tag t-m">实测</span></div></div>
+<div class="dt-row"><div class="dt-k">每 SM 寄存器</div><div class="dt-v">131,072 × 32 位（512 KB）</div><div class="dt-s"><span class="tag t-q">查询</span></div></div>
+<div class="dt-row"><div class="dt-k">每线程寄存器上限</div><div class="dt-v">Triton 内核用到 256 个且无溢出；驻留微基准的 mcc 内核超过 80 个就溢出到本地内存。分配粒度不超过 4：256 线程的 CTA 在报告 63–67 个寄存器时每 SM 驻留 7 个、71–80 个时 6 个，粒度 8 与这两级台阶不符</div><div class="dt-s"><span class="tag t-m">实测</span></div></div>
+<div class="dt-row"><div class="dt-k">每 SM 共享内存</div><div class="dt-v">192 KB（196,608 B），独立于 L1</div><div class="dt-s"><span class="tag t-q">查询</span><span class="tag t-m">实测</span></div></div>
+<div class="dt-row"><div class="dt-k">每 CTA 线程、共享内存</div><div class="dt-v">线程 ≤ 1,024；动态共享内存 ≤ 196,596 B（另有每个 kernel 12 B 静态），默认即可用到，无系统保留</div><div class="dt-s"><span class="tag t-q">查询</span><span class="tag t-m">实测</span></div></div>
+<div class="dt-row"><div class="dt-k">TME</div><div class="dt-v">张量块搬运单元（对应 H20 的 TMA、PPU 的 AIU）：按张量描述符把 1D–5D 块异步写入共享内存，用异步屏障通知完成，SQMMA 直接从共享内存读操作数。Triton 中由 TensorDescriptor 的 desc.load 生成；tle.load(..., is_async=True) 生成逐线程异步拷贝（memcpy.g2s）。带宽 TME 1.50、异步拷贝 1.50、直接 load 1.30 TB/s；依赖读取一块 64×64 bf16 为 4,124、4,714、5,811 周期；BF16 8192³ GEMM：A、B 走 TME 241、普通 tl.load 流水 147 TFLOPS</div><div class="dt-s"><span class="tag t-s">SDK</span><span class="tag t-m">实测</span></div></div>
+<div class="dt-row"><div class="dt-k">同步原语</div><div class="dt-v">异步屏障 64 个（__musa_async_*，id 0–63，测到的 id 64–70 与 id−64 为同一个）；bar.sync 命名屏障 SDK 里有声明（__barrier_sync、__barrier_sync_count），但编译器后端挂起，不可用</div><div class="dt-s"><span class="tag t-m">实测</span></div></div>
+<div class="dt-row"><div class="dt-k">cluster</div><div class="dt-v">支持：大小 1–6 可启动，7 起启动失败；__musa_cluster_sync() 实测有效；没有跨 CTA 访问共享内存的通路：SDK 的 map_shared_rank 是把共享内存经全局内存的 cluster 缓冲区中转，不是直接访问</div><div class="dt-s"><span class="tag t-s">SDK</span><span class="tag t-m">实测</span></div></div>
+<div class="dt-row"><div class="dt-k">复制引擎</div><div class="dt-v">1 个</div><div class="dt-s"><span class="tag t-q">查询</span></div></div>
+<div class="dt-row"><div class="dt-k">矩阵单元接口</div><div class="dt-v">接口名 SQMMA：操作数描述符指向共享内存，累加器在寄存器；Triton 的 tl.dot 要 num_warps ≥ 4 才生成。没有 NVIDIA 式从共享内存读的 ldmatrix，WMMA 的矩阵读在 mp_31 上展开成普通 LMA.LD；编译器另有面向全局内存的 DMA.LDM.1D/2D，本次未测</div><div class="dt-s"><span class="tag t-s">SDK</span><span class="tag t-m">实测</span></div></div>
+<div class="dt-group">存储</div>
+<div class="dt-row"><div class="dt-k">L1</div><div class="dt-v">每 2 个 SM（2k、2k+1）共用 128 KB，与共享内存申请量无关；只读 4.3 TB/s（64 KB 区域）</div><div class="dt-s"><span class="tag t-m">实测</span><span class="tag t-i">推断</span></div></div>
+<div class="dt-row"><div class="dt-k">中间级缓存</div><div class="dt-v">同组 SM 共用，容量约 1.5–2 MB；只读 2.8 TB/s（1 MB 区域）</div><div class="dt-s"><span class="tag t-m">实测</span><span class="tag t-i">推断</span></div></div>
+<div class="dt-row"><div class="dt-k">L2</div><div class="dt-v">60 MB，全芯片共享，可驻留（persisting）上限 50 MB；命中延迟只与读取者所在的 SM 有关；只读 2.3 TB/s（32 MB 区域）</div><div class="dt-s"><span class="tag t-q">查询</span><span class="tag t-m">实测</span></div></div>
+<div class="dt-row"><div class="dt-k">共享内存读带宽</div><div class="dt-v">32 个 bank × 4 B；v4 读每 SM 约 178 B/周期（32 个 warp）</div><div class="dt-s"><span class="tag t-m">实测</span></div></div>
+<div class="dt-row"><div class="dt-k">显存</div><div class="dt-v">GDDR6（Samsung 颗粒）81,920 MiB，640 位总线，等效 20 Gb/s/引脚，标称 1.60 TB/s。类型与厂商由厂商管理库 MTML 查得（mthreads‑gmi 不打印；MTML 的类型枚举只有 LPDDR4 与 GDDR6 两项）；颗粒数未给出</div><div class="dt-s"><span class="tag t-q">查询</span></div></div>
+<div class="dt-row"><div class="dt-k">显存理论带宽</div><div class="dt-v">1.60 TB/s（640 位 × 20 Gb/s ÷ 8，与 gmi 的 1600 GB/s 一致）</div><div class="dt-s"><span class="tag t-i">推断</span></div></div>
+<div class="dt-row"><div class="dt-k">显存实测带宽</div><div class="dt-v">copy 1.39 TB/s（理论的 87%）；持续满载 1.37 TB/s；只读 1.48 TB/s</div><div class="dt-s"><span class="tag t-m">实测</span></div></div>
+<div class="dt-row"><div class="dt-k">访问延迟</div><div class="dt-v">共享内存 69 周期（39 ns）；L1 170（97 ns）；中间级 218（125 ns）；L2 403–461（230–263 ns）；显存 612–792（350–453 ns）</div><div class="dt-s"><span class="tag t-m">实测</span></div></div>
+<div class="dt-group">算力</div>
+<div class="dt-row"><div class="dt-k">矩阵单元</div><div class="dt-v">FP8 917 TFLOPS、INT8 918 TOPS、FP16 460、BF16 458、TF32 223 TFLOPS（tl.dot，操作数常驻共享内存）；每 SM 2 个 4‑warp program 时最高（只扫描了 1、2 个）。库（8192³）：BF16 377、FP16 368、TF32 186、FP8 707（e4m3）；Triton INT8 GEMM 最高 258 TOPS，torch_musa 没有 _int_mm</div><div class="dt-s"><span class="tag t-m">实测</span></div></div>
+<div class="dt-row"><div class="dt-k">向量单元</div><div class="dt-v">FP32 27.4、FP16x2 18.2、FP64 10.4 TFLOPS；半精度 FMA 汇编中 half2 被拆成 2 条标量指令</div><div class="dt-s"><span class="tag t-m">实测</span></div></div>
+<div class="dt-row"><div class="dt-k">Roofline 拐点</div><div class="dt-v">BF16 330、FP8 / INT8 661 FLOP/字节</div><div class="dt-s"><span class="tag t-i">推断</span><span class="tag-note">tl.dot 峰值 ÷ 1.39 TB/s</span></div></div>
+<div class="dt-group">互连</div>
+<div class="dt-row"><div class="dt-k">PCIe</div><div class="dt-v">Gen5 ×16；主机→GPU 57 GB/s，GPU→主机 56 GB/s</div><div class="dt-s"><span class="tag t-q">查询</span><span class="tag t-m">实测</span></div></div>
+<div class="dt-row"><div class="dt-k">MTLink</div><div class="dt-v">每卡 14 条链路，8 卡全互连（每对卡 2 条）；P2P 单向 35 GB/s，双向 68 GB/s；链路速率没有查询接口</div><div class="dt-s"><span class="tag t-q">查询</span><span class="tag t-m">实测</span></div></div></div></section></section>
+</main>
+<footer class="hardware-footer wrap"><span>© 2026 ZIXU WANG / HARDWARE REFERENCE<br>
+图表及数据参考 <a href="https://page.linspace.xyz/hardware" target="_blank" rel="noopener noreferrer">linspace</a>，原作者的标注尚未在本站逐项复测。</span><a href="#hardware-main">回到正文 ↑</a></footer>
+</body></html>

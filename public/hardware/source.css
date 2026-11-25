@@ -1,0 +1,336 @@
+
+/* 版式：顶栏 → 七张卡片（六个型号在前，横向对比在末）→ 所选卡片的面板。
+   型号页依次为大字号数据区、工程图版、完整参数表；对比页依次为七项指标的条形与完整矩阵。
+   深色优先，方角，近黑底配抬升面，描边仅用于分层；每个型号一个识别色。 */
+:root{
+  color-scheme: dark;
+  --tmix:#fff; --tpct:96%; --btn-on:#2a6fc2;
+  --bg:#0a0c0f;
+  --card:#111419;
+  --card2:#171b21;
+  --plate:var(--kE);
+  --fg:#eef1f5;
+  --fg2:#9fa9b6;
+  --fg3:#7d8794;
+  --line:#242a33;
+  --line2:#333b47;
+  --accent:#3987e5;
+  --tag-m:#45d19b; --tag-q:#6aa5f4; --tag-a:#b795ea; --tag-s:#e3ad4a; --tag-i:#8f99a6;
+  --c-h20:#3987e5;
+  --c-ppu:#d95926;
+  --c-mtt:#199e70;
+  --c-metax:#c98500;
+  --c-hygon:#9085e9;
+  --c-ascend:#d55181;
+
+  /* ink1 */ --ka:#dceaf7; --kb:#d8d7d4;
+  /* ink2 */ --kc:#a0acbc;
+  /* acc */ --kd:#57daa2; --ke:#72c0ff; --kf:#f97542; --kg:#db9000; --kh:#53967e; --ki:#867eb0; --kj:#b1adff; --kk:#65a6f4; --kl:#5089cc; --km:#9a90e2;
+  /* line */ --kn:#535c65; --ko:#43484e; --kp:#606a75;
+  /* fill */ --kq:#252f2c; --kr:#333537; --ks:#252627; --kt:#2f291c; --ku:#2c3138; --kv:#35383c; --kw:#232725; --kx:#2b2b2c; --ky:#322a25; --kz:#292e34; --kA:#312f37; --kB:#282b2f; --kC:#232425; --kD:#2b2a2f;
+  /* plate */ --kE:#14181e;
+  /* 文字用的强调色 */ --kt1:#6396d2; --kt2:#57daa2;
+
+  --sans:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --gut:clamp(18px,4vw,56px);
+  --maxw:1320px;
+  --r:0px;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  color-scheme: light;
+  --tmix:#000; --tpct:87%; --btn-on:#2a6fc2;
+  --bg:#e9ecef;
+  --card:#ffffff;
+  --card2:#f4f6f8;
+  --plate:var(--kE);
+  --fg:#0d1217;
+  --fg2:#445060;
+  --fg3:#5c6674;
+  --line:#d3d8de;
+  --line2:#b4bbc4;
+  --accent:#2a78d6;
+  --tag-m:#086947; --tag-q:#1d5aae; --tag-a:#6a3fae; --tag-s:#7b5500; --tag-i:#565d66;
+  --c-h20:#2a78d6;
+  --c-ppu:#c9552a;
+  --c-mtt:#108a63;
+  --c-metax:#9a6a00;
+  --c-hygon:#5340c0;
+  --c-ascend:#c0407a;
+
+  /* ink1 */ --ka:#1f2933; --kb:#52514e;
+  /* ink2 */ --kc:#5d6a7a;
+  /* acc */ --kd:#1baf7a; --ke:#2a78d6; --kf:#eb6834; --kg:#eda100; --kh:#8fd3b9; --ki:#b9b1e6; --kj:#4a3aa7; --kk:#4f8fdc; --kl:#6da7ec; --km:#8a7fd0;
+  /* line */ --kn:#9aa5b1; --ko:#c9d0d8; --kp:#7b8794;
+  /* fill */ --kq:#e3f5ee; --kr:#e3e6ea; --ks:#f7f9fa; --kt:#fdf3dc; --ku:#e3ecf8; --kv:#dde2e8; --kw:#f4fbf8; --kx:#f1f2f4; --ky:#fdeee6; --kz:#e8f0fb; --kA:#ece9f7; --kB:#eef3fb; --kC:#fbfcfd; --kD:#f3f1fb;
+  /* plate */ --kE:#ffffff;
+  /* 文字用的强调色 */ --kt1:#49709e; --kt2:#137a55;
+
+}}
+:root[data-theme="light"]{
+  color-scheme: light;
+  --tmix:#000; --tpct:87%; --btn-on:#2a6fc2;
+  --bg:#e9ecef; --card:#ffffff; --card2:#f4f6f8; --plate:var(--kE);
+  --fg:#0d1217; --fg2:#445060; --fg3:#5c6674;
+  --line:#d3d8de; --line2:#b4bbc4; --accent:#2a78d6;
+  --tag-m:#086947; --tag-q:#1d5aae; --tag-a:#6a3fae; --tag-s:#7b5500; --tag-i:#565d66;
+  --c-h20:#2a78d6;
+  --c-ppu:#c9552a;
+  --c-mtt:#108a63;
+  --c-metax:#9a6a00;
+  --c-hygon:#5340c0;
+  --c-ascend:#c0407a;
+
+  /* ink1 */ --ka:#1f2933; --kb:#52514e;
+  /* ink2 */ --kc:#5d6a7a;
+  /* acc */ --kd:#1baf7a; --ke:#2a78d6; --kf:#eb6834; --kg:#eda100; --kh:#8fd3b9; --ki:#b9b1e6; --kj:#4a3aa7; --kk:#4f8fdc; --kl:#6da7ec; --km:#8a7fd0;
+  /* line */ --kn:#9aa5b1; --ko:#c9d0d8; --kp:#7b8794;
+  /* fill */ --kq:#e3f5ee; --kr:#e3e6ea; --ks:#f7f9fa; --kt:#fdf3dc; --ku:#e3ecf8; --kv:#dde2e8; --kw:#f4fbf8; --kx:#f1f2f4; --ky:#fdeee6; --kz:#e8f0fb; --kA:#ece9f7; --kB:#eef3fb; --kC:#fbfcfd; --kD:#f3f1fb;
+  /* plate */ --kE:#ffffff;
+  /* 文字用的强调色 */ --kt1:#49709e; --kt2:#137a55;
+
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:400 16px/1.7 var(--sans);font-variant-numeric:tabular-nums;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased}
+/* 断行：正文避免末行只剩一两个字（pretty 只调末几行，不像 balance 那样均分行宽），
+   标题可以均分。拉丁标识符内部的连字符在生成时换成了 U+2011，不在那里断。 */
+p,.dt-v,.deflist .v,.note,.plede,.fig-cap-n{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gut);
+  padding-inline:max(var(--gut),env(safe-area-inset-left)) max(var(--gut),env(safe-area-inset-right))}
+b{font-weight:600;color:var(--fg)}
+code{font:.87em/1.5 var(--mono);color:var(--fg);background:var(--card2);
+  border:1px solid var(--line);border-radius:0;padding:.08em .36em;word-break:break-word}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:0;text-align:left}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- 顶栏 ---------- */
+.top{padding-block:clamp(26px,5vw,52px) 0}
+.top-in{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap}
+/* 标题与引言占满主题按钮以外的宽度，引言按该宽度换行 */
+.top-in>div{flex:1 1 20rem;min-width:0}
+.top h1{margin:0;font-size:clamp(1.65rem,1.2rem + 1.9vw,2.5rem);font-weight:680;
+  letter-spacing:-.03em;line-height:1.1}
+.top p{margin:.6rem 0 0;color:var(--fg2);font-size:1rem}
+.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:22px;
+  padding-top:18px;border-top:1px solid var(--line)}
+.legend-l{font-size:.74rem;letter-spacing:.1em;color:var(--fg3)}
+.theme{border:1px solid var(--line2);border-radius:0;padding:5px 13px;
+  font:.76rem var(--mono);letter-spacing:.06em;color:var(--fg2);white-space:nowrap}
+.theme:hover{color:var(--fg);border-color:var(--fg3)}
+
+/* ---------- 卡片栏 ---------- */
+/* 卡片栏只在能排成一行时粘顶（见下方窄屏段）：折成两三行后高达 190–260px，
+   粘在顶上会吃掉小屏近三分之一，锚点跳转也要为它让出同样多的空白。
+   页面自带 viewport-fit=cover，粘顶时要避开刘海区。 */
+.tabbar{margin-top:24px;margin-bottom:36px;border-block:1px solid var(--line);
+  background:var(--card);z-index:30}
+@media (min-width:1181px){
+  .tabbar{position:sticky;top:env(safe-area-inset-top,0px)}
+}
+.tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;
+  background:var(--line);border-inline:1px solid var(--line)}
+.tab{display:flex;flex-direction:column;gap:2px;min-width:0;padding:13px 14px 14px;
+  background:var(--card);position:relative;transition:background .14s}
+.tab::before{content:"";position:absolute;inset:0 0 auto;height:2px;
+  background:var(--c,var(--accent));opacity:0}
+.tab:hover{background:var(--card2)}
+.tab[aria-selected="true"]{background:var(--card2)}
+.tab[aria-selected="true"]::before{opacity:1}
+.tab-k{font-size:.7rem;color:var(--fg3);letter-spacing:.02em;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.tab-n{font-size:.95rem;font-weight:650;letter-spacing:-.02em;line-height:1.3;
+  overflow-wrap:anywhere;color:var(--fg2)}
+.tab[aria-selected="true"] .tab-n{color:color-mix(in srgb,var(--c,var(--fg)) var(--tpct),var(--tmix))}
+.tab-cmp{--c:var(--accent)}
+.tab[data-c="h20"]{--c:var(--c-h20)} .tab[data-c="ppu"]{--c:var(--c-ppu)}
+.tab[data-c="mtt"]{--c:var(--c-mtt)} .tab[data-c="metax"]{--c:var(--c-metax)}
+.tab[data-c="ascend"]{--c:var(--c-ascend)} .tab[data-c="hygon"]{--c:var(--c-hygon)}
+
+/* ---------- 面板 ---------- */
+.panel{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+.panel[data-c="h20"]{--c:var(--c-h20)} .panel[data-c="ppu"]{--c:var(--c-ppu)}
+.panel[data-c="mtt"]{--c:var(--c-mtt)} .panel[data-c="metax"]{--c:var(--c-metax)}
+.panel[data-c="ascend"]{--c:var(--c-ascend)} .panel[data-c="hygon"]{--c:var(--c-hygon)}
+.phead{padding-bottom:4px}
+.pkicker{display:block;font-size:.78rem;letter-spacing:.09em;color:color-mix(in srgb,var(--c,var(--accent)) var(--tpct),var(--tmix));
+  font-weight:600;margin-bottom:6px}
+.phead h2{margin:0;font-size:clamp(1.5rem,1.2rem + 1.4vw,2.1rem);font-weight:680;
+  letter-spacing:-.028em;line-height:1.15}
+.plede{margin:.75rem 0 0;color:var(--fg2);font-size:.97rem}
+
+/* ---------- 大字号数据区 ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:30px;
+  background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.stat{background:var(--card);padding:16px 18px 15px;min-width:0}
+.stat-k{display:block;font-size:.74rem;color:var(--fg3);letter-spacing:.03em}
+/* 数值与单位同行、按基线对齐；窄到放不下时单位折到下一行 */
+.stat-n{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px;margin-top:3px}
+.stat-v{font:650 1.72rem/1.15 var(--sans);letter-spacing:-.03em;color:var(--fg);
+  overflow-wrap:anywhere}
+.stat-u{font:.72rem var(--mono);color:var(--fg3)}
+
+/* ---------- 小节导航 ---------- */
+.jump{display:flex;gap:6px;overflow-x:auto;margin-top:38px;padding-bottom:4px;
+  scrollbar-width:thin}
+.jump a{flex:none;padding:6px 14px;border:1px solid var(--line);
+  font-size:.84rem;color:var(--fg2);white-space:nowrap;background:var(--card)}
+.jump a:hover{border-color:var(--c,var(--accent));color:var(--fg)}
+/* 锚点跳转：卡片栏粘顶时要为它让位，不粘顶时只留一点呼吸 */
+.sec,.chart{scroll-margin-top:16px}
+@media (min-width:1181px){
+  .sec,.chart{scroll-margin-top:calc(78px + env(safe-area-inset-top,0px))}
+}
+.sec{padding-top:46px}
+.sub-h{margin:0 0 16px;font-size:1.06rem;font-weight:650;letter-spacing:-.015em;
+  display:flex;align-items:center;gap:12px}
+.sub-h::after{content:"";flex:1;height:1px;background:var(--line);order:2}
+.body{margin:0 0 14px;color:var(--fg2);font-size:.95rem}
+.note{margin:14px 0 0;color:var(--fg3);font-size:.86rem}
+
+/* ---------- 条形图 ----------
+   用 HTML 栅格而非 SVG：字号不随容器缩放，窄屏也不必横向滚动。
+   每行三列（型号名、轨道、数值），由 subgrid 对齐。数值直接标在行末，
+   因此不画刻度线与坐标，只用轨道底色交代满度。
+   两列栅格：图数为奇数时末图占满整行，不留半格空位。 */
+.gnote{margin:-6px 0 18px;color:var(--fg3);font-size:.86rem}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;
+  background:var(--line);border:1px solid var(--line)}
+.cgrid>.chart:last-child:nth-child(odd){grid-column:1/-1}
+.chart{margin:0;background:var(--card);padding:18px 22px 16px;min-width:0}
+.chart-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  padding-bottom:11px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.chart-t{font-size:.97rem;font-weight:650;letter-spacing:-.015em;color:var(--fg)}
+.chart-u{font:.72rem var(--mono);color:var(--fg3);white-space:nowrap;letter-spacing:.04em}
+.chart-lo{margin-left:9px;font:.68rem var(--mono);font-weight:400;
+  letter-spacing:.03em;color:var(--fg3);border:1px solid var(--line);padding:1px 6px;
+  white-space:nowrap}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;gap:8px 13px}
+.brow{display:grid;grid-template-columns:subgrid;grid-column:1/-1;align-items:center}
+.bname{font-size:.84rem;line-height:1.25;color:var(--fg2);white-space:nowrap;text-align:right}
+.btrack{position:relative;height:13px;background:var(--card2);
+  box-shadow:inset 0 0 0 1px var(--line)}
+.bfill{position:absolute;inset:0 auto 0 0;background:var(--c);min-width:2px}
+/* 测法不同的条画成斜纹：色盲与黑白打印下也能与实心条区分 */
+.is-off .bfill{background:repeating-linear-gradient(135deg,
+  var(--c) 0 3.5px,transparent 3.5px 7px);box-shadow:inset 0 0 0 1px var(--c)}
+.bval{font:650 .88rem/1.25 var(--sans);color:var(--fg);letter-spacing:-.01em;
+  white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+/* 口径不同的那一款：注在它自己的数字下面，该行改为顶对齐，条仍与数字同高 */
+.bflag{display:block;font:400 .66rem/1.15 var(--mono);color:var(--fg3);letter-spacing:0}
+.is-off{align-items:start}
+.is-off .btrack{margin-top:1px}
+.bnone{position:absolute;left:4px;top:-2px;font:.72rem var(--mono);color:var(--fg3)}
+.brow:hover .bname{color:var(--fg)}
+.brow:hover .bfill{filter:brightness(1.12)}
+
+/* ---------- 对比矩阵 ---------- */
+.mx-scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r)}
+.mx{border-collapse:collapse;width:100%;min-width:1000px;font-size:.88rem}
+.mx thead th{padding:15px 16px 13px;text-align:left;vertical-align:bottom;
+  border-bottom:1px solid var(--line2);background:var(--card)}
+.mx thead th:first-child{font-size:.74rem;letter-spacing:.09em;color:var(--fg3);font-weight:600}
+.mx-v{display:block;font-size:.72rem;color:var(--fg3)}
+.mx-n{display:block;font-size:.98rem;font-weight:650;letter-spacing:-.018em;
+  color:color-mix(in srgb,var(--cc) var(--tpct),var(--tmix));white-space:nowrap}
+.mx-a{display:block;font:.68rem var(--mono);color:var(--fg3);margin-top:1px}
+.mx thead th[data-c="h20"]{--cc:var(--c-h20)} .mx thead th[data-c="ppu"]{--cc:var(--c-ppu)}
+.mx thead th[data-c="mtt"]{--cc:var(--c-mtt)} .mx thead th[data-c="metax"]{--cc:var(--c-metax)}
+.mx thead th[data-c="ascend"]{--cc:var(--c-ascend)} .mx thead th[data-c="hygon"]{--cc:var(--c-hygon)}
+.mx tbody th{padding:12px 16px;text-align:left;font-size:.86rem;font-weight:600;
+  color:var(--fg);white-space:nowrap;border-bottom:1px solid var(--line);
+  position:sticky;left:0;background:var(--card)}
+.mx tbody td{padding:12px 16px;color:var(--fg2);border-bottom:1px solid var(--line);
+  white-space:nowrap}
+.mx tbody tr:hover th,.mx tbody tr:hover td{background:var(--card2)}
+.mx tbody tr:last-child th,.mx tbody tr:last-child td{border-bottom:0}
+.mx-flag{display:block;font:.66rem var(--mono);color:var(--fg3);font-weight:400;margin-top:1px}
+
+/* ---------- 工程图版 ---------- */
+.fig{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  overflow:hidden}
+.fig-plate{background:var(--plate);overflow-x:auto;overflow-y:hidden;padding:4px;
+  -webkit-overflow-scrolling:touch}
+.fig-svg{display:block;height:auto}
+.fig[data-fit="1"] .fig-svg{width:100%;max-width:calc(var(--fw) * 1px);margin:0 auto}
+.fig[data-fit="0"] .fig-svg{width:calc(var(--fw) * 1px);max-width:none}
+/* 图上方的说明：图题里 h3 没说的部分（若有）在前，数据来源说明在后。
+   原先画在图里，窄屏横向拖动时会滚出视野，也不能随页面宽度重排 */
+.fig-cap{margin:0;padding:14px 18px 13px;border-bottom:1px solid var(--line)}
+.fig-cap-t{display:block;font-size:.92rem;font-weight:600;color:var(--fg)}
+.fig-cap-n{display:block;font-size:.85rem;color:var(--fg2)}
+.fig-cap-t+.fig-cap-n{margin-top:3px}
+.fig-foot{display:flex;align-items:center;justify-content:flex-end;
+  padding:8px 12px;border-top:1px solid var(--line);background:var(--card2)}
+.fig-btn{border:1px solid var(--line2);padding:3px 12px;
+  font:.72rem var(--mono);letter-spacing:.05em;color:var(--fg2)}
+.fig-btn:hover{color:var(--fg);border-color:var(--fg3)}
+.fig-btn[aria-pressed="true"]{background:var(--btn-on);border-color:var(--btn-on);color:#fff}
+
+/* ---------- 参数表 ---------- */
+.dtable{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  overflow:hidden}
+.dt-group{padding:10px 18px;background:var(--card2);border-bottom:1px solid var(--line);
+  font-size:.73rem;font-weight:650;letter-spacing:.12em;color:var(--fg3)}
+.dt-group:not(:first-child){border-top:1px solid var(--line)}
+.dt-row{display:grid;grid-template-columns:minmax(160px,224px) minmax(0,1fr) minmax(104px,150px);
+  gap:6px 22px;padding:14px 18px;border-bottom:1px solid var(--line);align-items:baseline}
+.dt-row:last-child{border-bottom:0}
+.dt-row:hover{background:var(--card2)}
+.dt-k{font-size:.89rem;font-weight:600;color:var(--fg)}
+.dt-v{font-size:.9rem;color:var(--fg2);min-width:0;overflow-wrap:break-word}
+.dt-s{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}
+.tag{font:.7rem/1.7 var(--mono);padding:0 7px;white-space:nowrap;
+  color:var(--tc);background:color-mix(in srgb,var(--tc) 14%,transparent)}
+.t-m{--tc:var(--tag-m)} .t-q{--tc:var(--tag-q)} .t-a{--tc:var(--tag-a)}
+.t-s{--tc:var(--tag-s)} .t-i{--tc:var(--tag-i)}
+.tag-note{flex-basis:100%;text-align:right;font-size:.72rem;color:var(--fg3);line-height:1.5}
+
+/* ---------- 定义列表 ---------- */
+.deflist{margin:0;padding:0;list-style:none;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.deflist li{display:grid;grid-template-columns:minmax(132px,186px) minmax(0,1fr);gap:6px 22px;
+  padding:14px 18px;border-bottom:1px solid var(--line);align-items:baseline}
+.deflist li:last-child{border-bottom:0}
+.deflist .k{font-size:.86rem;font-weight:600;color:var(--fg)}
+.deflist .v{font-size:.9rem;color:var(--fg2);min-width:0;overflow-wrap:break-word}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width:1180px){
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  /* 7 个卡片分不满整行时，令「横向对比」占满末行 */
+  .tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tab-cmp{grid-column:1/-1;flex-direction:row;align-items:baseline;gap:10px}
+  .tab-cmp .tab-k{order:1}
+  .tab-cmp .tab-n{order:0}
+}
+@media (max-width:860px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat-v{font-size:1.5rem}
+  .dt-row{grid-template-columns:1fr;gap:4px;padding:13px 16px}
+  .dt-s{justify-content:flex-start;margin-top:3px}
+  .tag-note{text-align:left}
+  .deflist li{grid-template-columns:1fr;gap:3px;padding:13px 16px}
+  .chart{padding:16px 15px 14px}
+}
+/* 两列排到装不下为止：一张图连名字带轨道约需 300px */
+@media (max-width:660px){
+  .cgrid{grid-template-columns:minmax(0,1fr)}
+  .cgrid>.chart:last-child:nth-child(odd){grid-column:auto}
+}
+@media (max-width:520px){
+  body{font-size:15px}
+  .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* 型号名改排在轨道上方，窄屏给轨道留足宽度 */
+  .bars{grid-template-columns:minmax(0,1fr) auto;gap:11px 10px}
+  .brow{grid-template-columns:subgrid;row-gap:2px}
+  .bname{grid-column:1/-1;text-align:left;font-size:.8rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
