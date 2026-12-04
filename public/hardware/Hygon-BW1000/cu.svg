@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig-svg bw-architecture-svg" viewBox="0 0 1100 723" role="img" aria-label="BW1000 CU 调度与操作数数据流" font-family="Microsoft YaHei, Noto Sans SC, system-ui, sans-serif">
+<title>BW1000 CU 调度与操作数数据流</title>
+<desc>上半部分是工作组、Wave64 和四个 SIMD 的逻辑调度。下半部分是全局内存、LDS、VGPR、VALU 和 MMAC 的操作数路径。工具链接受的直写 LDS 路径单独标注。</desc>
+<defs>
+<marker id="bw1000-cu-flow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M 0 0 L 7 3.5 L 0 7 Z" fill="var(--kb,#4b5d72)"/></marker>
+<marker id="bw1000-cu-optional" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M 0 0 L 7 3.5 L 0 7 Z" fill="var(--kj,#754b9c)"/></marker>
+</defs>
+<rect x="0" y="0" width="1100" height="723" rx="0" fill="var(--kE,#ffffff)" stroke="var(--kE,#ffffff)"/>
+<rect x="24" y="18" width="1052" height="293" rx="12" fill="var(--kC,#f9fbfd)" stroke="var(--ko,#bac8d8)"/>
+<text x="48" y="51" font-size="21" font-weight="700" text-anchor="start" fill="var(--ka,#182d44)">Wave64 调度</text>
+<text x="1052" y="51" font-size="14" font-weight="400" text-anchor="end" fill="var(--kb,#4b5d72)">单 CU · 4 个 SIMD · 最多 40 个驻留 wave（查询）</text>
+<rect x="48" y="70" width="255" height="56" rx="7" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="175.5" y="94.0" font-size="16" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">Workgroup</text>
+<text x="175.5" y="114.0" font-size="13" font-weight="400" text-anchor="middle" fill="var(--kb,#4b5d72)">每组最多 1,024 线程</text>
+<rect x="339" y="70" width="216" height="56" rx="7" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="447.0" y="94.0" font-size="16" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">Wave64</text>
+<text x="447.0" y="114.0" font-size="13" font-weight="400" text-anchor="middle" fill="var(--kb,#4b5d72)">每个 wave 64 线程</text>
+<rect x="591" y="70" width="232" height="56" rx="7" fill="var(--ks,#f1f4f8)" stroke="var(--ko,#bac8d8)" stroke-dasharray="6 4"/>
+<text x="707.0" y="94.0" font-size="16" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">Wave 调度与发射</text>
+<text x="707.0" y="114.0" font-size="13" font-weight="400" text-anchor="middle" fill="var(--kb,#4b5d72)">逻辑分派 · EXEC / wait</text>
+<rect x="859" y="70" width="193" height="56" rx="7" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="955.5" y="94.0" font-size="16" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">取指 · I-cache</text>
+<text x="955.5" y="114.0" font-size="13" font-weight="400" text-anchor="middle" fill="var(--kb,#4b5d72)">驱动上报 32 KiB</text>
+<path d="M 303 98 H 335" fill="none" stroke="var(--kb,#4b5d72)" stroke-width="1.45" stroke-linejoin="round" marker-end="url(#bw1000-cu-flow)"/>
+<path d="M 555 98 H 587" fill="none" stroke="var(--kb,#4b5d72)" stroke-width="1.45" stroke-linejoin="round" marker-end="url(#bw1000-cu-flow)"/>
+<path d="M 859 98 H 827" fill="none" stroke="var(--kb,#4b5d72)" stroke-width="1.45" stroke-linejoin="round" marker-end="url(#bw1000-cu-flow)"/>
+<path d="M 707 126 V 144 M 167.5 144 H 932.5" fill="none" stroke="var(--kb,#4b5d72)" stroke-width="1.45" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M 167.5 144 V 161" fill="none" stroke="var(--kb,#4b5d72)" stroke-width="1.45" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#bw1000-cu-flow)"/>
+<rect x="48" y="165" width="239" height="55" rx="7" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="167.5" y="188.5" font-size="16" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">SIMD 0</text>
+<text x="167.5" y="208.5" font-size="13" font-weight="400" text-anchor="middle" fill="var(--kb,#4b5d72)">16 FP32 lane 等效 · 10 wave 槽</text>
+<path d="M 422.5 144 V 161" fill="none" stroke="var(--kb,#4b5d72)" stroke-width="1.45" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#bw1000-cu-flow)"/>
+<rect x="303" y="165" width="239" height="55" rx="7" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="422.5" y="188.5" font-size="16" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">SIMD 1</text>
+<text x="422.5" y="208.5" font-size="13" font-weight="400" text-anchor="middle" fill="var(--kb,#4b5d72)">16 FP32 lane 等效 · 10 wave 槽</text>
+<path d="M 677.5 144 V 161" fill="none" stroke="var(--kb,#4b5d72)" stroke-width="1.45" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#bw1000-cu-flow)"/>
+<rect x="558" y="165" width="239" height="55" rx="7" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="677.5" y="188.5" font-size="16" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">SIMD 2</text>
+<text x="677.5" y="208.5" font-size="13" font-weight="400" text-anchor="middle" fill="var(--kb,#4b5d72)">16 FP32 lane 等效 · 10 wave 槽</text>
+<path d="M 932.5 144 V 161" fill="none" stroke="var(--kb,#4b5d72)" stroke-width="1.45" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#bw1000-cu-flow)"/>
+<rect x="813" y="165" width="239" height="55" rx="7" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="932.5" y="188.5" font-size="16" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">SIMD 3</text>
+<text x="932.5" y="208.5" font-size="13" font-weight="400" text-anchor="middle" fill="var(--kb,#4b5d72)">16 FP32 lane 等效 · 10 wave 槽</text>
+<rect x="48" y="237" width="314" height="53" rx="7" fill="var(--kq,#e0f4ec)" stroke="var(--kd,#24866c)"/>
+<text x="205.0" y="259.5" font-size="16" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">SALU · 标量控制</text>
+<text x="205.0" y="279.5" font-size="13" font-weight="400" text-anchor="middle" fill="var(--kb,#4b5d72)">s_add_u32 · 约 4 tick/wave</text>
+<rect x="393" y="237" width="314" height="53" rx="7" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="550.0" y="259.5" font-size="16" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">s_barrier</text>
+<text x="550.0" y="279.5" font-size="13" font-weight="400" text-anchor="middle" fill="var(--kb,#4b5d72)">工作组内同步</text>
+<rect x="738" y="237" width="314" height="53" rx="7" fill="var(--kq,#e0f4ec)" stroke="var(--kd,#24866c)"/>
+<text x="895.0" y="259.5" font-size="16" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">SFU · 特殊函数</text>
+<text x="895.0" y="279.5" font-size="13" font-weight="400" text-anchor="middle" fill="var(--kb,#4b5d72)">v_rcp_f32 等 · 约 16 tick/wave</text>
+<rect x="24" y="329" width="1052" height="376" rx="12" fill="var(--kC,#f9fbfd)" stroke="var(--ko,#bac8d8)"/>
+<text x="48" y="369" font-size="21" font-weight="700" text-anchor="start" fill="var(--ka,#182d44)">操作数与结果</text>
+<text x="1052" y="369" font-size="14" font-weight="400" text-anchor="end" fill="var(--kb,#4b5d72)">实线箭头表示常规数据搬运与写回</text>
+<rect x="48" y="444" width="207" height="72" rx="7" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="151.5" y="476.0" font-size="16" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">Global Memory</text>
+<text x="151.5" y="496.0" font-size="13" font-weight="400" text-anchor="middle" fill="var(--kb,#4b5d72)">HBM · L2 / L1 缓存路径</text>
+<rect x="455" y="444" width="224" height="72" rx="7" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="567.0" y="476.0" font-size="16" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">VGPR</text>
+<text x="567.0" y="496.0" font-size="13" font-weight="400" text-anchor="middle" fill="var(--kb,#4b5d72)">每线程私有 · 上报 768 KiB/CU</text>
+<rect x="455" y="585" width="224" height="71" rx="7" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="567.0" y="616.5" font-size="16" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">LDS · 64 KiB/CU</text>
+<text x="567.0" y="636.5" font-size="13" font-weight="400" text-anchor="middle" fill="var(--kb,#4b5d72)">工作组共享 · 32 banks</text>
+<rect x="818" y="424" width="234" height="70" rx="7" fill="var(--kq,#e0f4ec)" stroke="var(--kd,#24866c)"/>
+<text x="935.0" y="455.0" font-size="16" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">VALU · 向量运算</text>
+<text x="935.0" y="475.0" font-size="13" font-weight="400" text-anchor="middle" fill="var(--kb,#4b5d72)">FP32 普通与 packed FMA</text>
+<rect x="818" y="541" width="234" height="70" rx="7" fill="var(--kq,#e0f4ec)" stroke="var(--kd,#24866c)"/>
+<text x="935.0" y="572.0" font-size="16" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">MMAC · 矩阵乘加</text>
+<text x="935.0" y="592.0" font-size="13" font-weight="400" text-anchor="middle" fill="var(--kb,#4b5d72)">BF16 · 16×16×16 · 约 8 tick/wave</text>
+<path d="M 255 479 H 451" fill="none" stroke="var(--kb,#4b5d72)" stroke-width="1.45" stroke-linejoin="round" marker-end="url(#bw1000-cu-flow)"/>
+<text x="353" y="469" font-size="13" font-weight="400" text-anchor="middle" fill="var(--kb,#4b5d72)">global_load / buffer_load</text>
+<path d="M 526 585 V 520" fill="none" stroke="var(--kb,#4b5d72)" stroke-width="1.45" stroke-linejoin="round" marker-end="url(#bw1000-cu-flow)"/>
+<text x="515" y="553" font-size="13" font-weight="400" text-anchor="end" fill="var(--kb,#4b5d72)">ds_read</text>
+<path d="M 609 516 V 581" fill="none" stroke="var(--kb,#4b5d72)" stroke-width="1.45" stroke-linejoin="round" marker-end="url(#bw1000-cu-flow)"/>
+<text x="620" y="554" font-size="13" font-weight="400" text-anchor="start" fill="var(--kb,#4b5d72)">ds_write</text>
+<path d="M 152 516 V 619 H 451" fill="none" stroke="var(--kj,#754b9c)" stroke-width="1.45" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#bw1000-cu-optional)"/>
+<text x="171" y="542" font-size="13" font-weight="400" text-anchor="start" fill="var(--kb,#4b5d72)">向量 L1 · 32 KiB（查询）</text>
+<text x="171" y="587" font-size="14" font-weight="700" text-anchor="start" fill="var(--kj,#754b9c)">matrix_load_b8 / b16 + lds</text>
+<text x="171" y="606" font-size="13" font-weight="400" text-anchor="start" fill="var(--kb,#4b5d72)">工具链支持 · 硬件行为待测</text>
+<path d="M 679 454 H 814" fill="none" stroke="var(--kb,#4b5d72)" stroke-width="1.45" stroke-linejoin="round" marker-end="url(#bw1000-cu-flow)"/>
+<path d="M 818 476 H 683" fill="none" stroke="var(--kb,#4b5d72)" stroke-width="1.45" stroke-linejoin="round" marker-end="url(#bw1000-cu-flow)"/>
+<path d="M 679 499 H 761 V 563 H 814" fill="none" stroke="var(--kb,#4b5d72)" stroke-width="1.45" stroke-linejoin="round" marker-end="url(#bw1000-cu-flow)"/>
+<path d="M 818 594 H 723 V 513 H 683" fill="none" stroke="var(--kb,#4b5d72)" stroke-width="1.45" stroke-linejoin="round" marker-end="url(#bw1000-cu-flow)"/>
+<text x="747" y="445" font-size="13" font-weight="400" text-anchor="middle" fill="var(--kb,#4b5d72)">读操作数</text>
+<text x="748" y="493" font-size="13" font-weight="400" text-anchor="middle" fill="var(--kb,#4b5d72)">写回结果</text>
+<text x="788" y="552" font-size="13" font-weight="400" text-anchor="middle" fill="var(--kb,#4b5d72)">读操作数</text>
+<text x="771" y="615" font-size="13" font-weight="400" text-anchor="middle" fill="var(--kb,#4b5d72)">写回结果</text>
+<path d="M 48 681 H 80" fill="none" stroke="var(--kj,#754b9c)" stroke-width="1.45" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#bw1000-cu-optional)"/>
+<text x="91" y="685" font-size="13" font-weight="400" text-anchor="start" fill="var(--kb,#4b5d72)">紫色虚线表示可编译的直写 LDS 路径</text>
+<text x="1052" y="685" font-size="13" font-weight="400" text-anchor="end" fill="var(--kb,#4b5d72)">SGPR · 上报 16 KiB/CU</text>
+</svg>

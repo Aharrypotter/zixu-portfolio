@@ -1,0 +1,363 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig-svg bw-architecture-svg" viewBox="0 0 1100 706" role="img" aria-label="BW1000 整卡逻辑架构与节点互连" font-family="Microsoft YaHei, Noto Sans SC, system-ui, sans-serif">
+<title>BW1000 整卡逻辑架构与节点互连</title>
+<desc>左栏从 8 个 SE 的 80 个活动 CU 读到共享 L2、32 个逻辑 TCC 和 HBM。右栏为八卡节点上本卡所见的 PCIe 和 HSW 互连。HBM 封装推断用虚线标识。</desc>
+<defs>
+<marker id="bw1000-chip-flow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M 0 0 L 7 3.5 L 0 7 Z" fill="var(--kb,#4b5d72)"/></marker>
+<marker id="bw1000-chip-optional" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M 0 0 L 7 3.5 L 0 7 Z" fill="var(--kj,#754b9c)"/></marker>
+</defs>
+<rect x="0" y="0" width="1100" height="706" rx="0" fill="var(--kE,#ffffff)" stroke="var(--kE,#ffffff)"/>
+<rect x="24" y="18" width="756" height="660" rx="12" fill="var(--kC,#f9fbfd)" stroke="var(--ko,#bac8d8)"/>
+<rect x="802" y="18" width="274" height="660" rx="12" fill="var(--kC,#f9fbfd)" stroke="var(--ko,#bac8d8)"/>
+<text x="48" y="52" font-size="23" font-weight="700" text-anchor="start" fill="var(--ka,#182d44)">BW1000 / gfx936</text>
+<text x="48" y="76" font-size="15" font-weight="400" text-anchor="start" fill="var(--ka,#182d44)">8 个 SE · 80 个启用 CU · 1 个逻辑 XCC</text>
+<text x="756" y="75" font-size="13" font-weight="400" text-anchor="end" fill="var(--kb,#4b5d72)">每 SE 1 个 SA · 88 个 CU 槽位</text>
+<g aria-label="SE 0，11 个 CU 槽位，启用 10 个，掩码 0x7fe">
+<rect x="48" y="98" width="168" height="64" rx="7" fill="var(--ks,#f1f4f8)" stroke="var(--ko,#bac8d8)"/>
+<text x="58" y="119" font-size="14" font-weight="700" text-anchor="start" fill="var(--ka,#182d44)">SE 0</text>
+<text x="206" y="119" font-size="11" font-weight="400" text-anchor="end" fill="var(--kb,#4b5d72)">0x7fe · 10 / 11</text>
+<rect x="55" y="127" width="13" height="22" rx="3" fill="var(--ky,#fff1e9)" stroke="var(--kf,#b85832)"/>
+<text x="61.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">0</text>
+<path d="M 57 147 L 66 129" fill="none" stroke="var(--kf,#b85832)" stroke-width="1.45" stroke-linejoin="round"/>
+<rect x="69" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="75.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">1</text>
+<rect x="83" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="89.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">2</text>
+<rect x="97" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="103.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">3</text>
+<rect x="111" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="117.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">4</text>
+<rect x="125" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="131.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">5</text>
+<rect x="139" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="145.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">6</text>
+<rect x="153" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="159.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">7</text>
+<rect x="167" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="173.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">8</text>
+<rect x="181" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="187.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">9</text>
+<rect x="195" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="201.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">10</text>
+</g>
+<g aria-label="SE 1，11 个 CU 槽位，启用 10 个，掩码 0x7fd">
+<rect x="228" y="98" width="168" height="64" rx="7" fill="var(--ks,#f1f4f8)" stroke="var(--ko,#bac8d8)"/>
+<text x="238" y="119" font-size="14" font-weight="700" text-anchor="start" fill="var(--ka,#182d44)">SE 1</text>
+<text x="386" y="119" font-size="11" font-weight="400" text-anchor="end" fill="var(--kb,#4b5d72)">0x7fd · 10 / 11</text>
+<rect x="235" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="241.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">0</text>
+<rect x="249" y="127" width="13" height="22" rx="3" fill="var(--ky,#fff1e9)" stroke="var(--kf,#b85832)"/>
+<text x="255.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">1</text>
+<path d="M 251 147 L 260 129" fill="none" stroke="var(--kf,#b85832)" stroke-width="1.45" stroke-linejoin="round"/>
+<rect x="263" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="269.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">2</text>
+<rect x="277" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="283.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">3</text>
+<rect x="291" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="297.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">4</text>
+<rect x="305" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="311.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">5</text>
+<rect x="319" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="325.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">6</text>
+<rect x="333" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="339.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">7</text>
+<rect x="347" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="353.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">8</text>
+<rect x="361" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="367.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">9</text>
+<rect x="375" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="381.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">10</text>
+</g>
+<g aria-label="SE 2，11 个 CU 槽位，启用 10 个，掩码 0x7fd">
+<rect x="408" y="98" width="168" height="64" rx="7" fill="var(--ks,#f1f4f8)" stroke="var(--ko,#bac8d8)"/>
+<text x="418" y="119" font-size="14" font-weight="700" text-anchor="start" fill="var(--ka,#182d44)">SE 2</text>
+<text x="566" y="119" font-size="11" font-weight="400" text-anchor="end" fill="var(--kb,#4b5d72)">0x7fd · 10 / 11</text>
+<rect x="415" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="421.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">0</text>
+<rect x="429" y="127" width="13" height="22" rx="3" fill="var(--ky,#fff1e9)" stroke="var(--kf,#b85832)"/>
+<text x="435.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">1</text>
+<path d="M 431 147 L 440 129" fill="none" stroke="var(--kf,#b85832)" stroke-width="1.45" stroke-linejoin="round"/>
+<rect x="443" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="449.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">2</text>
+<rect x="457" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="463.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">3</text>
+<rect x="471" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="477.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">4</text>
+<rect x="485" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="491.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">5</text>
+<rect x="499" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="505.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">6</text>
+<rect x="513" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="519.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">7</text>
+<rect x="527" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="533.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">8</text>
+<rect x="541" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="547.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">9</text>
+<rect x="555" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="561.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">10</text>
+</g>
+<g aria-label="SE 3，11 个 CU 槽位，启用 10 个，掩码 0x6ff">
+<rect x="588" y="98" width="168" height="64" rx="7" fill="var(--ks,#f1f4f8)" stroke="var(--ko,#bac8d8)"/>
+<text x="598" y="119" font-size="14" font-weight="700" text-anchor="start" fill="var(--ka,#182d44)">SE 3</text>
+<text x="746" y="119" font-size="11" font-weight="400" text-anchor="end" fill="var(--kb,#4b5d72)">0x6ff · 10 / 11</text>
+<rect x="595" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="601.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">0</text>
+<rect x="609" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="615.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">1</text>
+<rect x="623" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="629.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">2</text>
+<rect x="637" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="643.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">3</text>
+<rect x="651" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="657.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">4</text>
+<rect x="665" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="671.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">5</text>
+<rect x="679" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="685.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">6</text>
+<rect x="693" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="699.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">7</text>
+<rect x="707" y="127" width="13" height="22" rx="3" fill="var(--ky,#fff1e9)" stroke="var(--kf,#b85832)"/>
+<text x="713.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">8</text>
+<path d="M 709 147 L 718 129" fill="none" stroke="var(--kf,#b85832)" stroke-width="1.45" stroke-linejoin="round"/>
+<rect x="721" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="727.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">9</text>
+<rect x="735" y="127" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="741.5" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">10</text>
+</g>
+<g aria-label="SE 4，11 个 CU 槽位，启用 10 个，掩码 0x7df">
+<rect x="48" y="176" width="168" height="64" rx="7" fill="var(--ks,#f1f4f8)" stroke="var(--ko,#bac8d8)"/>
+<text x="58" y="197" font-size="14" font-weight="700" text-anchor="start" fill="var(--ka,#182d44)">SE 4</text>
+<text x="206" y="197" font-size="11" font-weight="400" text-anchor="end" fill="var(--kb,#4b5d72)">0x7df · 10 / 11</text>
+<rect x="55" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="61.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">0</text>
+<rect x="69" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="75.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">1</text>
+<rect x="83" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="89.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">2</text>
+<rect x="97" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="103.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">3</text>
+<rect x="111" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="117.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">4</text>
+<rect x="125" y="205" width="13" height="22" rx="3" fill="var(--ky,#fff1e9)" stroke="var(--kf,#b85832)"/>
+<text x="131.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">5</text>
+<path d="M 127 225 L 136 207" fill="none" stroke="var(--kf,#b85832)" stroke-width="1.45" stroke-linejoin="round"/>
+<rect x="139" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="145.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">6</text>
+<rect x="153" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="159.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">7</text>
+<rect x="167" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="173.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">8</text>
+<rect x="181" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="187.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">9</text>
+<rect x="195" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="201.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">10</text>
+</g>
+<g aria-label="SE 5，11 个 CU 槽位，启用 10 个，掩码 0x7fe">
+<rect x="228" y="176" width="168" height="64" rx="7" fill="var(--ks,#f1f4f8)" stroke="var(--ko,#bac8d8)"/>
+<text x="238" y="197" font-size="14" font-weight="700" text-anchor="start" fill="var(--ka,#182d44)">SE 5</text>
+<text x="386" y="197" font-size="11" font-weight="400" text-anchor="end" fill="var(--kb,#4b5d72)">0x7fe · 10 / 11</text>
+<rect x="235" y="205" width="13" height="22" rx="3" fill="var(--ky,#fff1e9)" stroke="var(--kf,#b85832)"/>
+<text x="241.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">0</text>
+<path d="M 237 225 L 246 207" fill="none" stroke="var(--kf,#b85832)" stroke-width="1.45" stroke-linejoin="round"/>
+<rect x="249" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="255.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">1</text>
+<rect x="263" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="269.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">2</text>
+<rect x="277" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="283.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">3</text>
+<rect x="291" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="297.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">4</text>
+<rect x="305" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="311.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">5</text>
+<rect x="319" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="325.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">6</text>
+<rect x="333" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="339.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">7</text>
+<rect x="347" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="353.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">8</text>
+<rect x="361" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="367.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">9</text>
+<rect x="375" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="381.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">10</text>
+</g>
+<g aria-label="SE 6，11 个 CU 槽位，启用 10 个，掩码 0x7fe">
+<rect x="408" y="176" width="168" height="64" rx="7" fill="var(--ks,#f1f4f8)" stroke="var(--ko,#bac8d8)"/>
+<text x="418" y="197" font-size="14" font-weight="700" text-anchor="start" fill="var(--ka,#182d44)">SE 6</text>
+<text x="566" y="197" font-size="11" font-weight="400" text-anchor="end" fill="var(--kb,#4b5d72)">0x7fe · 10 / 11</text>
+<rect x="415" y="205" width="13" height="22" rx="3" fill="var(--ky,#fff1e9)" stroke="var(--kf,#b85832)"/>
+<text x="421.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">0</text>
+<path d="M 417 225 L 426 207" fill="none" stroke="var(--kf,#b85832)" stroke-width="1.45" stroke-linejoin="round"/>
+<rect x="429" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="435.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">1</text>
+<rect x="443" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="449.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">2</text>
+<rect x="457" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="463.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">3</text>
+<rect x="471" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="477.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">4</text>
+<rect x="485" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="491.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">5</text>
+<rect x="499" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="505.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">6</text>
+<rect x="513" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="519.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">7</text>
+<rect x="527" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="533.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">8</text>
+<rect x="541" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="547.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">9</text>
+<rect x="555" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="561.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">10</text>
+</g>
+<g aria-label="SE 7，11 个 CU 槽位，启用 10 个，掩码 0x7fd">
+<rect x="588" y="176" width="168" height="64" rx="7" fill="var(--ks,#f1f4f8)" stroke="var(--ko,#bac8d8)"/>
+<text x="598" y="197" font-size="14" font-weight="700" text-anchor="start" fill="var(--ka,#182d44)">SE 7</text>
+<text x="746" y="197" font-size="11" font-weight="400" text-anchor="end" fill="var(--kb,#4b5d72)">0x7fd · 10 / 11</text>
+<rect x="595" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="601.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">0</text>
+<rect x="609" y="205" width="13" height="22" rx="3" fill="var(--ky,#fff1e9)" stroke="var(--kf,#b85832)"/>
+<text x="615.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">1</text>
+<path d="M 611 225 L 620 207" fill="none" stroke="var(--kf,#b85832)" stroke-width="1.45" stroke-linejoin="round"/>
+<rect x="623" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="629.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">2</text>
+<rect x="637" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="643.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">3</text>
+<rect x="651" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="657.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">4</text>
+<rect x="665" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="671.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">5</text>
+<rect x="679" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="685.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">6</text>
+<rect x="693" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="699.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">7</text>
+<rect x="707" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="713.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">8</text>
+<rect x="721" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="727.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">9</text>
+<rect x="735" y="205" width="13" height="22" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="741.5" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">10</text>
+</g>
+<text x="48" y="258" font-size="13" font-weight="400" text-anchor="start" fill="var(--kb,#4b5d72)">CU 编号与掩码 · DCU0 样本</text>
+<text x="756" y="258" font-size="13" font-weight="400" text-anchor="end" fill="var(--kb,#4b5d72)">斜线标出屏蔽槽位</text>
+<path d="M 402 242 V 276" fill="none" stroke="var(--kb,#4b5d72)" stroke-width="1.45" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<rect x="48" y="276" width="708" height="56" rx="7" fill="var(--ks,#f1f4f8)" stroke="var(--ko,#bac8d8)" stroke-dasharray="6 4"/>
+<text x="402.0" y="300.0" font-size="16" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">SE ↔ TCC · 共享逻辑访问路径</text>
+<text x="402.0" y="320.0" font-size="13" font-weight="400" text-anchor="middle" fill="var(--kb,#4b5d72)">8 个 SE × 32 个 TCC · 256 对全部可达</text>
+<path d="M 402 332 V 351" fill="none" stroke="var(--kb,#4b5d72)" stroke-width="1.45" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<rect x="48" y="351" width="708" height="156" rx="7" fill="var(--kq,#e0f4ec)" stroke="var(--kd,#24866c)"/>
+<text x="64" y="379" font-size="18" font-weight="700" text-anchor="start" fill="var(--ka,#182d44)">共享 L2 · 8 MiB</text>
+<text x="740" y="379" font-size="14" font-weight="400" text-anchor="end" fill="var(--kb,#4b5d72)">32 个逻辑 TCC · 按地址选片</text>
+<g aria-label="32 个经地址选择的 TCC 编号">
+<rect x="64.0" y="394" width="18" height="26" rx="3" fill="var(--kE,#ffffff)" stroke="var(--kd,#24866c)"/>
+<text x="73.0" y="411" font-size="10" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">0</text>
+<rect x="85.2" y="394" width="18" height="26" rx="3" fill="var(--kE,#ffffff)" stroke="var(--kd,#24866c)"/>
+<text x="94.2" y="411" font-size="10" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">1</text>
+<rect x="106.4" y="394" width="18" height="26" rx="3" fill="var(--kE,#ffffff)" stroke="var(--kd,#24866c)"/>
+<text x="115.4" y="411" font-size="10" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">2</text>
+<rect x="127.6" y="394" width="18" height="26" rx="3" fill="var(--kE,#ffffff)" stroke="var(--kd,#24866c)"/>
+<text x="136.6" y="411" font-size="10" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">3</text>
+<rect x="148.8" y="394" width="18" height="26" rx="3" fill="var(--kE,#ffffff)" stroke="var(--kd,#24866c)"/>
+<text x="157.8" y="411" font-size="10" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">4</text>
+<rect x="170.0" y="394" width="18" height="26" rx="3" fill="var(--kE,#ffffff)" stroke="var(--kd,#24866c)"/>
+<text x="179.0" y="411" font-size="10" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">5</text>
+<rect x="191.2" y="394" width="18" height="26" rx="3" fill="var(--kE,#ffffff)" stroke="var(--kd,#24866c)"/>
+<text x="200.2" y="411" font-size="10" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">6</text>
+<rect x="212.4" y="394" width="18" height="26" rx="3" fill="var(--kE,#ffffff)" stroke="var(--kd,#24866c)"/>
+<text x="221.4" y="411" font-size="10" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">7</text>
+<rect x="233.6" y="394" width="18" height="26" rx="3" fill="var(--kE,#ffffff)" stroke="var(--kd,#24866c)"/>
+<text x="242.6" y="411" font-size="10" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">8</text>
+<rect x="254.8" y="394" width="18" height="26" rx="3" fill="var(--kE,#ffffff)" stroke="var(--kd,#24866c)"/>
+<text x="263.8" y="411" font-size="10" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">9</text>
+<rect x="276.0" y="394" width="18" height="26" rx="3" fill="var(--kE,#ffffff)" stroke="var(--kd,#24866c)"/>
+<text x="285.0" y="411" font-size="10" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">10</text>
+<rect x="297.2" y="394" width="18" height="26" rx="3" fill="var(--kE,#ffffff)" stroke="var(--kd,#24866c)"/>
+<text x="306.2" y="411" font-size="10" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">11</text>
+<rect x="318.4" y="394" width="18" height="26" rx="3" fill="var(--kE,#ffffff)" stroke="var(--kd,#24866c)"/>
+<text x="327.4" y="411" font-size="10" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">12</text>
+<rect x="339.6" y="394" width="18" height="26" rx="3" fill="var(--kE,#ffffff)" stroke="var(--kd,#24866c)"/>
+<text x="348.6" y="411" font-size="10" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">13</text>
+<rect x="360.8" y="394" width="18" height="26" rx="3" fill="var(--kE,#ffffff)" stroke="var(--kd,#24866c)"/>
+<text x="369.8" y="411" font-size="10" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">14</text>
+<rect x="382.0" y="394" width="18" height="26" rx="3" fill="var(--kE,#ffffff)" stroke="var(--kd,#24866c)"/>
+<text x="391.0" y="411" font-size="10" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">15</text>
+<rect x="403.2" y="394" width="18" height="26" rx="3" fill="var(--kE,#ffffff)" stroke="var(--kd,#24866c)"/>
+<text x="412.2" y="411" font-size="10" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">16</text>
+<rect x="424.4" y="394" width="18" height="26" rx="3" fill="var(--kE,#ffffff)" stroke="var(--kd,#24866c)"/>
+<text x="433.4" y="411" font-size="10" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">17</text>
+<rect x="445.6" y="394" width="18" height="26" rx="3" fill="var(--kE,#ffffff)" stroke="var(--kd,#24866c)"/>
+<text x="454.6" y="411" font-size="10" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">18</text>
+<rect x="466.8" y="394" width="18" height="26" rx="3" fill="var(--kE,#ffffff)" stroke="var(--kd,#24866c)"/>
+<text x="475.8" y="411" font-size="10" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">19</text>
+<rect x="488.0" y="394" width="18" height="26" rx="3" fill="var(--kE,#ffffff)" stroke="var(--kd,#24866c)"/>
+<text x="497.0" y="411" font-size="10" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">20</text>
+<rect x="509.2" y="394" width="18" height="26" rx="3" fill="var(--kE,#ffffff)" stroke="var(--kd,#24866c)"/>
+<text x="518.2" y="411" font-size="10" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">21</text>
+<rect x="530.4" y="394" width="18" height="26" rx="3" fill="var(--kE,#ffffff)" stroke="var(--kd,#24866c)"/>
+<text x="539.4" y="411" font-size="10" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">22</text>
+<rect x="551.6" y="394" width="18" height="26" rx="3" fill="var(--kE,#ffffff)" stroke="var(--kd,#24866c)"/>
+<text x="560.6" y="411" font-size="10" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">23</text>
+<rect x="572.8" y="394" width="18" height="26" rx="3" fill="var(--kE,#ffffff)" stroke="var(--kd,#24866c)"/>
+<text x="581.8" y="411" font-size="10" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">24</text>
+<rect x="594.0" y="394" width="18" height="26" rx="3" fill="var(--kE,#ffffff)" stroke="var(--kd,#24866c)"/>
+<text x="603.0" y="411" font-size="10" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">25</text>
+<rect x="615.2" y="394" width="18" height="26" rx="3" fill="var(--kE,#ffffff)" stroke="var(--kd,#24866c)"/>
+<text x="624.2" y="411" font-size="10" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">26</text>
+<rect x="636.4" y="394" width="18" height="26" rx="3" fill="var(--kE,#ffffff)" stroke="var(--kd,#24866c)"/>
+<text x="645.4" y="411" font-size="10" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">27</text>
+<rect x="657.6" y="394" width="18" height="26" rx="3" fill="var(--kE,#ffffff)" stroke="var(--kd,#24866c)"/>
+<text x="666.6" y="411" font-size="10" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">28</text>
+<rect x="678.8" y="394" width="18" height="26" rx="3" fill="var(--kE,#ffffff)" stroke="var(--kd,#24866c)"/>
+<text x="687.8" y="411" font-size="10" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">29</text>
+<rect x="700.0" y="394" width="18" height="26" rx="3" fill="var(--kE,#ffffff)" stroke="var(--kd,#24866c)"/>
+<text x="709.0" y="411" font-size="10" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">30</text>
+<rect x="721.2" y="394" width="18" height="26" rx="3" fill="var(--kE,#ffffff)" stroke="var(--kd,#24866c)"/>
+<text x="730.2" y="411" font-size="10" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">31</text>
+</g>
+<text x="64" y="446" font-size="14" font-weight="400" text-anchor="start" fill="var(--ka,#182d44)">偏移探测支持 256 B 选片 · 可达矩阵见图下</text>
+<text x="64" y="480" font-size="13" font-weight="400" text-anchor="start" fill="var(--kb,#4b5d72)">物理互连布线与裸片数量待确认</text>
+<path d="M 402 507 V 529" fill="none" stroke="var(--kb,#4b5d72)" stroke-width="1.45" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<rect x="48" y="529" width="708" height="119" rx="7" fill="var(--kA,#f3edf9)" stroke="var(--kj,#754b9c)"/>
+<text x="64" y="556" font-size="18" font-weight="700" text-anchor="start" fill="var(--ka,#182d44)">本卡 HBM · 65,520 MiB 可见容量</text>
+<text x="740" y="556" font-size="14" font-weight="400" text-anchor="end" fill="var(--kb,#4b5d72)">总接口 4096 bit</text>
+<rect x="64" y="569" width="676" height="61" rx="7" fill="var(--kE,#ffffff)" stroke="var(--kj,#754b9c)" stroke-dasharray="6 4"/>
+<text x="78" y="593" font-size="14" font-weight="700" text-anchor="start" fill="var(--ka,#182d44)">封装推断 · HBM2e / 4 × 8-Hi</text>
+<rect x="344" y="581" width="85" height="34" rx="5" fill="var(--kA,#f3edf9)" stroke="var(--kj,#754b9c)"/>
+<text x="386.5" y="603" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ka,#182d44)">堆栈 1</text>
+<rect x="440" y="581" width="85" height="34" rx="5" fill="var(--kA,#f3edf9)" stroke="var(--kj,#754b9c)"/>
+<text x="482.5" y="603" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ka,#182d44)">堆栈 2</text>
+<rect x="536" y="581" width="85" height="34" rx="5" fill="var(--kA,#f3edf9)" stroke="var(--kj,#754b9c)"/>
+<text x="578.5" y="603" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ka,#182d44)">堆栈 3</text>
+<rect x="632" y="581" width="85" height="34" rx="5" fill="var(--kA,#f3edf9)" stroke="var(--kj,#754b9c)"/>
+<text x="674.5" y="603" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ka,#182d44)">堆栈 4</text>
+<text x="826" y="53" font-size="19" font-weight="700" text-anchor="start" fill="var(--ka,#182d44)">八卡节点互连</text>
+<text x="826" y="76" font-size="13" font-weight="400" text-anchor="start" fill="var(--kb,#4b5d72)">设备查询 · 本卡视角</text>
+<rect x="826" y="98" width="226" height="58" rx="7" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="939.0" y="123.0" font-size="16" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">主机</text>
+<text x="939.0" y="143.0" font-size="13" font-weight="400" text-anchor="middle" fill="var(--kb,#4b5d72)">8 个 NUMA 节点</text>
+<path d="M 939 156 V 183" fill="none" stroke="var(--kb,#4b5d72)" stroke-width="1.45" stroke-linejoin="round"/>
+<text x="950" y="173" font-size="13" font-weight="400" text-anchor="start" fill="var(--kb,#4b5d72)">PCIe Gen5 ×16</text>
+<rect x="826" y="183" width="226" height="55" rx="7" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="939.0" y="206.5" font-size="16" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">两级 PCIe 交换机</text>
+<text x="939.0" y="226.5" font-size="13" font-weight="400" text-anchor="middle" fill="var(--kb,#4b5d72)">每卡接入对应 NUMA</text>
+<path d="M 939 238 V 261" fill="none" stroke="var(--kb,#4b5d72)" stroke-width="1.45" stroke-linejoin="round"/>
+<rect x="826" y="261" width="226" height="55" rx="7" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="939.0" y="284.5" font-size="16" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">本卡 · BW1000</text>
+<text x="939.0" y="304.5" font-size="13" font-weight="400" text-anchor="middle" fill="var(--kb,#4b5d72)">PCIe 与 HSW 连接端点</text>
+<path d="M 939 316 V 371" fill="none" stroke="var(--kj,#754b9c)" stroke-width="1.45" stroke-linejoin="round"/>
+<text x="950" y="337" font-size="13" font-weight="700" text-anchor="start" fill="var(--ka,#182d44)">HSW · 7 条 ×8</text>
+<text x="950" y="355" font-size="12" font-weight="400" text-anchor="start" fill="var(--kb,#4b5d72)">32 Gb/s / lane</text>
+<rect x="826" y="371" width="226" height="55" rx="7" fill="var(--kA,#f3edf9)" stroke="var(--kj,#754b9c)"/>
+<text x="939.0" y="394.5" font-size="16" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">HSW 交换网络</text>
+<text x="939.0" y="414.5" font-size="13" font-weight="400" text-anchor="middle" fill="var(--kb,#4b5d72)">7 颗交换芯片 · 每颗接 8 卡</text>
+<path d="M 939 426 V 448" fill="none" stroke="var(--kj,#754b9c)" stroke-width="1.45" stroke-linejoin="round"/>
+<rect x="826" y="448" width="226" height="55" rx="7" fill="var(--kA,#f3edf9)" stroke="var(--kj,#754b9c)"/>
+<text x="939.0" y="471.5" font-size="16" font-weight="700" text-anchor="middle" fill="var(--ka,#182d44)">其余七张加速卡</text>
+<text x="939.0" y="491.5" font-size="13" font-weight="400" text-anchor="middle" fill="var(--kb,#4b5d72)">异卡对逻辑距离为 1 跳</text>
+<text x="826" y="536" font-size="14" font-weight="700" text-anchor="start" fill="var(--ka,#182d44)">图例</text>
+<rect x="826" y="548" width="19" height="15" rx="3" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#477dac)"/>
+<text x="855" y="560" font-size="13" font-weight="400" text-anchor="start" fill="var(--kb,#4b5d72)">设备查询或编号</text>
+<rect x="826" y="574" width="19" height="15" rx="3" fill="var(--kq,#e0f4ec)" stroke="var(--kd,#24866c)"/>
+<text x="855" y="586" font-size="13" font-weight="400" text-anchor="start" fill="var(--kb,#4b5d72)">实测 TCC 可达范围</text>
+<path d="M 826 609 H 845" fill="none" stroke="var(--kb,#4b5d72)" stroke-width="1.45" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="855" y="613" font-size="13" font-weight="400" text-anchor="start" fill="var(--kb,#4b5d72)">片上逻辑关系</text>
+<rect x="826" y="625" width="19" height="15" rx="3" fill="var(--kE,#ffffff)" stroke="var(--kj,#754b9c)" stroke-dasharray="6 4"/>
+<text x="855" y="637" font-size="13" font-weight="400" text-anchor="start" fill="var(--kb,#4b5d72)">HBM 封装推断</text>
+</svg>
