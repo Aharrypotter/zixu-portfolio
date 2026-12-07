@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig-svg s5000-diagram" viewBox="0 0 1100 955" role="img" aria-labelledby="s5000-datapaths-title s5000-datapaths-desc" font-family="Microsoft YaHei, Noto Sans SC, system-ui, sans-serif">
+  <title id="s5000-datapaths-title">MTT S5000 操作数、回写与流水</title>
+  <desc id="s5000-datapaths-desc">实线表示数据路径，虚线表示同步。全局内存与寄存器支持普通加载和写回。寄存器连接向量运算和共享内存。TME 与 memcpy.g2s 可以填充共享内存。SQMMA 由 4 个 warp 组成一个 squad，通过描述符读取共享内存，累加值保存在寄存器。双缓冲图以槽 0 和槽 1 显示就绪交接与完成归还。不同 tile 的搬运和计算可以重叠。</desc>
+  <rect x="0" y="0" width="1100" height="955" rx="0" fill="var(--kE,#fff)" stroke="var(--kE,#fff)"/>
+  <rect x="22" y="20" width="1056" height="572" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+  <text x="44" y="60" font-size="23" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">操作数、回写与同步</text>
+  <text x="44" y="85" font-size="14" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">普通 LD/ST、异步搬运与矩阵执行共用同一张逻辑图。</text>
+  <text x="1055" y="85" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="end">实线 · 数据     虚线 · 同步</text>
+  <rect x="42" y="128" width="181" height="84" rx="8" fill="var(--kA,#ece9f7)" stroke="var(--ko,#c9d0d8)"/>
+  <text x="55" y="168.0" font-size="18" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">全局内存</text>
+  <text x="55" y="187.0" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">本卡显存与缓存路径</text>
+  <rect x="438" y="128" width="236" height="84" rx="8" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+  <text x="451" y="168.0" font-size="18" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">向量寄存器</text>
+  <text x="451" y="187.0" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">向量操作数与矩阵累加器</text>
+  <rect x="855" y="128" width="200" height="84" rx="8" fill="var(--kq,#e3f5ee)" stroke="var(--ko,#c9d0d8)"/>
+  <text x="868" y="168.0" font-size="18" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">向量执行</text>
+  <text x="868" y="187.0" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">FP32 / INT32 等</text>
+  <path d="M223 151 L431 151" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M425 147 L431 151 L425 155" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M438 189 L230 189" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M236 193 L230 189 L236 185" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="327" y="143" font-size="12.5" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">global load · LSU.LD.B32（例）</text>
+  <text x="327" y="181" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">global store</text>
+  <path d="M674 151 L848 151" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M842 147 L848 151 L842 155" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M855 189 L681 189" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M687 193 L681 189 L687 185" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="760" y="143" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">读操作数</text>
+  <text x="760" y="181" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">结果写回</text>
+  <rect x="230" y="367" width="153" height="74" rx="8" fill="var(--ky,#fdeee6)" stroke="var(--kf,#aa4b23)"/>
+  <text x="243" y="402.0" font-size="18" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">TME</text>
+  <text x="243" y="421.0" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">tme.ld.tile.2d 等</text>
+  <rect x="438" y="367" width="236" height="74" rx="8" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+  <text x="451" y="402.0" font-size="18" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">共享内存</text>
+  <text x="451" y="421.0" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">每个缓冲槽保存一对 A/B tile</text>
+  <rect x="855" y="367" width="200" height="74" rx="8" fill="var(--kq,#e3f5ee)" stroke="var(--ko,#c9d0d8)"/>
+  <text x="868" y="402.0" font-size="18" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">TCE · SQMMA</text>
+  <text x="868" y="421.0" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">Squad · 4 warp / 128 线程</text>
+  <path d="M105 212 L105 392 L223 392" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M217 388 L223 392 L217 396" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M383 412 L431 412" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M425 408 L431 412 L425 416" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M176 212 L176 291 L410 291 L410 381 L431 381" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M425 377 L431 381 L425 385" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="191" y="281" font-size="14" font-weight="650" fill="var(--kf,#aa4b23)" text-anchor="start">memcpy.g2s · 异步拷贝</text>
+  <path d="M488 367 L488 219" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M484 225 L488 219 L492 225" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M590 212 L590 360" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M594 354 L590 360 L586 354" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="450" y="333" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">ld.shared</text>
+  <text x="605" y="351" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">st.shared</text>
+  <path d="M674 404 L848 404" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M842 400 L848 404 L842 408" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="760" y="395" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">按 A/B 描述符读取</text>
+  <path d="M955 360 L955 270 L652 270 L652 219" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M648 225 L652 219 L656 225" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M959 354 L955 360 L951 354" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="805" y="259" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">寄存器中的累加值读写</text>
+  <rect x="440" y="495" width="230" height="54" rx="8" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+  <text x="453" y="520.0" font-size="18" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">异步屏障</text>
+  <text x="453" y="539.0" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">跟踪各槽写入何时完成</text>
+  <path d="M305 441 L305 522 L433 522" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+  <path d="M427 518 L433 522 L427 526" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M670 522 L955 522 L955 448" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+  <path d="M951 454 L955 448 L959 454" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="364" y="511" font-size="13" font-weight="650" fill="var(--kf,#aa4b23)" text-anchor="middle">完成通知</text>
+  <text x="809" y="511" font-size="13" font-weight="650" fill="var(--kf,#aa4b23)" text-anchor="middle">就绪后消费当前 tile</text>
+  <text x="44" y="573" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">全局写回可在 epilogue 执行。部分实现也使用 TME store。</text>
+  <rect x="22" y="605" width="1056" height="338" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+  <text x="39" y="639" font-size="22" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">双缓冲的就绪与归还</text>
+  <text x="39" y="662" font-size="15" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">GEMM K 循环 · 每个槽都包含 A tile 和 B tile</text>
+  <text x="300.0" y="693" font-size="14" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="middle">预取</text>
+  <text x="514.0" y="693" font-size="14" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="middle">稳态 1</text>
+  <text x="728.0" y="693" font-size="14" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="middle">稳态 2</text>
+  <text x="942.0" y="693" font-size="14" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="middle">收尾</text>
+  <rect x="412" y="701" width="204" height="141" rx="5" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+  <rect x="626" y="701" width="204" height="141" rx="5" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+  <text x="39" y="730" font-size="17" font-weight="700" fill="var(--kf,#aa4b23)" text-anchor="start">TME</text>
+  <text x="39" y="793" font-size="17" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">SQMMA</text>
+  <text x="39" y="829" font-size="14" font-weight="650" fill="var(--kd,#168966)" text-anchor="start">空槽</text>
+  <rect x="201" y="710" width="198" height="30" rx="4" fill="var(--ky,#fdeee6)" stroke="var(--kf,#aa4b23)"/>
+  <rect x="201" y="771" width="198" height="34" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+  <text x="300.0" y="730" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">tile 0 → 槽 0</text>
+  <text x="300.0" y="793" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">等槽 0</text>
+  <path d="M343.56 740 V753 H470.44 V771" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+  <path d="M466.94 767 L470.44 771 L473.94 767" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="415" y="710" width="198" height="30" rx="4" fill="var(--ky,#fdeee6)" stroke="var(--kf,#aa4b23)"/>
+  <rect x="415" y="771" width="198" height="34" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#168966)"/>
+  <text x="514.0" y="730" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">tile 1 → 槽 1</text>
+  <text x="514.0" y="793" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">计算 tile 0 · 槽 0</text>
+  <path d="M557.56 740 V753 H684.44 V771" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+  <path d="M680.94 767 L684.44 771 L687.94 767" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M514.0 806 V815" fill="none" stroke="var(--kd,#168966)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M509.0 809 L514.0 815 L519.0 809" fill="none" stroke="var(--kd,#168966)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="514.0" y="832" font-size="13" font-weight="650" fill="var(--kd,#168966)" text-anchor="middle">槽 0 归还</text>
+  <rect x="629" y="710" width="198" height="30" rx="4" fill="var(--ky,#fdeee6)" stroke="var(--kf,#aa4b23)"/>
+  <rect x="629" y="771" width="198" height="34" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#168966)"/>
+  <text x="728.0" y="730" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">tile 2 → 槽 0</text>
+  <text x="728.0" y="793" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">计算 tile 1 · 槽 1</text>
+  <path d="M771.56 740 V753 H898.44 V771" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+  <path d="M894.94 767 L898.44 771 L901.94 767" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M728.0 806 V815" fill="none" stroke="var(--kd,#168966)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M723.0 809 L728.0 815 L733.0 809" fill="none" stroke="var(--kd,#168966)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="728.0" y="832" font-size="13" font-weight="650" fill="var(--kd,#168966)" text-anchor="middle">槽 1 归还</text>
+  <rect x="843" y="710" width="198" height="30" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+  <rect x="843" y="771" width="198" height="34" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#168966)"/>
+  <text x="942.0" y="730" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">—</text>
+  <text x="942.0" y="793" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">计算 tile 2 · 槽 0</text>
+  <path d="M942.0 806 V815" fill="none" stroke="var(--kd,#168966)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M937.0 809 L942.0 815 L947.0 809" fill="none" stroke="var(--kd,#168966)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="942.0" y="832" font-size="13" font-weight="650" fill="var(--kd,#168966)" text-anchor="middle">槽 0 归还</text>
+  <path d="M39 857 h24" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+  <text x="72" y="861" font-size="14" font-weight="400" fill="var(--ka,#1f2933)" text-anchor="start">虚线 · 搬运就绪后才由 SQMMA 消费同一 tile</text>
+  <text x="39" y="886" font-size="14" font-weight="400" fill="var(--ka,#1f2933)" text-anchor="start">归还 · 等待 SQMMA 完成，再让生产者覆盖该槽</text>
+  <text x="39" y="911" font-size="14" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">稳态时搬运下一块，同时计算当前块。横轴为阶段示意。</text>
+</svg>

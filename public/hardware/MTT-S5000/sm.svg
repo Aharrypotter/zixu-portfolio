@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig-svg s5000-diagram" viewBox="0 0 1100 530" role="img" aria-labelledby="s5000-issue-title s5000-issue-desc" font-family="Microsoft YaHei, Noto Sans SC, system-ui, sans-serif">
+  <title id="s5000-issue-title">单 SM 的 warp、squad 与向量发射</title>
+  <desc id="s5000-issue-desc">在 256 线程 CTA 的示例中，每行是四个 warp 组成的 SQMMA squad。每列为按向量吞吐微基准推断的发射分组。另列 FP32 FMA 在不同活跃 warp 数和不同放置条件下的实测吞吐。</desc>
+  <rect x="0" y="0" width="1100" height="530" rx="0" fill="var(--kE,#fff)" stroke="var(--kE,#fff)"/>
+  <g transform="translate(18,18)">
+  <rect x="0" y="0" width="580" height="494" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+  <text x="22" y="37" font-size="25" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">CTA 内的 Warp32</text>
+  <text x="22" y="61" font-size="15" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">示例为 256 线程 CTA · 8 个 Warp32</text>
+  <path d="M22 78 H558" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="128" y="104" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">列 · 向量发射组（微基准推断）</text>
+  <text x="22" y="138" font-size="12" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="start">行</text>
+  <rect x="132.0" y="116" width="99.5" height="121" rx="5" fill="var(--ks,#f7f9fa)" stroke="var(--kn,#9aa5b1)" stroke-dasharray="5 4"/>
+  <text x="181.75" y="136" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">组 0</text>
+  <rect x="239.5" y="116" width="99.5" height="121" rx="5" fill="var(--ks,#f7f9fa)" stroke="var(--kn,#9aa5b1)" stroke-dasharray="5 4"/>
+  <text x="289.25" y="136" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">组 1</text>
+  <rect x="347.0" y="116" width="99.5" height="121" rx="5" fill="var(--ks,#f7f9fa)" stroke="var(--kn,#9aa5b1)" stroke-dasharray="5 4"/>
+  <text x="396.75" y="136" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">组 2</text>
+  <rect x="454.5" y="116" width="99.5" height="121" rx="5" fill="var(--ks,#f7f9fa)" stroke="var(--kn,#9aa5b1)" stroke-dasharray="5 4"/>
+  <text x="504.25" y="136" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">组 3</text>
+  <rect x="22" y="152" width="536" height="34" rx="5" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#168966)"/>
+  <text x="30" y="173" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">Squad 0</text>
+  <path d="M131.0 158 v22" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="181.75" y="174" font-size="16" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="middle">W0</text>
+  <path d="M238.5 158 v22" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="289.25" y="174" font-size="16" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="middle">W1</text>
+  <path d="M346.0 158 v22" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="396.75" y="174" font-size="16" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="middle">W2</text>
+  <path d="M453.5 158 v22" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="504.25" y="174" font-size="16" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="middle">W3</text>
+  <rect x="22" y="192" width="536" height="34" rx="5" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#168966)"/>
+  <text x="30" y="213" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">Squad 1</text>
+  <path d="M131.0 198 v22" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="181.75" y="214" font-size="16" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="middle">W4</text>
+  <path d="M238.5 198 v22" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="289.25" y="214" font-size="16" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="middle">W5</text>
+  <path d="M346.0 198 v22" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="396.75" y="214" font-size="16" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="middle">W6</text>
+  <path d="M453.5 198 v22" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="504.25" y="214" font-size="16" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="middle">W7</text>
+  <text x="22" y="259" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">每行 4 个连续 warp · 128 线程协作 SQMMA</text>
+  <text x="22" y="282" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">同列为 w mod 4 相同的 warp，W 表示 CTA 内的 warp 编号。</text>
+  <path d="M22 302 H558" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="22" y="327" font-size="16" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">每个发射组的等效吞吐</text>
+  <text x="22" y="349" font-size="14" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">整 SM 实测吞吐 ÷ 4 · 线程操作数 / 周期 / 组</text>
+  <text x="22.0" y="377" font-size="14" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="start">FP32</text>
+  <text x="274.0" y="377" font-size="17" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="end">≈ 31</text>
+  <text x="290.0" y="377" font-size="14" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="start">INT32</text>
+  <text x="542.0" y="377" font-size="17" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="end">≈ 11</text>
+  <text x="22.0" y="406" font-size="14" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="start">FP64</text>
+  <text x="274.0" y="406" font-size="17" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="end">≈ 12</text>
+  <text x="290.0" y="406" font-size="14" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="start">FP16x2</text>
+  <text x="542.0" y="406" font-size="17" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="end">≈ 10</text>
+  <path d="M283.0 362 V410" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22 423 H558" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="22" y="448" font-size="15" font-weight="400" fill="var(--ka,#1f2933)" text-anchor="start">SQMMA 累加值驻留寄存器。</text>
+  <text x="22" y="471" font-size="14" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">所测 Triton tl.dot 配置用 ≥ 4 个 warp 生成 SQMMA。</text>
+  </g>
+  <g transform="translate(616,18)">
+  <rect x="0" y="0" width="466" height="494" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+  <text x="22" y="37" font-size="25" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">FP32 FMA 发射吞吐</text>
+  <text x="22" y="61" font-size="15" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">每个 SM 的指令发射速率 · 条 / 周期</text>
+  <path d="M22 78 H444" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="22" y="103" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">改变活跃 warp 数</text>
+  <path d="M86.0 118 V287" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="86.0" y="306" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">0</text>
+  <path d="M164.25 118 V287" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="164.25" y="306" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">1</text>
+  <path d="M242.5 118 V287" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="242.5" y="306" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">2</text>
+  <path d="M320.75 118 V287" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="320.75" y="306" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">3</text>
+  <path d="M399.0 118 V287" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="399.0" y="306" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">4</text>
+  <text x="72" y="139" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="end">1</text>
+  <rect x="86" y="129" width="16.4325" height="12" rx="2" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)"/>
+  <text x="110.4325" y="140" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">0.21</text>
+  <text x="72" y="173" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="end">4</text>
+  <rect x="86" y="163" width="65.73" height="12" rx="2" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)"/>
+  <text x="159.73000000000002" y="174" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">0.84</text>
+  <text x="72" y="207" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="end">8</text>
+  <rect x="86" y="197" width="131.46" height="12" rx="2" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)"/>
+  <text x="225.46" y="208" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">1.68</text>
+  <text x="72" y="241" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="end">16</text>
+  <rect x="86" y="231" width="237.88" height="12" rx="2" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)"/>
+  <text x="331.88" y="242" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">3.04</text>
+  <text x="72" y="275" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="end">32</text>
+  <rect x="86" y="265" width="279.35249999999996" height="12" rx="2" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)"/>
+  <text x="373.35249999999996" y="276" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">3.57</text>
+  <path d="M22 325 H444" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="22" y="350" font-size="16" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">固定 8 个 warp，改变发射组分布</text>
+  <text x="22" y="378" font-size="15" font-weight="400" fill="var(--ka,#1f2933)" text-anchor="start">同一发射组</text>
+  <text x="444" y="378" font-size="14" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="end">0.89 条 / 周期</text>
+  <text x="22" y="405" font-size="15" font-weight="400" fill="var(--ka,#1f2933)" text-anchor="start">其他采样组合</text>
+  <text x="444" y="405" font-size="14" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="end">1.25–1.67 条 / 周期</text>
+  <path d="M24 434 H442" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M285.25 434 H373.03" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="207.01" y="431" width="6" height="6" rx="2" fill="var(--ka,#1f2933)" stroke="var(--ka,#1f2933)"/>
+  <text x="24.0" y="452" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">0</text>
+  <text x="233.0" y="452" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">1</text>
+  <text x="442.0" y="452" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">2</text>
+  <text x="22" y="475" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">两种结果的差异支持 w mod 4 分组。</text>
+  </g>
+</svg>

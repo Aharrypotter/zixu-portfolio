@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig-svg s5000-diagram" viewBox="0 0 1100 546" role="img" aria-labelledby="s5000-memory-title s5000-memory-desc" font-family="Microsoft YaHei, Noto Sans SC, system-ui, sans-serif">
+  <title id="s5000-memory-title">存储共享范围、片外互连与实测延迟</title>
+  <desc id="s5000-memory-desc">显式使用的寄存器与共享内存单列。全局访存按 SM 对、SM 组和整卡排列。MTLink 与 PCIe 连向不同端点。点图标出依赖读的纳秒数及 L2、显存的测量范围。</desc>
+  <rect x="0" y="0" width="1100" height="546" rx="0" fill="var(--kE,#fff)" stroke="var(--kE,#fff)"/>
+<g transform="translate(18,18)">
+  <rect x="0" y="0" width="585" height="510" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+  <text x="22" y="38" font-size="25" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">本卡存储</text>
+  <text x="22" y="64" font-size="15" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">从线程私有的寄存器，到全卡共享的显存</text>
+  <rect x="22" y="83" width="541" height="96" rx="6" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+  <text x="34" y="106" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">单个 SM</text>
+  <rect x="33.0" y="118" width="254.5" height="50" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--ko,#c9d0d8)"/>
+  <text x="42.0" y="138" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">向量寄存器</text>
+  <text x="42.0" y="158" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">512 KB / SM</text>
+  <rect x="297.5" y="118" width="254.5" height="50" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--ko,#c9d0d8)"/>
+  <text x="306.5" y="138" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">共享内存</text>
+  <text x="306.5" y="158" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">192 KiB / SM</text>
+  <text x="22" y="213" font-size="13" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="start">共享范围</text>
+  <text x="108" y="213" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">全局访存路径</text>
+  <text x="22" y="255" font-size="15" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="start">SM 对</text>
+  <rect x="108" y="226" width="455" height="49" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--kn,#9aa5b1)" stroke-dasharray="5 4"/>
+  <text x="118" y="246" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">L1 Cache</text>
+  <text x="118" y="265" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">偶数 SM 与相邻奇数 SM 共用</text>
+  <text x="554" y="249" font-size="16" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="end">128 KB</text>
+  <path d="M139 275 V294" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M134 288 L139 294 L144 288" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="22" y="325" font-size="15" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="start">SM 组</text>
+  <rect x="108" y="296" width="455" height="49" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--kn,#9aa5b1)" stroke-dasharray="5 4"/>
+  <text x="118" y="316" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">中间级缓存</text>
+  <text x="118" y="335" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">每组 8 或 6 个 SM 共用</text>
+  <text x="554" y="319" font-size="16" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="end">约 1.5–2 MB</text>
+  <path d="M139 345 V364" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M134 358 L139 364 L144 358" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="22" y="395" font-size="15" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="start">整卡</text>
+  <rect x="108" y="366" width="455" height="49" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#2a78d6)"/>
+  <text x="118" y="386" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">L2 Cache</text>
+  <text x="118" y="405" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">可驻留上限 50 MB</text>
+  <text x="554" y="389" font-size="16" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="end">60 MiB</text>
+  <path d="M139 415 V434" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M134 428 L139 434 L144 428" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="22" y="465" font-size="15" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="start">整卡</text>
+  <rect x="108" y="436" width="455" height="49" rx="4" fill="var(--kA,#ece9f7)" stroke="var(--kj,#4a3aa7)"/>
+  <text x="118" y="456" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">GDDR6</text>
+  <text x="118" y="475" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">Samsung · 640 位总线</text>
+  <text x="554" y="459" font-size="16" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="end">81,920 MiB</text>
+  <text x="22" y="503" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">虚线框标出逆向微基准推断的共享边界。</text>
+</g>
+<g transform="translate(619,18)">
+  <rect x="0" y="0" width="463" height="232" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+  <rect x="0" y="248" width="463" height="262" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+  <text x="22" y="38" font-size="25" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">片外互连</text>
+  <text x="22" y="64" font-size="15" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">本卡分别连接对端显存和主机内存</text>
+  <text x="22" y="103" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">本卡</text>
+  <path d="M41 112 V193 M41 131 H137 M41 193 H137" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="54" y="123" font-size="14" font-weight="650" fill="var(--kj,#4a3aa7)" text-anchor="start">MTLink</text>
+  <rect x="144" y="110" width="297" height="49" rx="5" fill="var(--kA,#ece9f7)" stroke="var(--ko,#c9d0d8)"/>
+  <text x="155" y="131" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">对端 GPU 显存</text>
+  <text x="155" y="150" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">P2P 单向 35 / 双向 68 GB/s</text>
+  <text x="54" y="185" font-size="14" font-weight="650" fill="var(--kj,#4a3aa7)" text-anchor="start">PCIe</text>
+  <rect x="144" y="172" width="297" height="49" rx="5" fill="var(--kA,#ece9f7)" stroke="var(--ko,#c9d0d8)"/>
+  <text x="155" y="193" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">主机内存</text>
+  <text x="155" y="212" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">H2D 57 / D2H 56 GB/s</text>
+  <text x="22" y="276" font-size="19" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">本卡依赖读延迟</text>
+  <text x="22" y="296" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">单线程 pointer chasing · 单位 ns</text>
+  <path d="M121.0 310 V450" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="121.0" y="468" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">0</text>
+  <path d="M254.0 310 V450" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="254.0" y="468" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">250</text>
+  <path d="M387.0 310 V450" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="387.0" y="468" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">500</text>
+  <text x="22" y="328" font-size="13" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="start">共享内存</text>
+<circle cx="141.748" cy="324" r="3.5" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)" stroke-width="1.4"/>
+  <text x="150.748" y="328" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">39</text>
+  <text x="22" y="357" font-size="13" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="start">L1</text>
+<circle cx="172.60399999999998" cy="353" r="3.5" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)" stroke-width="1.4"/>
+  <text x="181.60399999999998" y="357" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">97</text>
+  <text x="22" y="386" font-size="13" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="start">中间级缓存</text>
+<circle cx="187.5" cy="382" r="3.5" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)" stroke-width="1.4"/>
+  <text x="196.5" y="386" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">125</text>
+  <text x="22" y="415" font-size="13" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="start">L2</text>
+  <path d="M243.36 411 H260.916" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="243.36" cy="411" r="3" fill="var(--kE,#fff)" stroke="var(--ke,#2a78d6)" stroke-width="1.4"/>
+<circle cx="260.916" cy="411" r="3.5" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)" stroke-width="1.4"/>
+  <text x="269.916" y="415" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">230–263</text>
+  <text x="22" y="444" font-size="13" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="start">GDDR6</text>
+  <path d="M307.2 440 H361.996" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="307.2" cy="440" r="3" fill="var(--kE,#fff)" stroke="var(--ke,#2a78d6)" stroke-width="1.4"/>
+<circle cx="361.996" cy="440" r="3.5" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)" stroke-width="1.4"/>
+  <text x="370.996" y="444" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">350–453</text>
+  <text x="22" y="493" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">L2 延迟随读取它的 SM 变化。显存两端对应 256 MB 与 4 GB。</text>
+</g>
+</svg>

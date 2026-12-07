@@ -6,6 +6,7 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../source.css?v=20261125-2">
 <link rel="stylesheet" href="../hardware.css?v=20261125-12">
+<link rel="stylesheet" href="s5000-overview.css?v=20261207-9">
 <script defer src="../hardware.js?v=20261125-4"></script></head>
 <body><a class="skip-link" href="#hardware-main">跳至正文</a>
 <header class="portfolio-nav"><a class="portfolio-brand" href="../../index.html">zixu <span>/ SYSTEMS ENGINEER</span></a>
@@ -14,7 +15,546 @@
 <main class="wrap" id="hardware-main"><div class="reader-nav">
 <nav class="crumbs" aria-label="当前位置"><a href="../index.html">硬件架构</a><span>摩尔线程</span><span aria-current="page">MTT S5000</span></nav>
 <div class="reader-actions"><details class="device-switch"><summary>切换设备</summary>
-<nav aria-label="选择设备"><a href="../Hygon-BW1101/index.html">Hygon BW1101</a><a href="../H20-3e/index.html">H20-3e</a><a href="../PPU-ZW810E/index.html">PPU-ZW810E</a><span aria-current="page">MTT S5000</span><a href="../MetaX-C550/index.html">MetaX C550</a><a href="../Hygon-BW1000/index.html">Hygon BW1000</a><a href="../Ascend-910C/index.html">Ascend 910C</a></nav></details><a class="compare-link" href="../compare/index.html">七卡横向对比</a></div></div><section class="panel" id="view-m2" aria-labelledby="device-title" data-c="mtt"><div class="phead"><span class="pkicker">摩尔线程 · PH1</span><h1 id="device-title">MTT S5000</h1><p class="plede">MTT S5000 没有公开的架构资料，SM 内部结构与缓存的共用关系主要由微基准推断。</p></div><div class="legend"><span class="legend-l">数据标注</span><span class="tag t-m">实测</span><span class="tag t-q">查询</span><span class="tag t-a">架构</span><span class="tag t-s">SDK</span><span class="tag t-i">推断</span></div><div class="stats"><div class="stat"><span class="stat-k">计算单元</span><span class="stat-n"><span class="stat-v">60</span><span class="stat-u">SM</span></span></div><div class="stat"><span class="stat-k">BF16 矩阵</span><span class="stat-n"><span class="stat-v">458</span><span class="stat-u">TFLOPS</span></span></div><div class="stat"><span class="stat-k">INT8 矩阵</span><span class="stat-n"><span class="stat-v">918</span><span class="stat-u">TOPS</span></span></div><div class="stat"><span class="stat-k">FP32 向量</span><span class="stat-n"><span class="stat-v">27.4</span><span class="stat-u">TFLOPS</span></span></div><div class="stat"><span class="stat-k">copy 带宽</span><span class="stat-n"><span class="stat-v">1.39</span><span class="stat-u">TB/s</span></span></div><div class="stat"><span class="stat-k">显存</span><span class="stat-n"><span class="stat-v">81,920</span><span class="stat-u">MiB · GDDR6</span></span></div><div class="stat"><span class="stat-k">末级缓存</span><span class="stat-n"><span class="stat-v">60</span><span class="stat-u">MB</span></span></div><div class="stat"><span class="stat-k">功耗</span><span class="stat-n"><span class="stat-v">950</span><span class="stat-u">W</span></span></div></div><nav class="jump"><a href="#m2-chip">芯片结构</a><a href="#m2-sm">SM 内部</a><a href="#m2-limits">资源上限</a><a href="#m2-memory">存储层次</a><a href="#m2-compute">算力</a><a href="#m2-params">完整参数</a></nav><section class="sec" id="m2-chip"><h3 class="sub-h">芯片结构</h3><figure class="fig" data-fit="1" aria-label="MTT S5000 芯片结构：60 个 SM 的分布与片外连接"><figcaption class="fig-cap"><span class="fig-cap-t">60 个 SM 的分布与片外连接</span><span class="fig-cap-n">SDK 架构代号 PH1 · MUSA 计算能力 3.1 · SM 空载 1750 MHz · 功耗上限 950 W · 显存 GDDR6（Samsung）81,920 MiB</span></figcaption><div class="fig-plate" style="--fw:1100"><svg class="fig-svg" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 48 1100 900" font-family="Noto Sans SC, sans-serif">
+<nav aria-label="选择设备"><a href="../Hygon-BW1101/index.html">Hygon BW1101</a><a href="../H20-3e/index.html">H20-3e</a><a href="../PPU-ZW810E/index.html">PPU-ZW810E</a><span aria-current="page">MTT S5000</span><a href="../MetaX-C550/index.html">MetaX C550</a><a href="../Hygon-BW1000/index.html">Hygon BW1000</a><a href="../Ascend-910C/index.html">Ascend 910C</a></nav></details><a class="compare-link" href="../compare/index.html">七卡横向对比</a></div></div><section class="panel" id="view-m2" aria-labelledby="device-title" data-c="mtt"><div class="phead"><span class="pkicker">摩尔线程 · PH1</span><h1 id="device-title">MTT S5000</h1><p class="plede">MTT S5000 没有公开的架构资料，SM 内部结构与缓存的共用关系主要由微基准推断。</p></div><div class="legend"><span class="legend-l">数据标注</span><span class="tag t-m">实测</span><span class="tag t-q">查询</span><span class="tag t-a">架构</span><span class="tag t-s">SDK</span><span class="tag t-i">推断</span></div><div class="stats s5000-stats"><div class="stat"><span class="stat-k">活动 SM</span><span class="stat-n"><span class="stat-v">60</span><span class="stat-u">SM</span></span></div><div class="stat"><span class="stat-k">BF16 矩阵实测</span><span class="stat-n"><span class="stat-v">458</span><span class="stat-u">TFLOPS</span></span></div><a class="stat s5000-stat-link" href="#m2-fp8"><span class="stat-k">FP8 矩阵实测</span><span class="stat-n"><span class="stat-v">917</span><span class="stat-u">TFLOPS</span></span></a><div class="stat"><span class="stat-k">INT8 矩阵实测</span><span class="stat-n"><span class="stat-v">918</span><span class="stat-u">TOPS</span></span></div><div class="stat"><span class="stat-k">FP32 向量实测</span><span class="stat-n"><span class="stat-v">27.4</span><span class="stat-u">TFLOPS</span></span></div><div class="stat"><span class="stat-k">拷贝带宽实测</span><span class="stat-n"><span class="stat-v">1.39</span><span class="stat-u">TB/s</span></span></div><div class="stat"><span class="stat-k">显存</span><span class="stat-n"><span class="stat-v">81,920</span><span class="stat-u">MiB · GDDR6</span></span></div><div class="stat"><span class="stat-k">L2（设备查询）</span><span class="stat-n"><span class="stat-v">60</span><span class="stat-u">MiB</span></span></div><div class="stat"><span class="stat-k">功耗上限</span><span class="stat-n"><span class="stat-v">950</span><span class="stat-u">W</span></span></div></div><nav class="jump"><a href="#m2-chip">芯片结构</a><a href="#m2-sm">SM 内部</a><a href="#m2-limits">资源上限</a><a href="#m2-memory">存储层次与互连</a><a href="#m2-compute">算力</a><a href="#m2-fp8">FP8</a><a href="#m2-params">完整参数</a></nav><section class="sec" id="m2-chip"><h3 class="sub-h">芯片结构</h3>
+<figure class="fig s5000-figure s5000-topology-figure" data-compact data-fit="1">
+  <figcaption class="fig-cap">
+    <span class="fig-cap-t">60 个 SM 的缓存分组与八卡互连</span>
+    <span class="fig-cap-n">两个相邻编号合成一个 L1 共享对，每行对应一组共用中间级缓存的 SM。节点图展开本卡的 PCIe 分支和七个 MTLink 对端。</span>
+  </figcaption>
+  <div class="fig-foot s5000-diagram-toolbar">
+    <span class="s5000-diagram-hint">可左右滑动查看完整图版</span>
+    <a class="s5000-download" href="./architecture.svg" download>下载 SVG</a>
+    <button type="button" class="fig-btn" aria-controls="m2-chip-plate" aria-pressed="false">1:1</button>
+  </div>
+  <div class="fig-plate" id="m2-chip-plate" style="--fw:1100" tabindex="0" role="region" aria-label="60 个 SM 的缓存分组与八卡互连，原尺寸可横向滚动">
+    <svg xmlns="http://www.w3.org/2000/svg" class="fig-svg s5000-diagram" viewBox="0 0 1100 612" role="img" aria-labelledby="s5000-chip-title s5000-chip-desc" font-family="Microsoft YaHei, Noto Sans SC, system-ui, sans-serif">
+      <title id="s5000-chip-title">PH1 的 SM 分组与八卡节点</title>
+      <desc id="s5000-chip-desc">每格一对 SM 并共用 L1，同一行表示一个共享中间级缓存的 SM 组。八组访问同一 L2。本卡通过 MTLink 连接七个对端，通过 PCIe 接入主机。</desc>
+      <rect x="0" y="0" width="1100" height="612" rx="0" fill="var(--kE,#fff)" stroke="var(--kE,#fff)"/>
+    <g transform="translate(18,18)">
+      <rect x="0" y="0" width="620" height="576" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="22" y="37" font-size="26" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">PH1  ·  60 个活动 SM</text>
+      <text x="22" y="62" font-size="15" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">8 个调度组 · Warp32 · MUSA 计算能力 3.1</text>
+      <path d="M22 80 H598" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="22" y="107" font-size="13" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="start">组</text>
+      <text x="86" y="107" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">每对 SM 共用 128 KB L1</text>
+      <text x="496.0" y="107" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">组内缓存</text>
+      <text x="22" y="138" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">组 0</text>
+      <rect x="82" y="117" width="332" height="30" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <rect x="86" y="120" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M123.5 124 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="104.75" y="137" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">0</text>
+      <text x="142.25" y="137" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">1</text>
+      <path d="M90 144 h67" fill="none" stroke="var(--kd,#168966)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="169" y="120" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M206.5 124 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="187.75" y="137" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">2</text>
+      <text x="225.25" y="137" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">3</text>
+      <rect x="252" y="120" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M289.5 124 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="270.75" y="137" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">4</text>
+      <text x="308.25" y="137" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">5</text>
+      <rect x="335" y="120" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M372.5 124 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="353.75" y="137" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">6</text>
+      <text x="391.25" y="137" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">7</text>
+      <path d="M414 132 H433" fill="none" stroke="var(--kn,#9aa5b1)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="433" y="120" width="126" height="24" rx="3" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="496.0" y="137" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">≈ 1.5–2 MB</text>
+      <path d="M559 132 H594" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="22" y="172" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">组 1</text>
+      <rect x="82" y="151" width="332" height="30" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <rect x="86" y="154" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M123.5 158 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="104.75" y="171" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">8</text>
+      <text x="142.25" y="171" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">9</text>
+      <path d="M90 178 h67" fill="none" stroke="var(--kd,#168966)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="169" y="154" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M206.5 158 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="187.75" y="171" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">10</text>
+      <text x="225.25" y="171" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">11</text>
+      <rect x="252" y="154" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M289.5 158 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="270.75" y="171" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">12</text>
+      <text x="308.25" y="171" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">13</text>
+      <rect x="335" y="154" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M372.5 158 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="353.75" y="171" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">14</text>
+      <text x="391.25" y="171" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">15</text>
+      <path d="M414 166 H433" fill="none" stroke="var(--kn,#9aa5b1)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="433" y="154" width="126" height="24" rx="3" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="496.0" y="171" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">≈ 1.5–2 MB</text>
+      <path d="M559 166 H594" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="22" y="206" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">组 2</text>
+      <rect x="82" y="185" width="332" height="30" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <rect x="86" y="188" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M123.5 192 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="104.75" y="205" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">16</text>
+      <text x="142.25" y="205" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">17</text>
+      <rect x="169" y="188" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M206.5 192 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="187.75" y="205" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">18</text>
+      <text x="225.25" y="205" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">19</text>
+      <rect x="252" y="188" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M289.5 192 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="270.75" y="205" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">20</text>
+      <text x="308.25" y="205" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">21</text>
+      <rect x="335" y="188" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M372.5 192 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="353.75" y="205" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">22</text>
+      <text x="391.25" y="205" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">23</text>
+      <path d="M414 200 H433" fill="none" stroke="var(--kn,#9aa5b1)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="433" y="188" width="126" height="24" rx="3" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="496.0" y="205" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">≈ 1.5–2 MB</text>
+      <path d="M559 200 H594" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="22" y="240" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">组 3</text>
+      <rect x="82" y="219" width="332" height="30" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <rect x="86" y="222" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M123.5 226 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="104.75" y="239" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">24</text>
+      <text x="142.25" y="239" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">25</text>
+      <rect x="169" y="222" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M206.5 226 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="187.75" y="239" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">26</text>
+      <text x="225.25" y="239" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">27</text>
+      <rect x="252" y="222" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M289.5 226 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="270.75" y="239" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">28</text>
+      <text x="308.25" y="239" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">29</text>
+      <rect x="335" y="222" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M372.5 226 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="353.75" y="239" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">30</text>
+      <text x="391.25" y="239" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">31</text>
+      <path d="M414 234 H433" fill="none" stroke="var(--kn,#9aa5b1)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="433" y="222" width="126" height="24" rx="3" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="496.0" y="239" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">≈ 1.5–2 MB</text>
+      <path d="M559 234 H594" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="22" y="274" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">组 4</text>
+      <rect x="82" y="253" width="332" height="30" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <rect x="86" y="256" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M123.5 260 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="104.75" y="273" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">32</text>
+      <text x="142.25" y="273" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">33</text>
+      <rect x="169" y="256" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M206.5 260 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="187.75" y="273" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">34</text>
+      <text x="225.25" y="273" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">35</text>
+      <rect x="252" y="256" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M289.5 260 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="270.75" y="273" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">36</text>
+      <text x="308.25" y="273" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">37</text>
+      <rect x="335" y="256" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M372.5 260 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="353.75" y="273" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">38</text>
+      <text x="391.25" y="273" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">39</text>
+      <path d="M414 268 H433" fill="none" stroke="var(--kn,#9aa5b1)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="433" y="256" width="126" height="24" rx="3" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="496.0" y="273" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">≈ 1.5–2 MB</text>
+      <path d="M559 268 H594" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="22" y="308" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">组 5</text>
+      <rect x="82" y="287" width="332" height="30" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <rect x="86" y="290" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M123.5 294 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="104.75" y="307" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">40</text>
+      <text x="142.25" y="307" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">41</text>
+      <rect x="169" y="290" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M206.5 294 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="187.75" y="307" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">42</text>
+      <text x="225.25" y="307" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">43</text>
+      <rect x="252" y="290" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M289.5 294 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="270.75" y="307" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">44</text>
+      <text x="308.25" y="307" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">45</text>
+      <rect x="335" y="290" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M372.5 294 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="353.75" y="307" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">46</text>
+      <text x="391.25" y="307" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">47</text>
+      <path d="M414 302 H433" fill="none" stroke="var(--kn,#9aa5b1)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="433" y="290" width="126" height="24" rx="3" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="496.0" y="307" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">≈ 1.5–2 MB</text>
+      <path d="M559 302 H594" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="22" y="342" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">组 6</text>
+      <rect x="82" y="321" width="332" height="30" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <rect x="86" y="324" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M123.5 328 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="104.75" y="341" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">48</text>
+      <text x="142.25" y="341" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">49</text>
+      <path d="M90 348 h67" fill="none" stroke="var(--kd,#168966)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="169" y="324" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M206.5 328 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="187.75" y="341" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">50</text>
+      <text x="225.25" y="341" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">51</text>
+      <rect x="252" y="324" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M289.5 328 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="270.75" y="341" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">52</text>
+      <text x="308.25" y="341" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">53</text>
+      <rect x="335" y="324" width="75" height="24" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--kn,#9aa5b1)" stroke-dasharray="5 4"/>
+      <path d="M372.5 328 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="353.75" y="341" font-size="14" font-weight="600" fill="var(--kc,#5d6a7a)" text-anchor="middle">54</text>
+      <text x="391.25" y="341" font-size="14" font-weight="600" fill="var(--kc,#5d6a7a)" text-anchor="middle">55</text>
+      <path d="M414 336 H433" fill="none" stroke="var(--kn,#9aa5b1)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="433" y="324" width="126" height="24" rx="3" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="496.0" y="341" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">≈ 1.5–2 MB</text>
+      <path d="M559 336 H594" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="22" y="376" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">组 7</text>
+      <rect x="82" y="355" width="332" height="30" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <rect x="86" y="358" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M123.5 362 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="104.75" y="375" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">56</text>
+      <text x="142.25" y="375" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">57</text>
+      <rect x="169" y="358" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M206.5 362 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="187.75" y="375" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">58</text>
+      <text x="225.25" y="375" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">59</text>
+      <rect x="252" y="358" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M289.5 362 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="270.75" y="375" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">60</text>
+      <text x="308.25" y="375" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">61</text>
+      <rect x="335" y="358" width="75" height="24" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--kn,#9aa5b1)" stroke-dasharray="5 4"/>
+      <path d="M372.5 362 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="353.75" y="375" font-size="14" font-weight="600" fill="var(--kc,#5d6a7a)" text-anchor="middle">62</text>
+      <text x="391.25" y="375" font-size="14" font-weight="600" fill="var(--kc,#5d6a7a)" text-anchor="middle">63</text>
+      <path d="M414 370 H433" fill="none" stroke="var(--kn,#9aa5b1)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="433" y="358" width="126" height="24" rx="3" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="496.0" y="375" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">≈ 1.5–2 MB</text>
+      <path d="M559 370 H594" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M594 132 V394 H576" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M576 394 V406" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M571 400 L576 406 L581 400" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="22" y="407" width="576" height="49" rx="5" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#2a78d6)"/>
+      <text x="33" y="428" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">L2  ·  60 MiB</text>
+      <text x="33" y="447" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">全芯片共享 · 可驻留上限 50 MB</text>
+      <path d="M310.0 456 V474" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M305.0 468 L310.0 474 L315.0 468" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="22" y="477" width="576" height="49" rx="5" fill="var(--kA,#ece9f7)" stroke="var(--kj,#4a3aa7)"/>
+      <text x="33" y="498" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">GDDR6  ·  81,920 MiB</text>
+      <text x="33" y="517" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">Samsung · 640 位 · 复制 1.39 TB/s</text>
+      <text x="22" y="548" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">SR9 采样给出编号。成对 L1 与组内缓存的共享范围来自逆向微基准。</text>
+      <text x="22" y="567" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">绿色底线标出补测的三对双向争用。虚线格为未观察到的编号。</text>
+    </g>
+    <g transform="translate(654,18)">
+      <rect x="0" y="0" width="428" height="576" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="21" y="37" font-size="25" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">八卡节点</text>
+      <text x="21" y="62" font-size="15" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">两个 NUMA 节点，每节点连接四张 S5000</text>
+      <path d="M21 80 H407" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="21" y="106" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">本卡所在的 PCIe 分支</text>
+      <rect x="21" y="120" width="386" height="39" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="33" y="145" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">CPU 根端口</text>
+      <text x="397" y="145" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="end">PCIe Gen5 ×16</text>
+      <path d="M101 159 V181 M101 222 V254" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="21" y="181" width="169" height="41" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="101" y="207" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">PCIe 交换机</text>
+      <path d="M190 201 H313" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="313" y="181" width="94" height="41" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="360" y="207" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">网卡</text>
+      <rect x="21" y="254" width="386" height="55" rx="5" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#2a78d6)"/>
+      <text x="32" y="275" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">MTT S5000  ·  本卡</text>
+      <text x="32" y="294" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">主机 → 卡 57 GB/s     卡 → 主机 56 GB/s</text>
+      <text x="395" y="275" font-size="13" font-weight="650" fill="var(--kj,#4a3aa7)" text-anchor="end">MTLink ×14</text>
+      <path d="M173.0 309 L46.57142857142857 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M177.0 309 L50.57142857142857 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="25.41142857142857" y="394" width="46.32" height="37" rx="4" fill="var(--kA,#ece9f7)" stroke="var(--kj,#4a3aa7)"/>
+      <text x="48.57142857142857" y="418" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">A</text>
+      <path d="M186.0 309 L101.71428571428572 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M190.0 309 L105.71428571428572 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="80.55428571428573" y="394" width="46.32" height="37" rx="4" fill="var(--kA,#ece9f7)" stroke="var(--kj,#4a3aa7)"/>
+      <text x="103.71428571428572" y="418" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">B</text>
+      <path d="M199.0 309 L156.85714285714286 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M203.0 309 L160.85714285714286 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="135.69714285714286" y="394" width="46.32" height="37" rx="4" fill="var(--kA,#ece9f7)" stroke="var(--kj,#4a3aa7)"/>
+      <text x="158.85714285714286" y="418" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">C</text>
+      <path d="M212.0 309 L212.0 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M216.0 309 L216.0 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="190.84" y="394" width="46.32" height="37" rx="4" fill="var(--kA,#ece9f7)" stroke="var(--kj,#4a3aa7)"/>
+      <text x="214.0" y="418" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">D</text>
+      <path d="M225.0 309 L267.14285714285717 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M229.0 309 L271.14285714285717 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="245.98285714285717" y="394" width="46.32" height="37" rx="4" fill="var(--kA,#ece9f7)" stroke="var(--kj,#4a3aa7)"/>
+      <text x="269.14285714285717" y="418" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">E</text>
+      <path d="M238.0 309 L322.2857142857143 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M242.0 309 L326.2857142857143 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="301.12571428571425" y="394" width="46.32" height="37" rx="4" fill="var(--kA,#ece9f7)" stroke="var(--kj,#4a3aa7)"/>
+      <text x="324.2857142857143" y="418" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">F</text>
+      <path d="M251.0 309 L377.42857142857144 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M255.0 309 L381.42857142857144 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="356.2685714285714" y="394" width="46.32" height="37" rx="4" fill="var(--kA,#ece9f7)" stroke="var(--kj,#4a3aa7)"/>
+      <text x="379.42857142857144" y="418" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">G</text>
+      <text x="214.0" y="455" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">七个对端 · 每个对端 2 条链路</text>
+      <path d="M21 476 H407" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="21" y="505" font-size="14" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">P2P 单向</text>
+      <text x="407" y="505" font-size="17" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="end">35 GB/s</text>
+      <text x="21" y="536" font-size="14" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">P2P 双向</text>
+      <text x="407" y="536" font-size="17" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="end">68 GB/s</text>
+      <text x="21" y="562" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">全节点八卡全互连，图中仅展开本卡的 14 条链路。</text>
+    </g>
+    </svg>
+    <svg xmlns="http://www.w3.org/2000/svg" class="s5000-diagram-compact" viewBox="0 0 400 1188" role="img" aria-labelledby="s5000-chip-compact-title s5000-chip-compact-desc" font-family="Microsoft YaHei, Noto Sans SC, system-ui, sans-serif">
+      <title id="s5000-chip-compact-title">PH1 的 SM 分组与八卡节点</title>
+      <desc id="s5000-chip-compact-desc">每格一对 SM 并共用 L1，同一行表示一个共享中间级缓存的 SM 组。八组访问同一 L2。本卡通过 MTLink 连接七个对端，通过 PCIe 接入主机。</desc>
+      <rect x="0" y="0" width="400" height="1188" rx="0" fill="var(--kE,#fff)" stroke="var(--kE,#fff)"/>
+    <g transform="translate(12,12)">
+      <rect x="0" y="0" width="376" height="576" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="14" y="37" font-size="22" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">PH1  ·  60 个活动 SM</text>
+      <text x="14" y="62" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">8 个调度组 · Warp32 · MUSA 计算能力 3.1</text>
+      <path d="M14 80 H362" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="14" y="107" font-size="13" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="start">组</text>
+      <text x="57" y="107" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">每对 SM 共用 128 KB L1</text>
+      <text x="294.0" y="107" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">组内缓存</text>
+      <text x="14" y="138" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">组 0</text>
+      <rect x="53" y="117" width="190" height="30" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <rect x="57" y="120" width="41" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M77.5 124 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="67.25" y="137" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">0</text>
+      <text x="87.75" y="137" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">1</text>
+      <path d="M61 144 h33" fill="none" stroke="var(--kd,#168966)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="104" y="120" width="41" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M124.5 124 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="114.25" y="137" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">2</text>
+      <text x="134.75" y="137" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">3</text>
+      <rect x="151" y="120" width="41" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M171.5 124 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="161.25" y="137" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">4</text>
+      <text x="181.75" y="137" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">5</text>
+      <rect x="198" y="120" width="41" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M218.5 124 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="208.25" y="137" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">6</text>
+      <text x="228.75" y="137" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">7</text>
+      <path d="M243 132 H251" fill="none" stroke="var(--kn,#9aa5b1)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="251" y="120" width="86" height="24" rx="3" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="294.0" y="137" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">≈ 1.5–2 MB</text>
+      <path d="M337 132 H361" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="14" y="172" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">组 1</text>
+      <rect x="53" y="151" width="190" height="30" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <rect x="57" y="154" width="41" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M77.5 158 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="67.25" y="171" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">8</text>
+      <text x="87.75" y="171" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">9</text>
+      <path d="M61 178 h33" fill="none" stroke="var(--kd,#168966)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="104" y="154" width="41" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M124.5 158 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="114.25" y="171" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">10</text>
+      <text x="134.75" y="171" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">11</text>
+      <rect x="151" y="154" width="41" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M171.5 158 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="161.25" y="171" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">12</text>
+      <text x="181.75" y="171" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">13</text>
+      <rect x="198" y="154" width="41" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M218.5 158 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="208.25" y="171" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">14</text>
+      <text x="228.75" y="171" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">15</text>
+      <path d="M243 166 H251" fill="none" stroke="var(--kn,#9aa5b1)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="251" y="154" width="86" height="24" rx="3" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="294.0" y="171" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">≈ 1.5–2 MB</text>
+      <path d="M337 166 H361" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="14" y="206" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">组 2</text>
+      <rect x="53" y="185" width="190" height="30" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <rect x="57" y="188" width="41" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M77.5 192 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="67.25" y="205" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">16</text>
+      <text x="87.75" y="205" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">17</text>
+      <rect x="104" y="188" width="41" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M124.5 192 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="114.25" y="205" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">18</text>
+      <text x="134.75" y="205" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">19</text>
+      <rect x="151" y="188" width="41" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M171.5 192 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="161.25" y="205" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">20</text>
+      <text x="181.75" y="205" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">21</text>
+      <rect x="198" y="188" width="41" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M218.5 192 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="208.25" y="205" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">22</text>
+      <text x="228.75" y="205" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">23</text>
+      <path d="M243 200 H251" fill="none" stroke="var(--kn,#9aa5b1)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="251" y="188" width="86" height="24" rx="3" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="294.0" y="205" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">≈ 1.5–2 MB</text>
+      <path d="M337 200 H361" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="14" y="240" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">组 3</text>
+      <rect x="53" y="219" width="190" height="30" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <rect x="57" y="222" width="41" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M77.5 226 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="67.25" y="239" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">24</text>
+      <text x="87.75" y="239" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">25</text>
+      <rect x="104" y="222" width="41" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M124.5 226 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="114.25" y="239" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">26</text>
+      <text x="134.75" y="239" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">27</text>
+      <rect x="151" y="222" width="41" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M171.5 226 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="161.25" y="239" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">28</text>
+      <text x="181.75" y="239" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">29</text>
+      <rect x="198" y="222" width="41" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M218.5 226 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="208.25" y="239" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">30</text>
+      <text x="228.75" y="239" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">31</text>
+      <path d="M243 234 H251" fill="none" stroke="var(--kn,#9aa5b1)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="251" y="222" width="86" height="24" rx="3" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="294.0" y="239" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">≈ 1.5–2 MB</text>
+      <path d="M337 234 H361" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="14" y="274" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">组 4</text>
+      <rect x="53" y="253" width="190" height="30" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <rect x="57" y="256" width="41" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M77.5 260 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="67.25" y="273" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">32</text>
+      <text x="87.75" y="273" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">33</text>
+      <rect x="104" y="256" width="41" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M124.5 260 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="114.25" y="273" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">34</text>
+      <text x="134.75" y="273" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">35</text>
+      <rect x="151" y="256" width="41" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M171.5 260 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="161.25" y="273" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">36</text>
+      <text x="181.75" y="273" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">37</text>
+      <rect x="198" y="256" width="41" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M218.5 260 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="208.25" y="273" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">38</text>
+      <text x="228.75" y="273" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">39</text>
+      <path d="M243 268 H251" fill="none" stroke="var(--kn,#9aa5b1)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="251" y="256" width="86" height="24" rx="3" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="294.0" y="273" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">≈ 1.5–2 MB</text>
+      <path d="M337 268 H361" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="14" y="308" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">组 5</text>
+      <rect x="53" y="287" width="190" height="30" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <rect x="57" y="290" width="41" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M77.5 294 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="67.25" y="307" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">40</text>
+      <text x="87.75" y="307" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">41</text>
+      <rect x="104" y="290" width="41" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M124.5 294 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="114.25" y="307" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">42</text>
+      <text x="134.75" y="307" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">43</text>
+      <rect x="151" y="290" width="41" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M171.5 294 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="161.25" y="307" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">44</text>
+      <text x="181.75" y="307" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">45</text>
+      <rect x="198" y="290" width="41" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M218.5 294 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="208.25" y="307" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">46</text>
+      <text x="228.75" y="307" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">47</text>
+      <path d="M243 302 H251" fill="none" stroke="var(--kn,#9aa5b1)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="251" y="290" width="86" height="24" rx="3" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="294.0" y="307" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">≈ 1.5–2 MB</text>
+      <path d="M337 302 H361" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="14" y="342" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">组 6</text>
+      <rect x="53" y="321" width="190" height="30" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <rect x="57" y="324" width="41" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M77.5 328 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="67.25" y="341" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">48</text>
+      <text x="87.75" y="341" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">49</text>
+      <path d="M61 348 h33" fill="none" stroke="var(--kd,#168966)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="104" y="324" width="41" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M124.5 328 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="114.25" y="341" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">50</text>
+      <text x="134.75" y="341" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">51</text>
+      <rect x="151" y="324" width="41" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M171.5 328 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="161.25" y="341" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">52</text>
+      <text x="181.75" y="341" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">53</text>
+      <rect x="198" y="324" width="41" height="24" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--kn,#9aa5b1)" stroke-dasharray="5 4"/>
+      <path d="M218.5 328 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="208.25" y="341" font-size="12" font-weight="600" fill="var(--kc,#5d6a7a)" text-anchor="middle">54</text>
+      <text x="228.75" y="341" font-size="12" font-weight="600" fill="var(--kc,#5d6a7a)" text-anchor="middle">55</text>
+      <path d="M243 336 H251" fill="none" stroke="var(--kn,#9aa5b1)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="251" y="324" width="86" height="24" rx="3" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="294.0" y="341" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">≈ 1.5–2 MB</text>
+      <path d="M337 336 H361" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="14" y="376" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">组 7</text>
+      <rect x="53" y="355" width="190" height="30" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <rect x="57" y="358" width="41" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M77.5 362 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="67.25" y="375" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">56</text>
+      <text x="87.75" y="375" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">57</text>
+      <rect x="104" y="358" width="41" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M124.5 362 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="114.25" y="375" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">58</text>
+      <text x="134.75" y="375" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">59</text>
+      <rect x="151" y="358" width="41" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <path d="M171.5 362 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="161.25" y="375" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">60</text>
+      <text x="181.75" y="375" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">61</text>
+      <rect x="198" y="358" width="41" height="24" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--kn,#9aa5b1)" stroke-dasharray="5 4"/>
+      <path d="M218.5 362 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="208.25" y="375" font-size="12" font-weight="600" fill="var(--kc,#5d6a7a)" text-anchor="middle">62</text>
+      <text x="228.75" y="375" font-size="12" font-weight="600" fill="var(--kc,#5d6a7a)" text-anchor="middle">63</text>
+      <path d="M243 370 H251" fill="none" stroke="var(--kn,#9aa5b1)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="251" y="358" width="86" height="24" rx="3" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="294.0" y="375" font-size="12" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">≈ 1.5–2 MB</text>
+      <path d="M337 370 H361" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M361 132 V394 H348" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M348 394 V406" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M343 400 L348 406 L353 400" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="14" y="407" width="348" height="49" rx="5" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#2a78d6)"/>
+      <text x="25" y="428" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">L2  ·  60 MiB</text>
+      <text x="25" y="447" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">全芯片共享 · 可驻留上限 50 MB</text>
+      <path d="M188.0 456 V474" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M183.0 468 L188.0 474 L193.0 468" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="14" y="477" width="348" height="49" rx="5" fill="var(--kA,#ece9f7)" stroke="var(--kj,#4a3aa7)"/>
+      <text x="25" y="498" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">GDDR6  ·  81,920 MiB</text>
+      <text x="25" y="517" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">Samsung · 640 位 · 复制 1.39 TB/s</text>
+      <text x="14" y="548" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">SM 编号取自 SR9。配对与分组来自逆向微基准。</text>
+      <text x="14" y="566" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">绿色底线为补测争用对，虚线格为采样未出现的编号。</text>
+    </g>
+    <g transform="translate(12,600)">
+      <rect x="0" y="0" width="376" height="576" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="16" y="37" font-size="22" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">八卡节点</text>
+      <text x="16" y="62" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">两个 NUMA 节点，每节点连接四张 S5000</text>
+      <path d="M16 80 H360" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="16" y="106" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">本卡所在的 PCIe 分支</text>
+      <rect x="16" y="120" width="344" height="39" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="28" y="145" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">CPU 根端口</text>
+      <text x="350" y="145" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="end">PCIe Gen5 ×16</text>
+      <path d="M96 159 V181 M96 222 V254" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="16" y="181" width="169" height="41" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="96" y="207" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">PCIe 交换机</text>
+      <path d="M185 201 H266" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="266" y="181" width="94" height="41" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="313" y="207" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">网卡</text>
+      <rect x="16" y="254" width="344" height="55" rx="5" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#2a78d6)"/>
+      <text x="27" y="275" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">MTT S5000  ·  本卡</text>
+      <text x="27" y="294" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">主机 → 卡 57 GB/s     卡 → 主机 56 GB/s</text>
+      <text x="348" y="275" font-size="13" font-weight="650" fill="var(--kj,#4a3aa7)" text-anchor="end">MTLink ×14</text>
+      <path d="M147.0 309 L38.57142857142857 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M151.0 309 L42.57142857142857 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="19.93142857142857" y="394" width="41.28" height="37" rx="4" fill="var(--kA,#ece9f7)" stroke="var(--kj,#4a3aa7)"/>
+      <text x="40.57142857142857" y="418" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">A</text>
+      <path d="M160.0 309 L87.71428571428572 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M164.0 309 L91.71428571428572 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="69.07428571428572" y="394" width="41.28" height="37" rx="4" fill="var(--kA,#ece9f7)" stroke="var(--kj,#4a3aa7)"/>
+      <text x="89.71428571428572" y="418" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">B</text>
+      <path d="M173.0 309 L136.85714285714286 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M177.0 309 L140.85714285714286 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="118.21714285714286" y="394" width="41.28" height="37" rx="4" fill="var(--kA,#ece9f7)" stroke="var(--kj,#4a3aa7)"/>
+      <text x="138.85714285714286" y="418" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">C</text>
+      <path d="M186.0 309 L186.0 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M190.0 309 L190.0 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="167.36" y="394" width="41.28" height="37" rx="4" fill="var(--kA,#ece9f7)" stroke="var(--kj,#4a3aa7)"/>
+      <text x="188.0" y="418" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">D</text>
+      <path d="M199.0 309 L235.14285714285717 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M203.0 309 L239.14285714285717 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="216.50285714285718" y="394" width="41.28" height="37" rx="4" fill="var(--kA,#ece9f7)" stroke="var(--kj,#4a3aa7)"/>
+      <text x="237.14285714285717" y="418" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">E</text>
+      <path d="M212.0 309 L284.2857142857143 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M216.0 309 L288.2857142857143 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="265.6457142857143" y="394" width="41.28" height="37" rx="4" fill="var(--kA,#ece9f7)" stroke="var(--kj,#4a3aa7)"/>
+      <text x="286.2857142857143" y="418" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">F</text>
+      <path d="M225.0 309 L333.42857142857144 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M229.0 309 L337.42857142857144 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="314.78857142857146" y="394" width="41.28" height="37" rx="4" fill="var(--kA,#ece9f7)" stroke="var(--kj,#4a3aa7)"/>
+      <text x="335.42857142857144" y="418" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">G</text>
+      <text x="188.0" y="455" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">七个对端 · 每个对端 2 条链路</text>
+      <path d="M16 476 H360" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="16" y="505" font-size="14" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">P2P 单向</text>
+      <text x="360" y="505" font-size="17" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="end">35 GB/s</text>
+      <text x="16" y="536" font-size="14" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">P2P 双向</text>
+      <text x="360" y="536" font-size="17" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="end">68 GB/s</text>
+      <text x="16" y="562" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">全节点八卡全互连，图中仅展开本卡的 14 条链路。</text>
+    </g>
+    </svg>
+  </div>
+</figure>
+<details class="s5000-detail">
+<summary>查看完整 SM 编号、分组与连接图</summary>
+<p class="s5000-archive-note">分组和缓存共享关系沿用 S5000 的逆向微基准结论，图内保留测量条件。</p>
+<figure class="fig" data-fit="1" aria-label="MTT S5000 芯片结构：60 个 SM 的分布与片外连接"><figcaption class="fig-cap"><span class="fig-cap-t">60 个 SM 的分布与片外连接</span><span class="fig-cap-n">SDK 架构代号 PH1 · MUSA 计算能力 3.1 · SM 空载 1750 MHz · 功耗上限 950 W · 显存 GDDR6（Samsung）81,920 MiB</span></figcaption><div class="fig-plate" style="--fw:1100" tabindex="0" aria-label="详细图版，可横向滚动"><svg class="fig-svg" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 48 1100 900" font-family="Noto Sans SC, sans-serif">
 <polyline points="384.0,87.0 436.0,87.0" fill="none" stroke="var(--kf)" stroke-width="2.2"/>
 <polyline points="564.0,87.0 616.0,87.0" fill="none" stroke="var(--kf)" stroke-width="2.2"/>
 <polyline points="500.0,98.0 500.0,150.0" fill="none" stroke="var(--kf)" stroke-width="2.2"/>
@@ -302,8 +842,473 @@
 <text x="22.0" y="888.0" font-size="11.5" fill="var(--kc)" text-anchor="start">SM 编号按 8 个一组对齐到 0–63，实测只出现 0–53 与 56–61 共 60 个：后两组各缺末尾一对，为什么缺设备属性与 gmi 都没有说明。</text>
 <text x="22.0" y="908.0" font-size="11.5" fill="var(--kc)" text-anchor="start">SM 对与组：同时走各自的环，两个 SM 共用 L1 时延迟升高；同组 8 个 SM 各走 256 KB 环才把组内中间级挤出，容量与共用范围均为推断。</text>
 <text x="22.0" y="928.0" font-size="11.5" fill="var(--kc)" text-anchor="start">主机：2 路 CPU、2 个 NUMA 节点，每个节点各 4 个 PCIe Gen5 ×16 根端口；每个根端口下经 1 级交换机接 1 张 MTT 与 1 块网卡（sysfs）。</text>
-</svg></div><div class="fig-foot"><button type="button" class="fig-btn" aria-pressed="false">1:1</button></div></figure></section>
-<section class="sec" id="m2-sm"><h3 class="sub-h">SM 内部结构</h3><figure class="fig" data-fit="1" aria-label="SM 内部结构（60 个 SM 相同）"><figcaption class="fig-cap"><span class="fig-cap-t">60 个 SM 相同</span><span class="fig-cap-n">发射单元划分、各类指令的路数、缓存共用为微基准推断；矩阵单元、张量块搬运单元、异步屏障的接口来自 SDK 头文件；容量为设备查询</span></figcaption><div class="fig-plate" style="--fw:1100"><svg class="fig-svg" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 48 1100 852" font-family="Noto Sans SC, sans-serif">
+</svg></div><div class="fig-foot"><button type="button" class="fig-btn" aria-pressed="false">1:1</button></div></figure>
+</details>
+</section>
+<section class="sec" id="m2-sm"><h3 class="sub-h">SM 内部结构</h3>
+<figure class="fig s5000-figure s5000-topology-figure" data-compact data-fit="1">
+  <figcaption class="fig-cap">
+    <span class="fig-cap-t">Warp32、SQMMA squad 与发射分组</span>
+    <span class="fig-cap-n">每行是一组协作计算的 warp，每列是按 FP32 FMA 微基准推断的发射组。右图对照两组吞吐实验。</span>
+  </figcaption>
+  <div class="fig-foot s5000-diagram-toolbar">
+    <span class="s5000-diagram-hint">可左右滑动查看完整图版</span>
+    <a class="s5000-download" href="./sm.svg" download>下载 SVG</a>
+    <button type="button" class="fig-btn" aria-controls="m2-sm-plate" aria-pressed="false">1:1</button>
+  </div>
+  <div class="fig-plate" id="m2-sm-plate" style="--fw:1100" tabindex="0" role="region" aria-label="Warp32、SQMMA squad 与发射分组，原尺寸可横向滚动">
+    <svg xmlns="http://www.w3.org/2000/svg" class="fig-svg s5000-diagram" viewBox="0 0 1100 530" role="img" aria-labelledby="s5000-issue-title s5000-issue-desc" font-family="Microsoft YaHei, Noto Sans SC, system-ui, sans-serif">
+      <title id="s5000-issue-title">单 SM 的 warp、squad 与向量发射</title>
+      <desc id="s5000-issue-desc">在 256 线程 CTA 的示例中，每行是四个 warp 组成的 SQMMA squad。每列为按向量吞吐微基准推断的发射分组。另列 FP32 FMA 在不同活跃 warp 数和不同放置条件下的实测吞吐。</desc>
+      <rect x="0" y="0" width="1100" height="530" rx="0" fill="var(--kE,#fff)" stroke="var(--kE,#fff)"/>
+      <g transform="translate(18,18)">
+      <rect x="0" y="0" width="580" height="494" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="22" y="37" font-size="25" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">CTA 内的 Warp32</text>
+      <text x="22" y="61" font-size="15" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">示例为 256 线程 CTA · 8 个 Warp32</text>
+      <path d="M22 78 H558" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="128" y="104" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">列 · 向量发射组（微基准推断）</text>
+      <text x="22" y="138" font-size="12" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="start">行</text>
+      <rect x="132.0" y="116" width="99.5" height="121" rx="5" fill="var(--ks,#f7f9fa)" stroke="var(--kn,#9aa5b1)" stroke-dasharray="5 4"/>
+      <text x="181.75" y="136" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">组 0</text>
+      <rect x="239.5" y="116" width="99.5" height="121" rx="5" fill="var(--ks,#f7f9fa)" stroke="var(--kn,#9aa5b1)" stroke-dasharray="5 4"/>
+      <text x="289.25" y="136" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">组 1</text>
+      <rect x="347.0" y="116" width="99.5" height="121" rx="5" fill="var(--ks,#f7f9fa)" stroke="var(--kn,#9aa5b1)" stroke-dasharray="5 4"/>
+      <text x="396.75" y="136" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">组 2</text>
+      <rect x="454.5" y="116" width="99.5" height="121" rx="5" fill="var(--ks,#f7f9fa)" stroke="var(--kn,#9aa5b1)" stroke-dasharray="5 4"/>
+      <text x="504.25" y="136" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">组 3</text>
+      <rect x="22" y="152" width="536" height="34" rx="5" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#168966)"/>
+      <text x="30" y="173" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">Squad 0</text>
+      <path d="M131.0 158 v22" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="181.75" y="174" font-size="16" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="middle">W0</text>
+      <path d="M238.5 158 v22" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="289.25" y="174" font-size="16" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="middle">W1</text>
+      <path d="M346.0 158 v22" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="396.75" y="174" font-size="16" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="middle">W2</text>
+      <path d="M453.5 158 v22" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="504.25" y="174" font-size="16" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="middle">W3</text>
+      <rect x="22" y="192" width="536" height="34" rx="5" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#168966)"/>
+      <text x="30" y="213" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">Squad 1</text>
+      <path d="M131.0 198 v22" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="181.75" y="214" font-size="16" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="middle">W4</text>
+      <path d="M238.5 198 v22" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="289.25" y="214" font-size="16" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="middle">W5</text>
+      <path d="M346.0 198 v22" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="396.75" y="214" font-size="16" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="middle">W6</text>
+      <path d="M453.5 198 v22" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="504.25" y="214" font-size="16" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="middle">W7</text>
+      <text x="22" y="259" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">每行 4 个连续 warp · 128 线程协作 SQMMA</text>
+      <text x="22" y="282" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">同列为 w mod 4 相同的 warp，W 表示 CTA 内的 warp 编号。</text>
+      <path d="M22 302 H558" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="22" y="327" font-size="16" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">每个发射组的等效吞吐</text>
+      <text x="22" y="349" font-size="14" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">整 SM 实测吞吐 ÷ 4 · 线程操作数 / 周期 / 组</text>
+      <text x="22.0" y="377" font-size="14" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="start">FP32</text>
+      <text x="274.0" y="377" font-size="17" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="end">≈ 31</text>
+      <text x="290.0" y="377" font-size="14" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="start">INT32</text>
+      <text x="542.0" y="377" font-size="17" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="end">≈ 11</text>
+      <text x="22.0" y="406" font-size="14" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="start">FP64</text>
+      <text x="274.0" y="406" font-size="17" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="end">≈ 12</text>
+      <text x="290.0" y="406" font-size="14" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="start">FP16x2</text>
+      <text x="542.0" y="406" font-size="17" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="end">≈ 10</text>
+      <path d="M283.0 362 V410" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M22 423 H558" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="22" y="448" font-size="15" font-weight="400" fill="var(--ka,#1f2933)" text-anchor="start">SQMMA 累加值驻留寄存器。</text>
+      <text x="22" y="471" font-size="14" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">所测 Triton tl.dot 配置用 ≥ 4 个 warp 生成 SQMMA。</text>
+      </g>
+      <g transform="translate(616,18)">
+      <rect x="0" y="0" width="466" height="494" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="22" y="37" font-size="25" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">FP32 FMA 发射吞吐</text>
+      <text x="22" y="61" font-size="15" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">每个 SM 的指令发射速率 · 条 / 周期</text>
+      <path d="M22 78 H444" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="22" y="103" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">改变活跃 warp 数</text>
+      <path d="M86.0 118 V287" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="86.0" y="306" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">0</text>
+      <path d="M164.25 118 V287" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="164.25" y="306" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">1</text>
+      <path d="M242.5 118 V287" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="242.5" y="306" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">2</text>
+      <path d="M320.75 118 V287" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="320.75" y="306" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">3</text>
+      <path d="M399.0 118 V287" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="399.0" y="306" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">4</text>
+      <text x="72" y="139" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="end">1</text>
+      <rect x="86" y="129" width="16.4325" height="12" rx="2" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)"/>
+      <text x="110.4325" y="140" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">0.21</text>
+      <text x="72" y="173" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="end">4</text>
+      <rect x="86" y="163" width="65.73" height="12" rx="2" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)"/>
+      <text x="159.73000000000002" y="174" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">0.84</text>
+      <text x="72" y="207" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="end">8</text>
+      <rect x="86" y="197" width="131.46" height="12" rx="2" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)"/>
+      <text x="225.46" y="208" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">1.68</text>
+      <text x="72" y="241" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="end">16</text>
+      <rect x="86" y="231" width="237.88" height="12" rx="2" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)"/>
+      <text x="331.88" y="242" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">3.04</text>
+      <text x="72" y="275" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="end">32</text>
+      <rect x="86" y="265" width="279.35249999999996" height="12" rx="2" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)"/>
+      <text x="373.35249999999996" y="276" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">3.57</text>
+      <path d="M22 325 H444" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="22" y="350" font-size="16" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">固定 8 个 warp，改变发射组分布</text>
+      <text x="22" y="378" font-size="15" font-weight="400" fill="var(--ka,#1f2933)" text-anchor="start">同一发射组</text>
+      <text x="444" y="378" font-size="14" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="end">0.89 条 / 周期</text>
+      <text x="22" y="405" font-size="15" font-weight="400" fill="var(--ka,#1f2933)" text-anchor="start">其他采样组合</text>
+      <text x="444" y="405" font-size="14" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="end">1.25–1.67 条 / 周期</text>
+      <path d="M24 434 H442" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M285.25 434 H373.03" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="207.01" y="431" width="6" height="6" rx="2" fill="var(--ka,#1f2933)" stroke="var(--ka,#1f2933)"/>
+      <text x="24.0" y="452" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">0</text>
+      <text x="233.0" y="452" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">1</text>
+      <text x="442.0" y="452" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">2</text>
+      <text x="22" y="475" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">两种结果的差异支持 w mod 4 分组。</text>
+      </g>
+    </svg>
+    <svg xmlns="http://www.w3.org/2000/svg" class="s5000-diagram-compact" viewBox="0 0 400 1028" role="img" aria-labelledby="s5000-issue-compact-title s5000-issue-compact-desc" font-family="Microsoft YaHei, Noto Sans SC, system-ui, sans-serif">
+      <title id="s5000-issue-compact-title">单 SM 的 warp、squad 与向量发射</title>
+      <desc id="s5000-issue-compact-desc">在 256 线程 CTA 的示例中，每行是四个 warp 组成的 SQMMA squad。每列为按向量吞吐微基准推断的发射分组。另列 FP32 FMA 在不同活跃 warp 数和不同放置条件下的实测吞吐。</desc>
+      <rect x="0" y="0" width="400" height="1028" rx="0" fill="var(--kE,#fff)" stroke="var(--kE,#fff)"/>
+      <g transform="translate(12,12)">
+      <rect x="0" y="0" width="376" height="494" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="15" y="37" font-size="22" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">CTA 内的 Warp32</text>
+      <text x="15" y="61" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">示例为 256 线程 CTA · 8 个 Warp32</text>
+      <path d="M15 78 H361" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="91" y="104" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">列 · 向量发射组（微基准推断）</text>
+      <text x="15" y="138" font-size="12" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="start">行</text>
+      <rect x="95.0" y="116" width="59.5" height="121" rx="5" fill="var(--ks,#f7f9fa)" stroke="var(--kn,#9aa5b1)" stroke-dasharray="5 4"/>
+      <text x="124.75" y="136" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">组 0</text>
+      <rect x="162.5" y="116" width="59.5" height="121" rx="5" fill="var(--ks,#f7f9fa)" stroke="var(--kn,#9aa5b1)" stroke-dasharray="5 4"/>
+      <text x="192.25" y="136" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">组 1</text>
+      <rect x="230.0" y="116" width="59.5" height="121" rx="5" fill="var(--ks,#f7f9fa)" stroke="var(--kn,#9aa5b1)" stroke-dasharray="5 4"/>
+      <text x="259.75" y="136" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">组 2</text>
+      <rect x="297.5" y="116" width="59.5" height="121" rx="5" fill="var(--ks,#f7f9fa)" stroke="var(--kn,#9aa5b1)" stroke-dasharray="5 4"/>
+      <text x="327.25" y="136" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">组 3</text>
+      <rect x="15" y="152" width="346" height="34" rx="5" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#168966)"/>
+      <text x="23" y="173" font-size="12" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">Squad 0</text>
+      <path d="M94.0 158 v22" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="124.75" y="174" font-size="13" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="middle">W0</text>
+      <path d="M161.5 158 v22" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="192.25" y="174" font-size="13" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="middle">W1</text>
+      <path d="M229.0 158 v22" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="259.75" y="174" font-size="13" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="middle">W2</text>
+      <path d="M296.5 158 v22" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="327.25" y="174" font-size="13" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="middle">W3</text>
+      <rect x="15" y="192" width="346" height="34" rx="5" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#168966)"/>
+      <text x="23" y="213" font-size="12" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">Squad 1</text>
+      <path d="M94.0 198 v22" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="124.75" y="214" font-size="13" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="middle">W4</text>
+      <path d="M161.5 198 v22" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="192.25" y="214" font-size="13" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="middle">W5</text>
+      <path d="M229.0 198 v22" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="259.75" y="214" font-size="13" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="middle">W6</text>
+      <path d="M296.5 198 v22" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="327.25" y="214" font-size="13" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="middle">W7</text>
+      <text x="15" y="259" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">每行 4 个连续 warp · 128 线程协作 SQMMA</text>
+      <text x="15" y="282" font-size="11.5" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">同列为 w mod 4 相同的 warp，W 表示 CTA 内的 warp 编号。</text>
+      <path d="M15 302 H361" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="15" y="327" font-size="16" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">每个发射组的等效吞吐</text>
+      <text x="15" y="349" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">整 SM 实测吞吐 ÷ 4 · 线程操作数 / 周期 / 组</text>
+      <text x="15.0" y="377" font-size="13" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="start">FP32</text>
+      <text x="172.0" y="377" font-size="17" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="end">≈ 31</text>
+      <text x="188.0" y="377" font-size="13" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="start">INT32</text>
+      <text x="345.0" y="377" font-size="17" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="end">≈ 11</text>
+      <text x="15.0" y="406" font-size="13" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="start">FP64</text>
+      <text x="172.0" y="406" font-size="17" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="end">≈ 12</text>
+      <text x="188.0" y="406" font-size="13" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="start">FP16x2</text>
+      <text x="345.0" y="406" font-size="17" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="end">≈ 10</text>
+      <path d="M181.0 362 V410" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M15 423 H361" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="15" y="448" font-size="13" font-weight="400" fill="var(--ka,#1f2933)" text-anchor="start">SQMMA 累加值驻留寄存器。</text>
+      <text x="15" y="471" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">所测 Triton tl.dot 配置用 ≥ 4 个 warp 生成 SQMMA。</text>
+      </g>
+      <g transform="translate(12,522)">
+      <rect x="0" y="0" width="376" height="494" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="15" y="37" font-size="22" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">FP32 FMA 发射吞吐</text>
+      <text x="15" y="61" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">每个 SM 的指令发射速率 · 条 / 周期</text>
+      <path d="M15 78 H361" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="15" y="103" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">改变活跃 warp 数</text>
+      <path d="M79.0 118 V287" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="79.0" y="306" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">0</text>
+      <path d="M138.25 118 V287" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="138.25" y="306" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">1</text>
+      <path d="M197.5 118 V287" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="197.5" y="306" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">2</text>
+      <path d="M256.75 118 V287" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="256.75" y="306" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">3</text>
+      <path d="M316.0 118 V287" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="316.0" y="306" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">4</text>
+      <text x="65" y="139" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="end">1</text>
+      <rect x="79" y="129" width="12.442499999999999" height="12" rx="2" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)"/>
+      <text x="99.4425" y="140" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">0.21</text>
+      <text x="65" y="173" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="end">4</text>
+      <rect x="79" y="163" width="49.769999999999996" height="12" rx="2" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)"/>
+      <text x="136.76999999999998" y="174" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">0.84</text>
+      <text x="65" y="207" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="end">8</text>
+      <rect x="79" y="197" width="99.53999999999999" height="12" rx="2" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)"/>
+      <text x="186.54" y="208" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">1.68</text>
+      <text x="65" y="241" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="end">16</text>
+      <rect x="79" y="231" width="180.12" height="12" rx="2" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)"/>
+      <text x="267.12" y="242" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">3.04</text>
+      <text x="65" y="275" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="end">32</text>
+      <rect x="79" y="265" width="211.52249999999998" height="12" rx="2" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)"/>
+      <text x="298.5225" y="276" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">3.57</text>
+      <path d="M15 325 H361" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="15" y="350" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">固定 8 个 warp，改变发射组分布</text>
+      <text x="15" y="378" font-size="13" font-weight="400" fill="var(--ka,#1f2933)" text-anchor="start">同一发射组</text>
+      <text x="361" y="378" font-size="14" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="end">0.89 条 / 周期</text>
+      <text x="15" y="405" font-size="13" font-weight="400" fill="var(--ka,#1f2933)" text-anchor="start">其他采样组合</text>
+      <text x="361" y="405" font-size="14" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="end">1.25–1.67 条 / 周期</text>
+      <path d="M17 434 H359" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M230.75 434 H302.57" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="166.19" y="431" width="6" height="6" rx="2" fill="var(--ka,#1f2933)" stroke="var(--ka,#1f2933)"/>
+      <text x="17.0" y="452" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">0</text>
+      <text x="188.0" y="452" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">1</text>
+      <text x="359.0" y="452" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">2</text>
+      <text x="15" y="475" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">两种结果的差异支持 w mod 4 分组。</text>
+      </g>
+    </svg>
+  </div>
+  <div class="s5000-figure-note" id="m2-squad">
+    <p><strong>Squad 与 H20 的 warpgroup</strong> 都以 4 个 warp（128 线程）协作执行矩阵乘加。S5000 的 squad 执行 SQMMA，通过描述符读取共享内存中的 A/B tile。H20 的 warpgroup 按 PTX 规定由四个连续且组首对齐的 warp 组成，执行 WGMMA。</p>
+    <p>MUTLASS 按 <code>threadIdx.x / 128</code> 给 squad 编号。在一维 CTA 中，warp 0–3 为一组，warp 4–7 为下一组。上图的 <code>w mod 4</code> 是由向量吞吐实验推断的发射分组。各 squad 到硬件发射单元的映射尚待验证。<a href="https://github.com/MooreThreads/mutlass/blob/main/include/mutlass/mutlass.h">MUTLASS</a> · <a href="https://docs.nvidia.com/cuda/parallel-thread-execution/#asynchronous-warpgroup-level-matrix-multiply-accumulate-instructions">NVIDIA PTX ISA</a></p>
+  </div>
+</figure>
+<figure class="fig s5000-figure s5000-topology-figure" id="m2-datapaths" data-compact data-fit="1">
+  <figcaption class="fig-cap">
+    <span class="fig-cap-t">操作数、回写与流水</span>
+    <span class="fig-cap-n">上图追踪操作数走向。下图用两个共享内存槽演示 TME 和 SQMMA 之间的就绪交接、计算和归还。</span>
+  </figcaption>
+  <div class="fig-foot s5000-diagram-toolbar">
+    <span class="s5000-diagram-hint">可左右滑动查看完整图版</span>
+    <a class="s5000-download" href="./datapaths.svg" download>下载 SVG</a>
+    <button type="button" class="fig-btn" aria-pressed="false">1:1</button>
+  </div>
+  <div class="fig-plate" style="--fw:1100" tabindex="0" aria-label="操作数、回写与流水，原尺寸可横向滚动">
+    <svg xmlns="http://www.w3.org/2000/svg" class="fig-svg s5000-diagram" viewBox="0 0 1100 955" role="img" aria-labelledby="s5000-datapaths-title s5000-datapaths-desc" font-family="Microsoft YaHei, Noto Sans SC, system-ui, sans-serif">
+      <title id="s5000-datapaths-title">MTT S5000 操作数、回写与流水</title>
+      <desc id="s5000-datapaths-desc">实线表示数据路径，虚线表示同步。全局内存与寄存器支持普通加载和写回。寄存器连接向量运算和共享内存。TME 与 memcpy.g2s 可以填充共享内存。SQMMA 由 4 个 warp 组成一个 squad，通过描述符读取共享内存，累加值保存在寄存器。双缓冲图以槽 0 和槽 1 显示就绪交接与完成归还。不同 tile 的搬运和计算可以重叠。</desc>
+      <rect x="0" y="0" width="1100" height="955" rx="0" fill="var(--kE,#fff)" stroke="var(--kE,#fff)"/>
+      <rect x="22" y="20" width="1056" height="572" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="44" y="60" font-size="23" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">操作数、回写与同步</text>
+      <text x="44" y="85" font-size="14" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">普通 LD/ST、异步搬运与矩阵执行共用同一张逻辑图。</text>
+      <text x="1055" y="85" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="end">实线 · 数据     虚线 · 同步</text>
+      <rect x="42" y="128" width="181" height="84" rx="8" fill="var(--kA,#ece9f7)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="55" y="168.0" font-size="18" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">全局内存</text>
+      <text x="55" y="187.0" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">本卡显存与缓存路径</text>
+      <rect x="438" y="128" width="236" height="84" rx="8" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="451" y="168.0" font-size="18" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">向量寄存器</text>
+      <text x="451" y="187.0" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">向量操作数与矩阵累加器</text>
+      <rect x="855" y="128" width="200" height="84" rx="8" fill="var(--kq,#e3f5ee)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="868" y="168.0" font-size="18" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">向量执行</text>
+      <text x="868" y="187.0" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">FP32 / INT32 等</text>
+      <path d="M223 151 L431 151" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M425 147 L431 151 L425 155" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M438 189 L230 189" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M236 193 L230 189 L236 185" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="327" y="143" font-size="12.5" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">global load · LSU.LD.B32（例）</text>
+      <text x="327" y="181" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">global store</text>
+      <path d="M674 151 L848 151" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M842 147 L848 151 L842 155" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M855 189 L681 189" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M687 193 L681 189 L687 185" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="760" y="143" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">读操作数</text>
+      <text x="760" y="181" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">结果写回</text>
+      <rect x="230" y="367" width="153" height="74" rx="8" fill="var(--ky,#fdeee6)" stroke="var(--kf,#aa4b23)"/>
+      <text x="243" y="402.0" font-size="18" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">TME</text>
+      <text x="243" y="421.0" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">tme.ld.tile.2d 等</text>
+      <rect x="438" y="367" width="236" height="74" rx="8" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="451" y="402.0" font-size="18" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">共享内存</text>
+      <text x="451" y="421.0" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">每个缓冲槽保存一对 A/B tile</text>
+      <rect x="855" y="367" width="200" height="74" rx="8" fill="var(--kq,#e3f5ee)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="868" y="402.0" font-size="18" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">TCE · SQMMA</text>
+      <text x="868" y="421.0" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">Squad · 4 warp / 128 线程</text>
+      <path d="M105 212 L105 392 L223 392" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M217 388 L223 392 L217 396" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M383 412 L431 412" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M425 408 L431 412 L425 416" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M176 212 L176 291 L410 291 L410 381 L431 381" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M425 377 L431 381 L425 385" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="191" y="281" font-size="14" font-weight="650" fill="var(--kf,#aa4b23)" text-anchor="start">memcpy.g2s · 异步拷贝</text>
+      <path d="M488 367 L488 219" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M484 225 L488 219 L492 225" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M590 212 L590 360" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M594 354 L590 360 L586 354" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="450" y="333" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">ld.shared</text>
+      <text x="605" y="351" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">st.shared</text>
+      <path d="M674 404 L848 404" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M842 400 L848 404 L842 408" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="760" y="395" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">按 A/B 描述符读取</text>
+      <path d="M955 360 L955 270 L652 270 L652 219" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M648 225 L652 219 L656 225" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M959 354 L955 360 L951 354" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="805" y="259" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">寄存器中的累加值读写</text>
+      <rect x="440" y="495" width="230" height="54" rx="8" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="453" y="520.0" font-size="18" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">异步屏障</text>
+      <text x="453" y="539.0" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">跟踪各槽写入何时完成</text>
+      <path d="M305 441 L305 522 L433 522" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+      <path d="M427 518 L433 522 L427 526" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M670 522 L955 522 L955 448" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+      <path d="M951 454 L955 448 L959 454" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="364" y="511" font-size="13" font-weight="650" fill="var(--kf,#aa4b23)" text-anchor="middle">完成通知</text>
+      <text x="809" y="511" font-size="13" font-weight="650" fill="var(--kf,#aa4b23)" text-anchor="middle">就绪后消费当前 tile</text>
+      <text x="44" y="573" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">全局写回可在 epilogue 执行。部分实现也使用 TME store。</text>
+      <rect x="22" y="605" width="1056" height="338" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="39" y="639" font-size="22" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">双缓冲的就绪与归还</text>
+      <text x="39" y="662" font-size="15" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">GEMM K 循环 · 每个槽都包含 A tile 和 B tile</text>
+      <text x="300.0" y="693" font-size="14" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="middle">预取</text>
+      <text x="514.0" y="693" font-size="14" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="middle">稳态 1</text>
+      <text x="728.0" y="693" font-size="14" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="middle">稳态 2</text>
+      <text x="942.0" y="693" font-size="14" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="middle">收尾</text>
+      <rect x="412" y="701" width="204" height="141" rx="5" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <rect x="626" y="701" width="204" height="141" rx="5" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="39" y="730" font-size="17" font-weight="700" fill="var(--kf,#aa4b23)" text-anchor="start">TME</text>
+      <text x="39" y="793" font-size="17" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">SQMMA</text>
+      <text x="39" y="829" font-size="14" font-weight="650" fill="var(--kd,#168966)" text-anchor="start">空槽</text>
+      <rect x="201" y="710" width="198" height="30" rx="4" fill="var(--ky,#fdeee6)" stroke="var(--kf,#aa4b23)"/>
+      <rect x="201" y="771" width="198" height="34" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="300.0" y="730" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">tile 0 → 槽 0</text>
+      <text x="300.0" y="793" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">等槽 0</text>
+      <path d="M343.56 740 V753 H470.44 V771" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+      <path d="M466.94 767 L470.44 771 L473.94 767" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="415" y="710" width="198" height="30" rx="4" fill="var(--ky,#fdeee6)" stroke="var(--kf,#aa4b23)"/>
+      <rect x="415" y="771" width="198" height="34" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#168966)"/>
+      <text x="514.0" y="730" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">tile 1 → 槽 1</text>
+      <text x="514.0" y="793" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">计算 tile 0 · 槽 0</text>
+      <path d="M557.56 740 V753 H684.44 V771" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+      <path d="M680.94 767 L684.44 771 L687.94 767" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M514.0 806 V815" fill="none" stroke="var(--kd,#168966)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M509.0 809 L514.0 815 L519.0 809" fill="none" stroke="var(--kd,#168966)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="514.0" y="832" font-size="13" font-weight="650" fill="var(--kd,#168966)" text-anchor="middle">槽 0 归还</text>
+      <rect x="629" y="710" width="198" height="30" rx="4" fill="var(--ky,#fdeee6)" stroke="var(--kf,#aa4b23)"/>
+      <rect x="629" y="771" width="198" height="34" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#168966)"/>
+      <text x="728.0" y="730" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">tile 2 → 槽 0</text>
+      <text x="728.0" y="793" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">计算 tile 1 · 槽 1</text>
+      <path d="M771.56 740 V753 H898.44 V771" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+      <path d="M894.94 767 L898.44 771 L901.94 767" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M728.0 806 V815" fill="none" stroke="var(--kd,#168966)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M723.0 809 L728.0 815 L733.0 809" fill="none" stroke="var(--kd,#168966)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="728.0" y="832" font-size="13" font-weight="650" fill="var(--kd,#168966)" text-anchor="middle">槽 1 归还</text>
+      <rect x="843" y="710" width="198" height="30" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+      <rect x="843" y="771" width="198" height="34" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#168966)"/>
+      <text x="942.0" y="730" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">—</text>
+      <text x="942.0" y="793" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">计算 tile 2 · 槽 0</text>
+      <path d="M942.0 806 V815" fill="none" stroke="var(--kd,#168966)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M937.0 809 L942.0 815 L947.0 809" fill="none" stroke="var(--kd,#168966)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="942.0" y="832" font-size="13" font-weight="650" fill="var(--kd,#168966)" text-anchor="middle">槽 0 归还</text>
+      <path d="M39 857 h24" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+      <text x="72" y="861" font-size="14" font-weight="400" fill="var(--ka,#1f2933)" text-anchor="start">虚线 · 搬运就绪后才由 SQMMA 消费同一 tile</text>
+      <text x="39" y="886" font-size="14" font-weight="400" fill="var(--ka,#1f2933)" text-anchor="start">归还 · 等待 SQMMA 完成，再让生产者覆盖该槽</text>
+      <text x="39" y="911" font-size="14" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">稳态时搬运下一块，同时计算当前块。横轴为阶段示意。</text>
+    </svg>
+    <svg xmlns="http://www.w3.org/2000/svg" class="s5000-diagram-compact" viewBox="0 0 400 882" role="img" aria-labelledby="s5000-datapaths-compact-title s5000-datapaths-compact-desc" font-family="Microsoft YaHei, Noto Sans SC, system-ui, sans-serif">
+      <title id="s5000-datapaths-compact-title">MTT S5000 操作数、回写与流水</title>
+      <desc id="s5000-datapaths-compact-desc">实线表示数据路径，虚线表示同步。全局内存与寄存器支持普通加载和写回。寄存器连接向量运算和共享内存。TME 与 memcpy.g2s 可以填充共享内存。SQMMA 由 4 个 warp 组成一个 squad，通过描述符读取共享内存，累加值保存在寄存器。双缓冲图以槽 0 和槽 1 显示就绪交接与完成归还。不同 tile 的搬运和计算可以重叠。</desc>
+      <rect x="0" y="0" width="400" height="882" rx="0" fill="var(--kE,#fff)" stroke="var(--kE,#fff)"/>
+      <rect x="12" y="12" width="376" height="515" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="29" y="43" font-size="21" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">操作数与回写</text>
+      <rect x="29" y="61" width="342" height="53" rx="8" fill="var(--kA,#ece9f7)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="200.0" y="85.5" font-size="16" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="middle">全局内存</text>
+      <text x="200.0" y="104.5" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">本卡显存与缓存路径</text>
+      <rect x="29" y="196" width="157" height="54" rx="8" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="42" y="221.0" font-size="16" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">向量寄存器</text>
+      <text x="42" y="240.0" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">向量与矩阵累加值</text>
+      <rect x="214" y="196" width="157" height="54" rx="8" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="227" y="221.0" font-size="16" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">共享内存</text>
+      <text x="227" y="240.0" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">每个槽容纳 A 与 B tile</text>
+      <path d="M70 114 L70 191" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M74 185 L70 191 L66 185" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M142 196 L142 119" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M138 125 L142 119 L146 125" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="78" y="147" font-size="12" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">load 示例</text>
+      <text x="78" y="164" font-size="9.5" fill="var(--kc,#5d6a7a)" text-anchor="start">LSU.LD.B32</text>
+      <text x="150" y="176" font-size="12" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">store</text>
+      <path d="M244 114 L244 191" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M248 185 L244 191 L240 185" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M333 114 L333 191" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M337 185 L333 191 L329 185" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="253" y="145" font-size="12" font-weight="700" fill="var(--kf,#aa4b23)" text-anchor="start">TME</text>
+      <text x="253" y="160" font-size="9.5" fill="var(--kc,#5d6a7a)" text-anchor="start">tme.ld.tile.2d</text>
+      <text x="326" y="175" font-size="12" font-weight="650" fill="var(--kf,#aa4b23)" text-anchor="end">memcpy.g2s</text>
+      <path d="M186 214 L210 214" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M204 210 L210 214 L204 218" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M214 232 L190 232" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M196 236 L190 232 L196 228" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="29" y="327" width="157" height="54" rx="8" fill="var(--kq,#e3f5ee)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="42" y="352.0" font-size="16" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">向量执行</text>
+      <text x="42" y="371.0" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">结果写回寄存器</text>
+      <rect x="214" y="327" width="157" height="54" rx="8" fill="var(--kq,#e3f5ee)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="227" y="352.0" font-size="16" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">TCE · SQMMA</text>
+      <text x="227" y="371.0" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">Squad · 128 线程</text>
+      <path d="M69 250 L69 322" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M73 316 L69 322 L65 316" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M144 327 L144 255" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M140 261 L144 255 L148 261" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="78" y="293" font-size="12" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">读</text>
+      <text x="152" y="310" font-size="12" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">写</text>
+      <path d="M288 250 L288 322" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M292 316 L288 322 L284 316" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="298" y="300" font-size="12" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">按描述符读</text>
+      <path d="M294 381 L294 407 L20 407 L20 220 L25 220" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M19 216 L25 220 L19 224" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="35" y="428" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">SQMMA 累加值返回寄存器</text>
+      <text x="35" y="446" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">寄存器与共享内存可双向访问</text>
+      <path d="M30 465 H52" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+      <text x="60" y="469" font-size="12" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">异步屏障：等当前 tile 搬运完成后再读</text>
+      <text x="60" y="488" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">计算完成后释放缓冲槽</text>
+      <text x="29" y="510" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">全局写回可在 epilogue 执行。</text>
+      <rect x="12" y="540" width="376" height="330" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="29" y="574" font-size="18" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">双缓冲的就绪与归还</text>
+      <text x="29" y="597" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">GEMM K 循环 · 每个槽都包含 A tile 和 B tile</text>
+      <text x="126.5" y="628" font-size="12" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="middle">预取</text>
+      <text x="196.5" y="628" font-size="12" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="middle">稳态 1</text>
+      <text x="266.5" y="628" font-size="12" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="middle">稳态 2</text>
+      <text x="336.5" y="628" font-size="12" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="middle">收尾</text>
+      <rect x="161" y="636" width="71" height="141" rx="5" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <rect x="231" y="636" width="71" height="141" rx="5" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="29" y="665" font-size="13" font-weight="700" fill="var(--kf,#aa4b23)" text-anchor="start">TME</text>
+      <text x="29" y="728" font-size="13" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">SQMMA</text>
+      <text x="29" y="764" font-size="12" font-weight="650" fill="var(--kd,#168966)" text-anchor="start">空槽</text>
+      <rect x="94" y="645" width="65" height="30" rx="4" fill="var(--ky,#fdeee6)" stroke="var(--kf,#aa4b23)"/>
+      <rect x="94" y="706" width="65" height="34" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="126.5" y="665" font-size="11.5" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">块 0 → 0</text>
+      <text x="126.5" y="728" font-size="11" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">等槽 0</text>
+      <path d="M140.8 675 V688 H182.2 V706" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+      <path d="M178.7 702 L182.2 706 L185.7 702" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="164" y="645" width="65" height="30" rx="4" fill="var(--ky,#fdeee6)" stroke="var(--kf,#aa4b23)"/>
+      <rect x="164" y="706" width="65" height="34" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#168966)"/>
+      <text x="196.5" y="665" font-size="11.5" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">块 1 → 1</text>
+      <text x="196.5" y="728" font-size="11" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">算 0 · 槽 0</text>
+      <path d="M210.8 675 V688 H252.2 V706" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+      <path d="M248.7 702 L252.2 706 L255.7 702" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M196.5 741 V750" fill="none" stroke="var(--kd,#168966)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M191.5 744 L196.5 750 L201.5 744" fill="none" stroke="var(--kd,#168966)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="196.5" y="767" font-size="11" font-weight="650" fill="var(--kd,#168966)" text-anchor="middle">槽 0 归还</text>
+      <rect x="234" y="645" width="65" height="30" rx="4" fill="var(--ky,#fdeee6)" stroke="var(--kf,#aa4b23)"/>
+      <rect x="234" y="706" width="65" height="34" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#168966)"/>
+      <text x="266.5" y="665" font-size="11.5" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">块 2 → 0</text>
+      <text x="266.5" y="728" font-size="11" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">算 1 · 槽 1</text>
+      <path d="M280.8 675 V688 H322.2 V706" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+      <path d="M318.7 702 L322.2 706 L325.7 702" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M266.5 741 V750" fill="none" stroke="var(--kd,#168966)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M261.5 744 L266.5 750 L271.5 744" fill="none" stroke="var(--kd,#168966)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="266.5" y="767" font-size="11" font-weight="650" fill="var(--kd,#168966)" text-anchor="middle">槽 1 归还</text>
+      <rect x="304" y="645" width="65" height="30" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+      <rect x="304" y="706" width="65" height="34" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#168966)"/>
+      <text x="336.5" y="665" font-size="11.5" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">—</text>
+      <text x="336.5" y="728" font-size="11" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">算 2 · 槽 0</text>
+      <path d="M336.5 741 V750" fill="none" stroke="var(--kd,#168966)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M331.5 744 L336.5 750 L341.5 744" fill="none" stroke="var(--kd,#168966)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="336.5" y="767" font-size="11" font-weight="650" fill="var(--kd,#168966)" text-anchor="middle">槽 0 归还</text>
+      <path d="M29 792 h24" fill="none" stroke="var(--kf,#aa4b23)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+      <text x="62" y="796" font-size="12" font-weight="400" fill="var(--ka,#1f2933)" text-anchor="start">虚线 · 搬运就绪后才由 SQMMA 消费同一 tile</text>
+      <text x="29" y="821" font-size="12" font-weight="400" fill="var(--ka,#1f2933)" text-anchor="start">归还 · 等待 SQMMA 完成，再让生产者覆盖该槽</text>
+      <text x="29" y="846" font-size="11.5" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">稳态时搬运下一块，同时计算当前块。横轴为阶段示意。</text>
+    </svg>
+  </div>
+  <div class="s5000-figure-note">
+    <p>MUTLASS 的 MP31 GEMM 在消费一槽数据前执行 <code>consumer_wait</code>，按描述符提交 SQMMA。<code>warpsquad_wait()</code> 返回后执行 <code>consumer_release</code>，生产者才可复用该槽。<a href="https://github.com/MooreThreads/mutlass/blob/main/include/mutlass/gemm/collective/mp31_mma_tme_sqmma_ss_warpspecialized.hpp">MUTLASS 的 MP31 主循环</a></p>
+  </div>
+</figure>
+<details class="s5000-detail">
+<summary>查看完整 SM 内部、Triton 对照与测量图</summary>
+<p class="s5000-archive-note">这里列出发射结构、矩阵指令和搬运路径的测量，并注明吞吐折算与工具链条件。</p>
+<figure class="fig" data-fit="1" aria-label="SM 内部结构（60 个 SM 相同）"><figcaption class="fig-cap"><span class="fig-cap-t">60 个 SM 相同</span><span class="fig-cap-n">发射单元划分、各类指令的路数、缓存共用为微基准推断；矩阵单元、张量块搬运单元、异步屏障的接口来自 SDK 头文件；容量为设备查询</span></figcaption><div class="fig-plate" style="--fw:1100" tabindex="0" aria-label="详细图版，可横向滚动"><svg class="fig-svg" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 48 1100 852" font-family="Noto Sans SC, sans-serif">
 <defs><marker id="mtt-sm-ah6b7685" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--kc)"/></marker><marker id="mtt-sm-aheb6834" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--kf)"/></marker></defs>
 <rect x="20.0" y="70.0" width="660.0" height="812.0" rx="12" fill="var(--kC)" stroke="var(--kb)" stroke-width="1.4"/>
 <text x="36.0" y="96.0" font-size="15" font-weight="bold" fill="var(--ka)" text-anchor="start">SM（流式多处理器）</text>
@@ -461,7 +1466,9 @@
 <polyline points="340.0,487.0 340.0,465.0" fill="none" stroke="var(--kc)" stroke-width="1.4" marker-end="url(#mtt-sm-ah6b7685)"/>
 <polyline points="556.0,553.0 556.0,577.0" fill="none" stroke="var(--kf)" stroke-width="2" marker-end="url(#mtt-sm-aheb6834)"/>
 <polyline points="663.0,667.0 672.0,667.0 672.0,520.0 663.0,520.0" fill="none" stroke="var(--kf)" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#mtt-sm-aheb6834)"/>
-</svg></div><div class="fig-foot"><button type="button" class="fig-btn" aria-pressed="false">1:1</button></div></figure></section>
+</svg></div><div class="fig-foot"><button type="button" class="fig-btn" aria-pressed="false">1:1</button></div></figure>
+</details>
+</section>
 <section class="sec" id="m2-limits"><h3 class="sub-h">执行资源上限与占用率</h3><figure class="fig" data-fit="1" aria-label="执行资源上限与占用率速算"><figcaption class="fig-cap"><span class="fig-cap-n">上限为设备查询；每 SM 驻留数为实测，与占用率 API 不一致；两张图按实测规律计算</span></figcaption><div class="fig-plate" style="--fw:1100"><svg class="fig-svg" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 54 1100 712" font-family="Noto Sans SC, sans-serif">
 <rect x="20.0" y="76.0" width="480.0" height="108.0" rx="6" fill="var(--ks)" stroke="var(--kv)" stroke-width="1.2"/>
 <rect x="20.0" y="76.0" width="4.0" height="108.0" rx="0" fill="var(--kd)" stroke="none" stroke-width="1.2"/>
@@ -583,7 +1590,225 @@
 <text x="36.0" y="713.0" font-size="12" fill="var(--kb)" text-anchor="start">14 档线程数里 12 档吻合；例外是 32 线程的 CTA（驻留 32 个，CTA 槽上限）与 64 线程的（24–25 个，各 SM 不一致）</text>
 <text x="36.0" y="733.0" font-size="12" fill="var(--kb)" text-anchor="start">属性报 3,072 线程与 256 个 CTA，占用率 API 按此计算，比实测多；写 kernel 的 grid 与 wave 数按实测算</text>
 </svg></div><div class="fig-foot"><button type="button" class="fig-btn" aria-pressed="false">1:1</button></div></figure></section>
-<section class="sec" id="m2-memory"><h3 class="sub-h">存储层次</h3><figure class="fig" data-fit="1" aria-label="存储层次：容量、延迟、带宽"><figcaption class="fig-cap"><span class="fig-cap-n">延迟为单线程 pointer chasing 实测（预热后 3 次取最小），按 1750 MHz 折算 ns；带宽为实测，另有标注的除外</span></figcaption><div class="fig-plate" style="--fw:1100"><svg class="fig-svg" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 56 1100 642" font-family="Noto Sans SC, sans-serif">
+<section class="sec" id="m2-memory"><h3 class="sub-h">存储层次与互连</h3>
+<figure class="fig s5000-figure s5000-topology-figure" data-compact data-fit="1">
+  <figcaption class="fig-cap">
+    <span class="fig-cap-t">本卡访存、片外互连与读取延迟</span>
+    <span class="fig-cap-n">沿 SM 对、SM 组和整卡三个范围读缓存层次。片外连接单列，点图给出各层的依赖读延迟。</span>
+  </figcaption>
+  <div class="fig-foot s5000-diagram-toolbar">
+    <span class="s5000-diagram-hint">可左右滑动查看完整图版</span>
+    <a class="s5000-download" href="./memory.svg" download>下载 SVG</a>
+    <button type="button" class="fig-btn" aria-controls="m2-memory-plate" aria-pressed="false">1:1</button>
+  </div>
+  <div class="fig-plate" id="m2-memory-plate" style="--fw:1100" tabindex="0" role="region" aria-label="本卡访存、片外互连与读取延迟，原尺寸可横向滚动">
+    <svg xmlns="http://www.w3.org/2000/svg" class="fig-svg s5000-diagram" viewBox="0 0 1100 546" role="img" aria-labelledby="s5000-memory-title s5000-memory-desc" font-family="Microsoft YaHei, Noto Sans SC, system-ui, sans-serif">
+      <title id="s5000-memory-title">存储共享范围、片外互连与实测延迟</title>
+      <desc id="s5000-memory-desc">显式使用的寄存器与共享内存单列。全局访存按 SM 对、SM 组和整卡排列。MTLink 与 PCIe 连向不同端点。点图标出依赖读的纳秒数及 L2、显存的测量范围。</desc>
+      <rect x="0" y="0" width="1100" height="546" rx="0" fill="var(--kE,#fff)" stroke="var(--kE,#fff)"/>
+    <g transform="translate(18,18)">
+      <rect x="0" y="0" width="585" height="510" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="22" y="38" font-size="25" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">本卡存储</text>
+      <text x="22" y="64" font-size="15" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">从线程私有的寄存器，到全卡共享的显存</text>
+      <rect x="22" y="83" width="541" height="96" rx="6" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="34" y="106" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">单个 SM</text>
+      <rect x="33.0" y="118" width="254.5" height="50" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="42.0" y="138" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">向量寄存器</text>
+      <text x="42.0" y="158" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">512 KB / SM</text>
+      <rect x="297.5" y="118" width="254.5" height="50" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="306.5" y="138" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">共享内存</text>
+      <text x="306.5" y="158" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">192 KiB / SM</text>
+      <text x="22" y="213" font-size="13" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="start">共享范围</text>
+      <text x="108" y="213" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">全局访存路径</text>
+      <text x="22" y="255" font-size="15" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="start">SM 对</text>
+      <rect x="108" y="226" width="455" height="49" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--kn,#9aa5b1)" stroke-dasharray="5 4"/>
+      <text x="118" y="246" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">L1 Cache</text>
+      <text x="118" y="265" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">偶数 SM 与相邻奇数 SM 共用</text>
+      <text x="554" y="249" font-size="16" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="end">128 KB</text>
+      <path d="M139 275 V294" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M134 288 L139 294 L144 288" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="22" y="325" font-size="15" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="start">SM 组</text>
+      <rect x="108" y="296" width="455" height="49" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--kn,#9aa5b1)" stroke-dasharray="5 4"/>
+      <text x="118" y="316" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">中间级缓存</text>
+      <text x="118" y="335" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">每组 8 或 6 个 SM 共用</text>
+      <text x="554" y="319" font-size="16" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="end">约 1.5–2 MB</text>
+      <path d="M139 345 V364" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M134 358 L139 364 L144 358" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="22" y="395" font-size="15" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="start">整卡</text>
+      <rect x="108" y="366" width="455" height="49" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#2a78d6)"/>
+      <text x="118" y="386" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">L2 Cache</text>
+      <text x="118" y="405" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">可驻留上限 50 MB</text>
+      <text x="554" y="389" font-size="16" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="end">60 MiB</text>
+      <path d="M139 415 V434" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M134 428 L139 434 L144 428" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="22" y="465" font-size="15" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="start">整卡</text>
+      <rect x="108" y="436" width="455" height="49" rx="4" fill="var(--kA,#ece9f7)" stroke="var(--kj,#4a3aa7)"/>
+      <text x="118" y="456" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">GDDR6</text>
+      <text x="118" y="475" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">Samsung · 640 位总线</text>
+      <text x="554" y="459" font-size="16" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="end">81,920 MiB</text>
+      <text x="22" y="503" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">虚线框标出逆向微基准推断的共享边界。</text>
+    </g>
+    <g transform="translate(619,18)">
+      <rect x="0" y="0" width="463" height="232" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+      <rect x="0" y="248" width="463" height="262" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="22" y="38" font-size="25" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">片外互连</text>
+      <text x="22" y="64" font-size="15" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">本卡分别连接对端显存和主机内存</text>
+      <text x="22" y="103" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">本卡</text>
+      <path d="M41 112 V193 M41 131 H137 M41 193 H137" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="54" y="123" font-size="14" font-weight="650" fill="var(--kj,#4a3aa7)" text-anchor="start">MTLink</text>
+      <rect x="144" y="110" width="297" height="49" rx="5" fill="var(--kA,#ece9f7)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="155" y="131" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">对端 GPU 显存</text>
+      <text x="155" y="150" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">P2P 单向 35 / 双向 68 GB/s</text>
+      <text x="54" y="185" font-size="14" font-weight="650" fill="var(--kj,#4a3aa7)" text-anchor="start">PCIe</text>
+      <rect x="144" y="172" width="297" height="49" rx="5" fill="var(--kA,#ece9f7)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="155" y="193" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">主机内存</text>
+      <text x="155" y="212" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">H2D 57 / D2H 56 GB/s</text>
+      <text x="22" y="276" font-size="19" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">本卡依赖读延迟</text>
+      <text x="22" y="296" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">单线程 pointer chasing · 单位 ns</text>
+      <path d="M121.0 310 V450" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="121.0" y="468" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">0</text>
+      <path d="M254.0 310 V450" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="254.0" y="468" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">250</text>
+      <path d="M387.0 310 V450" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="387.0" y="468" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">500</text>
+      <text x="22" y="328" font-size="13" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="start">共享内存</text>
+    <circle cx="141.748" cy="324" r="3.5" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)" stroke-width="1.4"/>
+      <text x="150.748" y="328" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">39</text>
+      <text x="22" y="357" font-size="13" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="start">L1</text>
+    <circle cx="172.60399999999998" cy="353" r="3.5" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)" stroke-width="1.4"/>
+      <text x="181.60399999999998" y="357" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">97</text>
+      <text x="22" y="386" font-size="13" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="start">中间级缓存</text>
+    <circle cx="187.5" cy="382" r="3.5" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)" stroke-width="1.4"/>
+      <text x="196.5" y="386" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">125</text>
+      <text x="22" y="415" font-size="13" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="start">L2</text>
+      <path d="M243.36 411 H260.916" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="243.36" cy="411" r="3" fill="var(--kE,#fff)" stroke="var(--ke,#2a78d6)" stroke-width="1.4"/>
+    <circle cx="260.916" cy="411" r="3.5" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)" stroke-width="1.4"/>
+      <text x="269.916" y="415" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">230–263</text>
+      <text x="22" y="444" font-size="13" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="start">GDDR6</text>
+      <path d="M307.2 440 H361.996" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="307.2" cy="440" r="3" fill="var(--kE,#fff)" stroke="var(--ke,#2a78d6)" stroke-width="1.4"/>
+    <circle cx="361.996" cy="440" r="3.5" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)" stroke-width="1.4"/>
+      <text x="370.996" y="444" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">350–453</text>
+      <text x="22" y="493" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">L2 延迟随读取它的 SM 变化。显存两端对应 256 MB 与 4 GB。</text>
+    </g>
+    </svg>
+    <svg xmlns="http://www.w3.org/2000/svg" class="s5000-diagram-compact" viewBox="0 0 400 1056" role="img" aria-labelledby="s5000-memory-compact-title s5000-memory-compact-desc" font-family="Microsoft YaHei, Noto Sans SC, system-ui, sans-serif">
+      <title id="s5000-memory-compact-title">存储共享范围、片外互连与实测延迟</title>
+      <desc id="s5000-memory-compact-desc">显式使用的寄存器与共享内存单列。全局访存按 SM 对、SM 组和整卡排列。MTLink 与 PCIe 连向不同端点。点图标出依赖读的纳秒数及 L2、显存的测量范围。</desc>
+      <rect x="0" y="0" width="400" height="1056" rx="0" fill="var(--kE,#fff)" stroke="var(--kE,#fff)"/>
+    <g transform="translate(12,12)">
+      <rect x="0" y="0" width="376" height="510" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="14" y="38" font-size="22" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">本卡存储</text>
+      <text x="14" y="64" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">从线程私有的寄存器，到全卡共享的显存</text>
+      <rect x="14" y="83" width="348" height="96" rx="6" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="26" y="106" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">单个 SM</text>
+      <rect x="25.0" y="118" width="158.0" height="50" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="34.0" y="138" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">向量寄存器</text>
+      <text x="34.0" y="158" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">512 KB / SM</text>
+      <rect x="193.0" y="118" width="158.0" height="50" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="202.0" y="138" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">共享内存</text>
+      <text x="202.0" y="158" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">192 KiB / SM</text>
+      <text x="14" y="213" font-size="13" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="start">共享范围</text>
+      <text x="77" y="213" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">全局访存路径</text>
+      <text x="14" y="255" font-size="13" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="start">SM 对</text>
+      <rect x="77" y="226" width="285" height="49" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--kn,#9aa5b1)" stroke-dasharray="5 4"/>
+      <text x="87" y="246" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">L1 Cache</text>
+      <text x="87" y="265" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">偶数 SM 与相邻奇数 SM 共用</text>
+      <text x="353" y="249" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="end">128 KB</text>
+      <path d="M108 275 V294" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M103 288 L108 294 L113 288" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="14" y="325" font-size="13" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="start">SM 组</text>
+      <rect x="77" y="296" width="285" height="49" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--kn,#9aa5b1)" stroke-dasharray="5 4"/>
+      <text x="87" y="316" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">中间级缓存</text>
+      <text x="87" y="335" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">每组 8 或 6 个 SM 共用</text>
+      <text x="353" y="319" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="end">约 1.5–2 MB</text>
+      <path d="M108 345 V364" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M103 358 L108 364 L113 358" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="14" y="395" font-size="13" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="start">整卡</text>
+      <rect x="77" y="366" width="285" height="49" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#2a78d6)"/>
+      <text x="87" y="386" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">L2 Cache</text>
+      <text x="87" y="405" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">可驻留上限 50 MB</text>
+      <text x="353" y="389" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="end">60 MiB</text>
+      <path d="M108 415 V434" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M103 428 L108 434 L113 428" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="14" y="465" font-size="13" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="start">整卡</text>
+      <rect x="77" y="436" width="285" height="49" rx="4" fill="var(--kA,#ece9f7)" stroke="var(--kj,#4a3aa7)"/>
+      <text x="87" y="456" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">GDDR6</text>
+      <text x="87" y="475" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">Samsung · 640 位总线</text>
+      <text x="353" y="459" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="end">81,920 MiB</text>
+      <text x="14" y="503" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">虚线框标出逆向微基准推断的共享边界。</text>
+    </g>
+    <g transform="translate(12,534)">
+      <rect x="0" y="0" width="376" height="232" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+      <rect x="0" y="248" width="376" height="262" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="14" y="38" font-size="22" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">片外互连</text>
+      <text x="14" y="64" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">本卡分别连接对端显存和主机内存</text>
+      <text x="14" y="103" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">本卡</text>
+      <path d="M33 112 V193 M33 131 H129 M33 193 H129" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="46" y="123" font-size="14" font-weight="650" fill="var(--kj,#4a3aa7)" text-anchor="start">MTLink</text>
+      <rect x="136" y="110" width="226" height="49" rx="5" fill="var(--kA,#ece9f7)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="147" y="131" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">对端 GPU 显存</text>
+      <text x="147" y="150" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">P2P 单向 35 / 双向 68 GB/s</text>
+      <text x="46" y="185" font-size="14" font-weight="650" fill="var(--kj,#4a3aa7)" text-anchor="start">PCIe</text>
+      <rect x="136" y="172" width="226" height="49" rx="5" fill="var(--kA,#ece9f7)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="147" y="193" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">主机内存</text>
+      <text x="147" y="212" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">H2D 57 / D2H 56 GB/s</text>
+      <text x="14" y="276" font-size="19" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">本卡依赖读延迟</text>
+      <text x="14" y="296" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">单线程 pointer chasing · 单位 ns</text>
+      <path d="M113.0 310 V450" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="113.0" y="468" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">0</text>
+      <path d="M210.5 310 V450" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="210.5" y="468" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">250</text>
+      <path d="M308.0 310 V450" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="308.0" y="468" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">500</text>
+      <text x="14" y="328" font-size="13" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="start">共享内存</text>
+    <circle cx="128.21" cy="324" r="3.5" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)" stroke-width="1.4"/>
+      <text x="137.21" y="328" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">39</text>
+      <text x="14" y="357" font-size="13" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="start">L1</text>
+    <circle cx="150.82999999999998" cy="353" r="3.5" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)" stroke-width="1.4"/>
+      <text x="159.82999999999998" y="357" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">97</text>
+      <text x="14" y="386" font-size="13" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="start">中间级缓存</text>
+    <circle cx="161.75" cy="382" r="3.5" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)" stroke-width="1.4"/>
+      <text x="170.75" y="386" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">125</text>
+      <text x="14" y="415" font-size="13" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="start">L2</text>
+      <path d="M202.7 411 H215.57" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="202.7" cy="411" r="3" fill="var(--kE,#fff)" stroke="var(--ke,#2a78d6)" stroke-width="1.4"/>
+    <circle cx="215.57" cy="411" r="3.5" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)" stroke-width="1.4"/>
+      <text x="224.57" y="415" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">230–263</text>
+      <text x="14" y="444" font-size="13" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="start">GDDR6</text>
+      <path d="M249.5 440 H289.66999999999996" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="249.5" cy="440" r="3" fill="var(--kE,#fff)" stroke="var(--ke,#2a78d6)" stroke-width="1.4"/>
+    <circle cx="289.66999999999996" cy="440" r="3.5" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)" stroke-width="1.4"/>
+      <text x="298.66999999999996" y="444" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">350–453</text>
+      <text x="14" y="493" font-size="11.5" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">L2 延迟随读取它的 SM 变化。显存两端对应 256 MB 与 4 GB。</text>
+    </g>
+    </svg>
+  </div>
+</figure>
+<section class="memory-metrics" aria-labelledby="s5000-memory-results">
+  <h4 id="s5000-memory-results">实测延迟与带宽</h4>
+  <p id="s5000-memory-method">延迟来自单线程依赖读（pointer chasing），预热后测三次取最小值，按 1750 MHz 折算。带宽列单独给出并行只读或复制的测试口径。</p>
+  <table aria-labelledby="s5000-memory-results" aria-describedby="s5000-memory-method">
+    <thead><tr><th scope="col">访问路径</th><th scope="col">读取延迟</th><th scope="col">带宽</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Shared Load<small><code>ld.shared</code> · SM 内共享内存</small></th><td class="mem-latency">约 39 ns<small>69 周期</small></td><td>约 178 B/周期/SM<small>向量读 · v4</small></td></tr>
+      <tr><th scope="row">Global Load<small>SM 对共享的 L1</small></th><td class="mem-latency">约 97 ns<small>170 周期</small></td><td>4.3 TB/s<small>64 KB 工作集 · 只读</small></td></tr>
+      <tr><th scope="row">Global Load<small>组内中间级缓存</small></th><td class="mem-latency">约 125 ns<small>218 周期</small></td><td>2.8 TB/s<small>1 MB 工作集 · 只读</small></td></tr>
+      <tr><th scope="row">Global Load<small>全芯片 L2 / LLC</small></th><td class="mem-latency">约 230–263 ns<small>403–461 周期 · 随读取 SM 变化</small></td><td>2.3 TB/s<small>32 MB 工作集 · 只读</small></td></tr>
+      <tr><th scope="row">Global Load<small>本卡 GDDR6</small></th><td class="mem-latency">约 350–453 ns<small>256 MB 与 4 GB 工作集</small></td><td>1.48 TB/s<small>只读</small></td></tr>
+      <tr><th scope="row">本卡显存复制<small>GDDR6 · D2D</small></th><td>—</td><td>1.39 TB/s<small>复制</small></td></tr>
+      <tr><th scope="row">P2P Copy<small>对端 GPU 显存 · MTLink</small></th><td>—</td><td>35 / 68 GB/s<small>单向 / 双向</small></td></tr>
+      <tr><th scope="row">H2D / D2H Copy<small>主机内存 · PCIe Gen5 ×16</small></th><td>—</td><td>57 / 56 GB/s<small>主机到 GPU / GPU 到主机</small></td></tr>
+    </tbody>
+  </table>
+  <p>Global Load 的各行按工作集及逆向结果对应到缓存层级。<code>ld.shared</code> 是 MUTLASS 使用的共享内存读操作名。<code>LSU.LD.B32</code> 是独立的 MP31 全局依赖读探针生成的设备汇编示例。显存测量的大工作集可能包含 TLB 未命中。<a href="https://github.com/MooreThreads/mutlass/blob/main/include/mutlass/arch/memory.h">MUTLASS 访存封装</a></p>
+  <p>全局内存还可通过 <code>memcpy.g2s</code> 逐线程异步拷贝，或通过 TME 的 <code>tme.ld.tile.2d</code> 等指令把张量块搬到共享内存。<a href="#m2-datapaths">操作数与搬运图</a> · <a href="#m2-tme">TME 与异步拷贝实测</a></p>
+</section>
+<details class="s5000-detail">
+<summary>查看完整容量、延迟与带宽图</summary>
+<p class="s5000-archive-note">这里保留原实验的完整数据、单位与测试口径。</p>
+<figure class="fig" data-fit="1" aria-label="存储层次：容量、延迟、带宽"><figcaption class="fig-cap"><span class="fig-cap-n">延迟为单线程 pointer chasing 实测（预热后 3 次取最小），按 1750 MHz 折算 ns；带宽为实测，另有标注的除外</span></figcaption><div class="fig-plate" style="--fw:1100" tabindex="0" aria-label="详细图版，可横向滚动"><svg class="fig-svg" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 56 1100 642" font-family="Noto Sans SC, sans-serif">
 <text x="20.0" y="90.0" font-size="12.5" font-weight="bold" fill="var(--ka)" text-anchor="start">层级</text>
 <text x="300.0" y="90.0" font-size="12.5" font-weight="bold" fill="var(--ka)" text-anchor="start">容量</text>
 <text x="560.0" y="90.0" font-size="12.5" font-weight="bold" fill="var(--ka)" text-anchor="start">访问延迟</text>
@@ -670,8 +1895,227 @@
 <text x="36.0" y="625.0" font-size="12.5" font-weight="bold" fill="var(--ka)" text-anchor="start">Little 定律：在途字节数 = 带宽 × 延迟</text>
 <text x="36.0" y="645.0" font-size="12" fill="var(--kb)" text-anchor="start">跑满显存需要在途 ≈ 1.39 TB/s × 369 ns（1 GiB 区域）≈ 0.51 MB：60 个 SM 平均每个 ≈ 9 KB</text>
 <text x="36.0" y="665.0" font-size="12" fill="var(--kb)" text-anchor="start">L1 与中间级缓存的容量、共用范围由“两个或多个 SM 同时走各自的环，共用则互相挤出、延迟升高”得出，均为推断</text>
-</svg></div><div class="fig-foot"><button type="button" class="fig-btn" aria-pressed="false">1:1</button></div></figure></section>
-<section class="sec" id="m2-compute"><h3 class="sub-h">算力与 roofline</h3><figure class="fig" data-fit="1" aria-label="算力与 roofline"><figcaption class="fig-cap"><span class="fig-cap-n">TCE 矩阵单元（SQMMA）为 tl.dot 的峰值（矩阵乘满载时 SM 1938 MHz），向量单元为 FMA 的峰值（SM 1865 MHz）；60 个 SM，空载 1750 MHz</span></figcaption><div class="fig-plate" style="--fw:1100"><svg class="fig-svg" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 58 1100 550" font-family="Noto Sans SC, sans-serif">
+</svg></div><div class="fig-foot"><button type="button" class="fig-btn" aria-pressed="false">1:1</button></div></figure>
+</details>
+</section>
+<section class="sec" id="m2-compute"><h3 class="sub-h">算力与 roofline</h3>
+<figure class="fig s5000-figure s5000-topology-figure" data-compact data-fit="1">
+  <figcaption class="fig-cap">
+    <span class="fig-cap-t">浮点实测与 FP8 / BF16 Roofline</span>
+    <span class="fig-cap-n">浮点图使用本卡指令实测吞吐。Roofline 以显存复制带宽 1.39 TB/s 计算参考上界。</span>
+  </figcaption>
+  <div class="fig-foot s5000-diagram-toolbar">
+    <span class="s5000-diagram-hint">可左右滑动查看完整图版</span>
+    <a class="s5000-download" href="./compute.svg" download>下载 SVG</a>
+    <button type="button" class="fig-btn" aria-pressed="false" aria-controls="m2-compute-diagram">1:1</button>
+  </div>
+  <div class="fig-plate" id="m2-compute-diagram" style="--fw:1100" tabindex="0" role="region" aria-label="算力与 Roofline，原尺寸可横向滚动">
+    <svg xmlns="http://www.w3.org/2000/svg" class="fig-svg s5000-diagram" viewBox="0 0 1100 460" role="img" aria-labelledby="s5000-compute-title s5000-compute-desc" font-family="Microsoft YaHei, Noto Sans SC, system-ui, sans-serif">
+      <title id="s5000-compute-title">S5000 浮点实测与 FP8 / BF16 Roofline</title>
+      <desc id="s5000-compute-desc">左图以独立刻度展示矩阵和向量的浮点实测吞吐。右图用显存复制带宽 1.39 TB/s 与 FP8 和 BF16 指令吞吐计算 Roofline。</desc>
+      <rect x="0" y="0" width="1100" height="460" rx="0" fill="var(--kE,#fff)" stroke="var(--kE,#fff)"/>
+    <g transform="translate(18,18)">
+      <rect x="0" y="0" width="496" height="424" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="18" y="35" font-size="25" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">浮点指令实测</text>
+      <text x="18" y="57" font-size="15" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">单卡峰值 · 矩阵和向量使用各自的刻度</text>
+      <path d="M18 74 H478" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="18" y="98" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">TCE 矩阵 · SQMMA</text>
+      <text x="478" y="98" font-size="12" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="end">TFLOPS</text>
+      <path d="M90.0 135 V252" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="90.0" y="129" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">0</text>
+      <path d="M178.5 135 V252" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="178.5" y="129" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">250</text>
+      <path d="M267.0 135 V252" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="267.0" y="129" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">500</text>
+      <path d="M355.5 135 V252" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="355.5" y="129" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">750</text>
+      <path d="M444.0 135 V252" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="444.0" y="129" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">1000</text>
+      <text x="18" y="151" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">FP8</text>
+      <rect x="90" y="141" width="324.618" height="11" rx="2" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)"/>
+      <text x="422.618" y="151" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">917</text>
+      <text x="18" y="182" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">BF16</text>
+      <rect x="90" y="172" width="162.132" height="11" rx="2" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)"/>
+      <text x="260.132" y="182" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">458</text>
+      <text x="18" y="213" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">FP16</text>
+      <rect x="90" y="203" width="162.84" height="11" rx="2" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)"/>
+      <text x="260.84000000000003" y="213" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">460</text>
+      <text x="18" y="244" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">TF32</text>
+      <rect x="90" y="234" width="78.942" height="11" rx="2" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)"/>
+      <text x="176.942" y="244" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">223</text>
+      <path d="M18 258 H478" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="18" y="284" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">向量 · FMA</text>
+      <text x="478" y="284" font-size="12" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="end">TFLOPS</text>
+      <path d="M90.0 321 V401" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="90.0" y="315" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">0</text>
+      <path d="M208.0 321 V401" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="208.0" y="315" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">10</text>
+      <path d="M326.0 321 V401" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="326.0" y="315" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">20</text>
+      <path d="M444.0 321 V401" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="444.0" y="315" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">30</text>
+      <text x="18" y="337" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">FP32</text>
+      <rect x="90" y="327" width="323.32" height="11" rx="2" fill="var(--kd,#168966)" stroke="var(--kd,#168966)"/>
+      <text x="421.32" y="337" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">27.4</text>
+      <text x="18" y="365" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">FP16x2</text>
+      <rect x="90" y="355" width="214.76000000000002" height="11" rx="2" fill="var(--kd,#168966)" stroke="var(--kd,#168966)"/>
+      <text x="312.76" y="365" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">18.2</text>
+      <text x="18" y="393" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">FP64</text>
+      <rect x="90" y="383" width="122.72" height="11" rx="2" fill="var(--kd,#168966)" stroke="var(--kd,#168966)"/>
+      <text x="220.72" y="393" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">10.4</text>
+      <text x="18" y="412" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">满载 SM · 矩阵 1,938 MHz / 向量 1,865 MHz</text>
+    </g>
+    <g transform="translate(532,18)">
+      <rect x="0" y="0" width="550" height="424" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="18" y="35" font-size="25" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">FP8 / BF16 Roofline</text>
+      <text x="18" y="57" font-size="15" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">显存复制带宽 1.39 TB/s · 双对数坐标</text>
+      <path d="M58.0 106 V284" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M58 284.0 H515" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="58.0" y="302" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">0.1</text>
+      <text x="50" y="288.0" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="end">0.1</text>
+      <path d="M172.25 106 V284" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M58 239.5 H515" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="172.25" y="302" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">1</text>
+      <text x="50" y="243.5" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="end">1</text>
+      <path d="M286.5 106 V284" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M58 195.0 H515" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="286.5" y="302" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">10</text>
+      <text x="50" y="199.0" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="end">10</text>
+      <path d="M400.75 106 V284" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M58 150.5 H515" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="400.75" y="302" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">100</text>
+      <text x="50" y="154.5" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="end">100</text>
+      <path d="M515.0 106 V284" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M58 106.0 H515" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="515.0" y="302" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">1000</text>
+      <text x="50" y="110.0" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="end">1000</text>
+      <text x="18" y="91" font-size="12" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="start">可达吞吐（TFLOPS）</text>
+      <text x="275.0" y="326" font-size="12" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="middle">算术强度（FLOP / 字节）</text>
+      <path d="M58.0 277.64 L459.91 121.09" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M459.91 121.09 H515.0" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M459.91 121.09 L494.36 107.67 H515.0" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="459.91" cy="121.09" r="3.6" fill="var(--ke,#2a78d6)" stroke="var(--kE,#fff)"/>
+    <circle cx="494.36" cy="107.67" r="3.6" fill="var(--kj,#4a3aa7)" stroke="var(--kE,#fff)"/>
+      <path d="M18 351 h23" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="50" y="356" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">FP8 917 TFLOPS · 拐点约 660</text>
+      <path d="M18 376 h23" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="50" y="381" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">BF16 458 TFLOPS · 拐点约 330</text>
+      <text x="18" y="408" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">拐点 = 指令吞吐 ÷ 显存带宽，单位为 FLOP / 字节。</text>
+    </g>
+    </svg>
+    <svg xmlns="http://www.w3.org/2000/svg" class="s5000-diagram-compact" viewBox="0 0 400 884" role="img" aria-labelledby="s5000-compute-compact-title s5000-compute-compact-desc" font-family="Microsoft YaHei, Noto Sans SC, system-ui, sans-serif">
+      <title id="s5000-compute-compact-title">S5000 浮点实测与 FP8 / BF16 Roofline</title>
+      <desc id="s5000-compute-compact-desc">左图以独立刻度展示矩阵和向量的浮点实测吞吐。右图用显存复制带宽 1.39 TB/s 与 FP8 和 BF16 指令吞吐计算 Roofline。</desc>
+      <rect x="0" y="0" width="400" height="884" rx="0" fill="var(--kE,#fff)" stroke="var(--kE,#fff)"/>
+    <g transform="translate(12,12)">
+      <rect x="0" y="0" width="376" height="424" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="18" y="35" font-size="22" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">浮点指令实测</text>
+      <text x="18" y="57" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">单卡峰值 · 矩阵和向量使用各自的刻度</text>
+      <path d="M18 74 H358" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="18" y="98" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">TCE 矩阵 · SQMMA</text>
+      <text x="358" y="98" font-size="12" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="end">TFLOPS</text>
+      <path d="M90.0 135 V252" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="90.0" y="129" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">0</text>
+      <path d="M148.5 135 V252" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="148.5" y="129" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">250</text>
+      <path d="M207.0 135 V252" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="207.0" y="129" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">500</text>
+      <path d="M265.5 135 V252" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="265.5" y="129" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">750</text>
+      <path d="M324.0 135 V252" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="324.0" y="129" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">1000</text>
+      <text x="18" y="151" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">FP8</text>
+      <rect x="90" y="141" width="214.578" height="11" rx="2" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)"/>
+      <text x="312.578" y="151" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">917</text>
+      <text x="18" y="182" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">BF16</text>
+      <rect x="90" y="172" width="107.172" height="11" rx="2" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)"/>
+      <text x="205.172" y="182" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">458</text>
+      <text x="18" y="213" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">FP16</text>
+      <rect x="90" y="203" width="107.64" height="11" rx="2" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)"/>
+      <text x="205.64" y="213" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">460</text>
+      <text x="18" y="244" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">TF32</text>
+      <rect x="90" y="234" width="52.182" height="11" rx="2" fill="var(--ke,#2a78d6)" stroke="var(--ke,#2a78d6)"/>
+      <text x="150.18200000000002" y="244" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">223</text>
+      <path d="M18 258 H358" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="18" y="284" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">向量 · FMA</text>
+      <text x="358" y="284" font-size="12" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="end">TFLOPS</text>
+      <path d="M90.0 321 V401" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="90.0" y="315" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">0</text>
+      <path d="M168.0 321 V401" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="168.0" y="315" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">10</text>
+      <path d="M246.0 321 V401" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="246.0" y="315" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">20</text>
+      <path d="M324.0 321 V401" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="324.0" y="315" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">30</text>
+      <text x="18" y="337" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">FP32</text>
+      <rect x="90" y="327" width="213.71999999999997" height="11" rx="2" fill="var(--kd,#168966)" stroke="var(--kd,#168966)"/>
+      <text x="311.71999999999997" y="337" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">27.4</text>
+      <text x="18" y="365" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">FP16x2</text>
+      <rect x="90" y="355" width="141.96" height="11" rx="2" fill="var(--kd,#168966)" stroke="var(--kd,#168966)"/>
+      <text x="239.96" y="365" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">18.2</text>
+      <text x="18" y="393" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">FP64</text>
+      <rect x="90" y="383" width="81.11999999999999" height="11" rx="2" fill="var(--kd,#168966)" stroke="var(--kd,#168966)"/>
+      <text x="179.12" y="393" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">10.4</text>
+      <text x="18" y="412" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">满载 SM · 矩阵 1,938 MHz / 向量 1,865 MHz</text>
+    </g>
+    <g transform="translate(12,448)">
+      <rect x="0" y="0" width="376" height="424" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+      <text x="18" y="35" font-size="22" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">FP8 / BF16 Roofline</text>
+      <text x="18" y="57" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">显存复制带宽 1.39 TB/s · 双对数坐标</text>
+      <path d="M58.0 106 V284" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M58 284.0 H341" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="58.0" y="302" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">0.1</text>
+      <text x="50" y="288.0" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="end">0.1</text>
+      <path d="M128.75 106 V284" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M58 239.5 H341" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="128.75" y="302" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">1</text>
+      <text x="50" y="243.5" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="end">1</text>
+      <path d="M199.5 106 V284" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M58 195.0 H341" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="199.5" y="302" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">10</text>
+      <text x="50" y="199.0" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="end">10</text>
+      <path d="M270.25 106 V284" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M58 150.5 H341" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="270.25" y="302" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">100</text>
+      <text x="50" y="154.5" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="end">100</text>
+      <path d="M341.0 106 V284" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M58 106.0 H341" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="341.0" y="302" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="middle">1000</text>
+      <text x="50" y="110.0" font-size="11" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="end">1000</text>
+      <text x="18" y="91" font-size="12" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="start">可达吞吐（TFLOPS）</text>
+      <text x="188.0" y="326" font-size="12" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="middle">算术强度（FLOP / 字节）</text>
+      <path d="M58.0 277.64 L306.89 121.09" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M306.89 121.09 H341.0" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M306.89 121.09 L328.22 107.67 H341.0" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="306.89" cy="121.09" r="3.6" fill="var(--ke,#2a78d6)" stroke="var(--kE,#fff)"/>
+    <circle cx="328.22" cy="107.67" r="3.6" fill="var(--kj,#4a3aa7)" stroke="var(--kE,#fff)"/>
+      <path d="M18 351 h23" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="50" y="356" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">FP8 917 TFLOPS · 拐点约 660</text>
+      <path d="M18 376 h23" fill="none" stroke="var(--ke,#2a78d6)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="50" y="381" font-size="13" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">BF16 458 TFLOPS · 拐点约 330</text>
+      <text x="18" y="408" font-size="11.5" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">拐点 = 指令吞吐 ÷ 显存带宽，单位为 FLOP / 字节。</text>
+    </g>
+    </svg>
+  </div>
+</figure>
+<section class="memory-metrics" aria-labelledby="m2-gemm-title">
+  <h4 id="m2-gemm-title">GEMM 实测与原生 INT8</h4>
+  <p>库和 Triton 的 GEMM 默认形状为 8192³。原生指令行采用操作数常驻共享内存的微基准。<a href="#m2-fp8">查看两种 FP8 格式的扩测</a></p>
+  <table aria-labelledby="m2-gemm-title">
+    <thead><tr><th scope="col">精度</th><th scope="col">执行路径</th><th scope="col">实测吞吐</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">FP8 E4M3 / E5M2</th><td><code>torch._scaled_mm</code> · muBLAS</td><td>707 / 720 TFLOPS</td></tr>
+      <tr><th scope="row">BF16 / FP16</th><td>muBLAS</td><td>377 / 368 TFLOPS</td></tr>
+      <tr><th scope="row">TF32</th><td>muBLAS</td><td>186 TFLOPS</td></tr>
+      <tr><th scope="row">FP32 / FP64</th><td>SGEMM / DGEMM<small>DGEMM 使用 4096³</small></td><td>27.1 / 13.2 TFLOPS</td></tr>
+      <tr><th scope="row">INT8</th><td>SQMMA 原生指令<small>操作数常驻共享内存</small></td><td>918 TOPS</td></tr>
+      <tr><th scope="row">INT8</th><td>Triton GEMM<small>B 为 [K, N]，未调优</small></td><td>最高 258 TOPS</td></tr>
+    </tbody>
+  </table>
+</section>
+<details class="s5000-detail">
+  <summary>查看完整算力、原始 Roofline 与测量口径</summary>
+  <figure class="fig" data-fit="1" aria-label="算力与 roofline"><figcaption class="fig-cap"><span class="fig-cap-n">TCE 矩阵单元（SQMMA）为 tl.dot 的峰值（矩阵乘满载时 SM 1938 MHz），向量单元为 FMA 的峰值（SM 1865 MHz）；60 个 SM，空载 1750 MHz</span></figcaption><div class="fig-plate" style="--fw:1100"><svg class="fig-svg" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 58 1100 550" font-family="Noto Sans SC, sans-serif">
 <text x="20.0" y="92.0" font-size="13" font-weight="bold" fill="var(--ka)" text-anchor="start">各精度实测峰值（TFLOPS；INT8 为 TOPS）</text>
 <polyline points="190.0,126.0 190.0,398.0" fill="none" stroke="var(--kr)" stroke-width="1"/>
 <text x="190.0" y="413.0" font-size="11" fill="var(--kc)" text-anchor="middle">0</text>
@@ -758,7 +2202,76 @@
 <text x="624.0" y="550.0" font-size="11" fill="var(--kb)" text-anchor="start">INT8 / FP8 屋顶 918 · 拐点 661</text>
 <text x="600.0" y="570.0" font-size="11" fill="var(--kc)" text-anchor="start">线性层：[T, 4096] × [4096, 4096]，BF16；算术强度 ≈ T</text>
 <text x="600.0" y="588.0" font-size="11" fill="var(--kc)" text-anchor="start">拐点（FLOP / 字节）= 屋顶 ÷ 显存带宽；INT8 屋顶为 TOPS、FP8 为 TFLOPS，数值相同</text>
-</svg></div><div class="fig-foot"><button type="button" class="fig-btn" aria-pressed="false">1:1</button></div></figure></section>
+</svg></div><div class="fig-foot"><button type="button" class="fig-btn" aria-pressed="false">1:1</button></div></figure>
+</details>
+</section>
+<section class="sec" id="m2-fp8" aria-labelledby="m2-fp8-title">
+  <h3 class="sub-h" id="m2-fp8-title">原生 FP8 矩阵乘加</h3>
+  <p class="s5000-fp8-intro">E4M3 和 E5M2 均已实测支持原生 WMMA 和 SQMMA，以 FP32 累加和输出。917 TFLOPS 来自操作数常驻共享内存的矩阵指令微基准。</p>
+  <details class="s5000-detail s5000-fp8-detail" id="m2-fp8-details">
+    <summary>格式规格、指令与实测结果</summary>
+    <div class="s5000-fp8-body">
+      <div class="s5000-fp8-formats">
+        <article class="s5000-fp8-format" aria-labelledby="m2-e4m3">
+          <h4 id="m2-e4m3">E4M3</h4>
+          <div class="s5000-fp8-bits" aria-label="1 位符号，4 位指数，3 位尾数">
+            <span class="sign" aria-hidden="true">1</span><span class="exponent" style="--bits:4" aria-hidden="true">指数 4</span><span class="fraction" style="--bits:3" aria-hidden="true">尾数 3</span>
+          </div>
+          <dl><div><dt>最大有限绝对值</dt><dd>448</dd></div><div><dt>最小正规正数</dt><dd>2<sup>−6</sup></dd></div><div><dt>最小正次正规数</dt><dd>2<sup>−9</sup></dd></div></dl>
+          <p>在 1 附近的向上间隔为 0.125。Triton 类型为 <code>float8e4nv</code>，本轮输入由 PyTorch <code>float8_e4m3fn</code> 编码。</p>
+        </article>
+        <article class="s5000-fp8-format" aria-labelledby="m2-e5m2">
+          <h4 id="m2-e5m2">E5M2</h4>
+          <div class="s5000-fp8-bits" aria-label="1 位符号，5 位指数，2 位尾数">
+            <span class="sign" aria-hidden="true">1</span><span class="exponent" style="--bits:5" aria-hidden="true">指数 5</span><span class="fraction" style="--bits:2" aria-hidden="true">尾数 2</span>
+          </div>
+          <dl><div><dt>最大有限绝对值</dt><dd>57,344</dd></div><div><dt>最小正规正数</dt><dd>2<sup>−14</sup></dd></div><div><dt>最小正次正规数</dt><dd>2<sup>−16</sup></dd></div></dl>
+          <p>最大有限值为 E4M3 的 128 倍，在 1 附近的向上间隔为 0.25。Triton 和 PyTorch 对应 <code>float8e5</code> 与 <code>float8_e5m2</code>。</p>
+        </article>
+      </div>
+      <p class="s5000-fp8-note">位图中最左一位为符号位，范围与量化间隔由格式编码决定。<a href="https://www.opencompute.org/documents/ocp-8-bit-floating-point-specification-ofp8-revision-1-0-2023-12-01-pdf-1#page=13">OCP OFP8 规范</a></p>
+      <section class="memory-metrics" aria-labelledby="m2-fp8-opcodes">
+        <h4 id="m2-fp8-opcodes">原生指令与数值对照</h4>
+        <p>实测目标为 <code>mp_31</code>。WMMA 每组 1 个 warp，SQMMA 的基本协作单位为 4 个 warp。<a href="#m2-squad">查看 SM 中的 squad</a></p>
+        <table aria-labelledby="m2-fp8-opcodes">
+          <thead><tr><th scope="col">路径</th><th scope="col">形状 M×N×K</th><th scope="col">汇编或编译证据</th><th scope="col">逐元素核对</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">MUSA C++ WMMA<small>E4M3、E5M2</small></th><td>16×16×16</td><td><code>TCE.WMMA.M16N16K16</code><small>分别带 E4M3 和 E5M2 操作数，累加器为 F32</small></td><td>1,536 个输出<small>最大绝对误差 0</small></td></tr>
+            <tr><th scope="row">Triton-MUSA SQMMA<small>E4M3、E5M2</small></th><td>64×64×64</td><td><code>llvm.musa.sqmma</code><small>e4m3 / e5m2 两种 M64N64K64 内建指令</small></td><td>24,576 个输出<small>最大绝对误差 0</small></td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="memory-metrics" aria-labelledby="m2-fp8-sweep">
+        <h4 id="m2-fp8-sweep">形状、路由与精度扩测</h4>
+        <p>单卡 Triton-MUSA 对照 CPU FP64。输入按目标 FP8 格式编码后再生成参考。<a href="./fp8-results.csv" download>下载 124 个用例与计时记录（CSV）</a></p>
+        <table aria-labelledby="m2-fp8-sweep">
+          <thead><tr><th scope="col">测试条件</th><th scope="col">编译路径</th><th scope="col">数值对照</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">同格式 · 4 / 8 warp<small>方形与长方形 tile、多 K 块、M/N/K 尾块及非零初始累加值</small></th><td>FP8 SQMMA<small>E4M3 和 E5M2 各 51 例，共命中 9 种指令形状</small></td><td>102 例通过 · 913,512 个输出<small>88 例逐元素完全一致，14 例覆盖更宽的输入范围</small></td></tr>
+            <tr><th scope="row">同格式 · 2 warp<small>32×32×32 tile</small></th><td>FP8 WMMA<small>两种格式均调用 M16N16K32 内建指令</small></td><td>6 例完全一致</td></tr>
+            <tr><th scope="row">混合格式 · 4 warp<small>交换 E4M3 与 E5M2 的 A/B 位置</small></th><td>FP32 FMA<small>本次 Triton <code>tl.dot</code> 降级路径</small></td><td>4 例完全一致</td></tr>
+          </tbody>
+        </table>
+        <p>正负最小次正规数、最小正规数和最大有限值分别参与对角矩阵乘法。两种格式分别验证了 A 输入、B 输入和元素平方，6 例全部精确匹配。更宽范围的随机输入中，<code>|误差| / Σ|AᵢBᵢ|</code> 最大为 2.61e-05。该分母可以在有抵消时对比累加误差。</p>
+        <p>此前页面的少 warp 测试记录了对应配置的 FMA 退化。本次 2 warp 结果补上了能生成 WMMA 的 FP8 配置。MUTLASS 也列有混合类型的 SQMMA 接口。<a href="https://github.com/MooreThreads/mutlass/blob/main/include/mute/arch/mma_mp31_sqmma.hpp">MUTLASS SQMMA 封装</a></p>
+      </section>
+      <section class="memory-metrics" aria-labelledby="m2-fp8-perf">
+        <h4 id="m2-fp8-perf">同一 Triton GEMM 的吞吐实测</h4>
+        <p>128×128×128 tile，8 warp，单阶段，A/B 同格式，FP32 输出。每种格式两轮，第二轮反转顺序。每轮取 7 批、每批 20 次 GPU 事件计时的中位数。表中为两轮中位数的范围。</p>
+        <table aria-labelledby="m2-fp8-perf">
+          <thead><tr><th scope="col">GEMM 形状 M×N×K</th><th scope="col">E4M3<small>TFLOPS</small></th><th scope="col">E5M2<small>TFLOPS</small></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1,024 × 1,024 × 1,024</th><td>37.5–39.3</td><td>38.5–39.0</td></tr>
+            <tr><th scope="row">2,048 × 2,048 × 2,048</th><td>112.9–118.7</td><td>116.6–118.1</td></tr>
+            <tr><th scope="row">1,024 × 4,096 × 4,096</th><td>127.5–129.0</td><td>127.1–128.0</td></tr>
+          </tbody>
+        </table>
+        <p>这些数值包含该实现从全局内存读入并写回结果的成本。12 轮计时前后均逐元素通过参考检查。运行环境为 S5000 <code>mp_31</code>、MUSA 4.3.5、mcc 5.1.0、FlagTree Triton-MUSA。</p>
+      </section>
+      <p class="s5000-fp8-note">8192³ 的库 GEMM 实测 E4M3 为 707 TFLOPS，E5M2 为 720 TFLOPS。<a href="#m2-gemm-title">查看 GEMM 实测</a></p>
+    </div>
+  </details>
+</section>
 <section class="sec" id="m2-params"><h3 class="sub-h">参数表</h3><div class="dtable"><div class="dt-group">芯片</div>
 <div class="dt-row"><div class="dt-k">架构、计算能力</div><div class="dt-v">PH1（SDK 中的架构代号），MUSA 计算能力 3.1</div><div class="dt-s"><span class="tag t-q">查询</span><span class="tag t-s">SDK</span></div></div>
 <div class="dt-row"><div class="dt-k">SM 数</div><div class="dt-v">60；SM 编号按 8 个一组对齐到 0–63，实测只出现 0–53 与 56–61，后两组各缺末尾一对</div><div class="dt-s"><span class="tag t-q">查询</span><span class="tag t-m">实测</span></div></div>
@@ -772,7 +2285,7 @@
 <div class="dt-row"><div class="dt-k">每线程寄存器上限</div><div class="dt-v">Triton 内核用到 256 个且无溢出；驻留微基准的 mcc 内核超过 80 个就溢出到本地内存。分配粒度不超过 4：256 线程的 CTA 在报告 63–67 个寄存器时每 SM 驻留 7 个、71–80 个时 6 个，粒度 8 与这两级台阶不符</div><div class="dt-s"><span class="tag t-m">实测</span></div></div>
 <div class="dt-row"><div class="dt-k">每 SM 共享内存</div><div class="dt-v">192 KB（196,608 B），独立于 L1</div><div class="dt-s"><span class="tag t-q">查询</span><span class="tag t-m">实测</span></div></div>
 <div class="dt-row"><div class="dt-k">每 CTA 线程、共享内存</div><div class="dt-v">线程 ≤ 1,024；动态共享内存 ≤ 196,596 B（另有每个 kernel 12 B 静态），默认即可用到，无系统保留</div><div class="dt-s"><span class="tag t-q">查询</span><span class="tag t-m">实测</span></div></div>
-<div class="dt-row"><div class="dt-k">TME</div><div class="dt-v">张量块搬运单元（对应 H20 的 TMA、PPU 的 AIU）：按张量描述符把 1D–5D 块异步写入共享内存，用异步屏障通知完成，SQMMA 直接从共享内存读操作数。Triton 中由 TensorDescriptor 的 desc.load 生成；tle.load(..., is_async=True) 生成逐线程异步拷贝（memcpy.g2s）。带宽 TME 1.50、异步拷贝 1.50、直接 load 1.30 TB/s；依赖读取一块 64×64 bf16 为 4,124、4,714、5,811 周期；BF16 8192³ GEMM：A、B 走 TME 241、普通 tl.load 流水 147 TFLOPS</div><div class="dt-s"><span class="tag t-s">SDK</span><span class="tag t-m">实测</span></div></div>
+<div class="dt-row" id="m2-tme"><div class="dt-k">TME</div><div class="dt-v">张量块搬运单元（对应 H20 的 TMA、PPU 的 AIU）：按张量描述符把 1D–5D 块异步写入共享内存，用异步屏障通知完成，SQMMA 直接从共享内存读操作数。Triton 中由 TensorDescriptor 的 desc.load 生成；tle.load(..., is_async=True) 生成逐线程异步拷贝（memcpy.g2s）。带宽 TME 1.50、异步拷贝 1.50、直接 load 1.30 TB/s；依赖读取一块 64×64 bf16 为 4,124、4,714、5,811 周期；BF16 8192³ GEMM：A、B 走 TME 241、普通 tl.load 流水 147 TFLOPS</div><div class="dt-s"><span class="tag t-s">SDK</span><span class="tag t-m">实测</span></div></div>
 <div class="dt-row"><div class="dt-k">同步原语</div><div class="dt-v">异步屏障 64 个（__musa_async_*，id 0–63，测到的 id 64–70 与 id−64 为同一个）；bar.sync 命名屏障 SDK 里有声明（__barrier_sync、__barrier_sync_count），但编译器后端挂起，不可用</div><div class="dt-s"><span class="tag t-m">实测</span></div></div>
 <div class="dt-row"><div class="dt-k">cluster</div><div class="dt-v">支持：大小 1–6 可启动，7 起启动失败；__musa_cluster_sync() 实测有效；没有跨 CTA 访问共享内存的通路：SDK 的 map_shared_rank 是把共享内存经全局内存的 cluster 缓冲区中转，不是直接访问</div><div class="dt-s"><span class="tag t-s">SDK</span><span class="tag t-m">实测</span></div></div>
 <div class="dt-row"><div class="dt-k">复制引擎</div><div class="dt-v">1 个</div><div class="dt-s"><span class="tag t-q">查询</span></div></div>
@@ -780,14 +2293,14 @@
 <div class="dt-group">存储</div>
 <div class="dt-row"><div class="dt-k">L1</div><div class="dt-v">每 2 个 SM（2k、2k+1）共用 128 KB，与共享内存申请量无关；只读 4.3 TB/s（64 KB 区域）</div><div class="dt-s"><span class="tag t-m">实测</span><span class="tag t-i">推断</span></div></div>
 <div class="dt-row"><div class="dt-k">中间级缓存</div><div class="dt-v">同组 SM 共用，容量约 1.5–2 MB；只读 2.8 TB/s（1 MB 区域）</div><div class="dt-s"><span class="tag t-m">实测</span><span class="tag t-i">推断</span></div></div>
-<div class="dt-row"><div class="dt-k">L2</div><div class="dt-v">60 MB，全芯片共享，可驻留（persisting）上限 50 MB；命中延迟只与读取者所在的 SM 有关；只读 2.3 TB/s（32 MB 区域）</div><div class="dt-s"><span class="tag t-q">查询</span><span class="tag t-m">实测</span></div></div>
+<div class="dt-row"><div class="dt-k">L2</div><div class="dt-v">60 MiB，全芯片共享，可驻留（persisting）上限 50 MB；命中延迟只与读取者所在的 SM 有关；只读 2.3 TB/s（32 MB 区域）</div><div class="dt-s"><span class="tag t-q">查询</span><span class="tag t-m">实测</span></div></div>
 <div class="dt-row"><div class="dt-k">共享内存读带宽</div><div class="dt-v">32 个 bank × 4 B；v4 读每 SM 约 178 B/周期（32 个 warp）</div><div class="dt-s"><span class="tag t-m">实测</span></div></div>
 <div class="dt-row"><div class="dt-k">显存</div><div class="dt-v">GDDR6（Samsung 颗粒）81,920 MiB，640 位总线，等效 20 Gb/s/引脚，标称 1.60 TB/s。类型与厂商由厂商管理库 MTML 查得（mthreads‑gmi 不打印；MTML 的类型枚举只有 LPDDR4 与 GDDR6 两项）；颗粒数未给出</div><div class="dt-s"><span class="tag t-q">查询</span></div></div>
 <div class="dt-row"><div class="dt-k">显存理论带宽</div><div class="dt-v">1.60 TB/s（640 位 × 20 Gb/s ÷ 8，与 gmi 的 1600 GB/s 一致）</div><div class="dt-s"><span class="tag t-i">推断</span></div></div>
 <div class="dt-row"><div class="dt-k">显存实测带宽</div><div class="dt-v">copy 1.39 TB/s（理论的 87%）；持续满载 1.37 TB/s；只读 1.48 TB/s</div><div class="dt-s"><span class="tag t-m">实测</span></div></div>
 <div class="dt-row"><div class="dt-k">访问延迟</div><div class="dt-v">共享内存 69 周期（39 ns）；L1 170（97 ns）；中间级 218（125 ns）；L2 403–461（230–263 ns）；显存 612–792（350–453 ns）</div><div class="dt-s"><span class="tag t-m">实测</span></div></div>
 <div class="dt-group">算力</div>
-<div class="dt-row"><div class="dt-k">矩阵单元</div><div class="dt-v">FP8 917 TFLOPS、INT8 918 TOPS、FP16 460、BF16 458、TF32 223 TFLOPS（tl.dot，操作数常驻共享内存）；每 SM 2 个 4‑warp program 时最高（只扫描了 1、2 个）。库（8192³）：BF16 377、FP16 368、TF32 186、FP8 707（e4m3）；Triton INT8 GEMM 最高 258 TOPS，torch_musa 没有 _int_mm</div><div class="dt-s"><span class="tag t-m">实测</span></div></div>
+<div class="dt-row" id="m2-fp8-history"><div class="dt-k">矩阵单元</div><div class="dt-v">FP8 917 TFLOPS、INT8 918 TOPS、FP16 460、BF16 458、TF32 223 TFLOPS（tl.dot，操作数常驻共享内存）；每 SM 2 个 4‑warp program 时最高（只扫描了 1、2 个）。库（8192³）：BF16 377、FP16 368、TF32 186、FP8 707（e4m3）；Triton INT8 GEMM 最高 258 TOPS，torch_musa 没有 _int_mm</div><div class="dt-s"><span class="tag t-m">实测</span></div></div>
 <div class="dt-row"><div class="dt-k">向量单元</div><div class="dt-v">FP32 27.4、FP16x2 18.2、FP64 10.4 TFLOPS；半精度 FMA 汇编中 half2 被拆成 2 条标量指令</div><div class="dt-s"><span class="tag t-m">实测</span></div></div>
 <div class="dt-row"><div class="dt-k">Roofline 拐点</div><div class="dt-v">BF16 330、FP8 / INT8 661 FLOP/字节</div><div class="dt-s"><span class="tag t-i">推断</span><span class="tag-note">tl.dot 峰值 ÷ 1.39 TB/s</span></div></div>
 <div class="dt-group">互连</div>

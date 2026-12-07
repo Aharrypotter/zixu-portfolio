@@ -1,0 +1,261 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig-svg s5000-diagram" viewBox="0 0 1100 612" role="img" aria-labelledby="s5000-chip-title s5000-chip-desc" font-family="Microsoft YaHei, Noto Sans SC, system-ui, sans-serif">
+  <title id="s5000-chip-title">PH1 的 SM 分组与八卡节点</title>
+  <desc id="s5000-chip-desc">每格一对 SM 并共用 L1，同一行表示一个共享中间级缓存的 SM 组。八组访问同一 L2。本卡通过 MTLink 连接七个对端，通过 PCIe 接入主机。</desc>
+  <rect x="0" y="0" width="1100" height="612" rx="0" fill="var(--kE,#fff)" stroke="var(--kE,#fff)"/>
+<g transform="translate(18,18)">
+  <rect x="0" y="0" width="620" height="576" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+  <text x="22" y="37" font-size="26" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">PH1  ·  60 个活动 SM</text>
+  <text x="22" y="62" font-size="15" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">8 个调度组 · Warp32 · MUSA 计算能力 3.1</text>
+  <path d="M22 80 H598" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="22" y="107" font-size="13" font-weight="650" fill="var(--kc,#5d6a7a)" text-anchor="start">组</text>
+  <text x="86" y="107" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">每对 SM 共用 128 KB L1</text>
+  <text x="496.0" y="107" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">组内缓存</text>
+  <text x="22" y="138" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">组 0</text>
+  <rect x="82" y="117" width="332" height="30" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+  <rect x="86" y="120" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+  <path d="M123.5 124 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="104.75" y="137" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">0</text>
+  <text x="142.25" y="137" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">1</text>
+  <path d="M90 144 h67" fill="none" stroke="var(--kd,#168966)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="169" y="120" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+  <path d="M206.5 124 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="187.75" y="137" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">2</text>
+  <text x="225.25" y="137" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">3</text>
+  <rect x="252" y="120" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+  <path d="M289.5 124 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="270.75" y="137" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">4</text>
+  <text x="308.25" y="137" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">5</text>
+  <rect x="335" y="120" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+  <path d="M372.5 124 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="353.75" y="137" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">6</text>
+  <text x="391.25" y="137" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">7</text>
+  <path d="M414 132 H433" fill="none" stroke="var(--kn,#9aa5b1)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="433" y="120" width="126" height="24" rx="3" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+  <text x="496.0" y="137" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">≈ 1.5–2 MB</text>
+  <path d="M559 132 H594" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="22" y="172" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">组 1</text>
+  <rect x="82" y="151" width="332" height="30" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+  <rect x="86" y="154" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+  <path d="M123.5 158 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="104.75" y="171" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">8</text>
+  <text x="142.25" y="171" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">9</text>
+  <path d="M90 178 h67" fill="none" stroke="var(--kd,#168966)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="169" y="154" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+  <path d="M206.5 158 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="187.75" y="171" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">10</text>
+  <text x="225.25" y="171" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">11</text>
+  <rect x="252" y="154" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+  <path d="M289.5 158 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="270.75" y="171" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">12</text>
+  <text x="308.25" y="171" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">13</text>
+  <rect x="335" y="154" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+  <path d="M372.5 158 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="353.75" y="171" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">14</text>
+  <text x="391.25" y="171" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">15</text>
+  <path d="M414 166 H433" fill="none" stroke="var(--kn,#9aa5b1)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="433" y="154" width="126" height="24" rx="3" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+  <text x="496.0" y="171" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">≈ 1.5–2 MB</text>
+  <path d="M559 166 H594" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="22" y="206" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">组 2</text>
+  <rect x="82" y="185" width="332" height="30" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+  <rect x="86" y="188" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+  <path d="M123.5 192 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="104.75" y="205" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">16</text>
+  <text x="142.25" y="205" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">17</text>
+  <rect x="169" y="188" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+  <path d="M206.5 192 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="187.75" y="205" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">18</text>
+  <text x="225.25" y="205" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">19</text>
+  <rect x="252" y="188" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+  <path d="M289.5 192 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="270.75" y="205" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">20</text>
+  <text x="308.25" y="205" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">21</text>
+  <rect x="335" y="188" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+  <path d="M372.5 192 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="353.75" y="205" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">22</text>
+  <text x="391.25" y="205" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">23</text>
+  <path d="M414 200 H433" fill="none" stroke="var(--kn,#9aa5b1)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="433" y="188" width="126" height="24" rx="3" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+  <text x="496.0" y="205" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">≈ 1.5–2 MB</text>
+  <path d="M559 200 H594" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="22" y="240" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">组 3</text>
+  <rect x="82" y="219" width="332" height="30" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+  <rect x="86" y="222" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+  <path d="M123.5 226 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="104.75" y="239" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">24</text>
+  <text x="142.25" y="239" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">25</text>
+  <rect x="169" y="222" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+  <path d="M206.5 226 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="187.75" y="239" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">26</text>
+  <text x="225.25" y="239" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">27</text>
+  <rect x="252" y="222" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+  <path d="M289.5 226 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="270.75" y="239" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">28</text>
+  <text x="308.25" y="239" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">29</text>
+  <rect x="335" y="222" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+  <path d="M372.5 226 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="353.75" y="239" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">30</text>
+  <text x="391.25" y="239" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">31</text>
+  <path d="M414 234 H433" fill="none" stroke="var(--kn,#9aa5b1)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="433" y="222" width="126" height="24" rx="3" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+  <text x="496.0" y="239" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">≈ 1.5–2 MB</text>
+  <path d="M559 234 H594" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="22" y="274" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">组 4</text>
+  <rect x="82" y="253" width="332" height="30" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+  <rect x="86" y="256" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+  <path d="M123.5 260 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="104.75" y="273" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">32</text>
+  <text x="142.25" y="273" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">33</text>
+  <rect x="169" y="256" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+  <path d="M206.5 260 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="187.75" y="273" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">34</text>
+  <text x="225.25" y="273" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">35</text>
+  <rect x="252" y="256" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+  <path d="M289.5 260 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="270.75" y="273" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">36</text>
+  <text x="308.25" y="273" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">37</text>
+  <rect x="335" y="256" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+  <path d="M372.5 260 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="353.75" y="273" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">38</text>
+  <text x="391.25" y="273" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">39</text>
+  <path d="M414 268 H433" fill="none" stroke="var(--kn,#9aa5b1)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="433" y="256" width="126" height="24" rx="3" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+  <text x="496.0" y="273" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">≈ 1.5–2 MB</text>
+  <path d="M559 268 H594" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="22" y="308" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">组 5</text>
+  <rect x="82" y="287" width="332" height="30" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+  <rect x="86" y="290" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+  <path d="M123.5 294 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="104.75" y="307" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">40</text>
+  <text x="142.25" y="307" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">41</text>
+  <rect x="169" y="290" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+  <path d="M206.5 294 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="187.75" y="307" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">42</text>
+  <text x="225.25" y="307" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">43</text>
+  <rect x="252" y="290" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+  <path d="M289.5 294 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="270.75" y="307" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">44</text>
+  <text x="308.25" y="307" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">45</text>
+  <rect x="335" y="290" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+  <path d="M372.5 294 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="353.75" y="307" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">46</text>
+  <text x="391.25" y="307" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">47</text>
+  <path d="M414 302 H433" fill="none" stroke="var(--kn,#9aa5b1)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="433" y="290" width="126" height="24" rx="3" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+  <text x="496.0" y="307" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">≈ 1.5–2 MB</text>
+  <path d="M559 302 H594" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="22" y="342" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">组 6</text>
+  <rect x="82" y="321" width="332" height="30" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+  <rect x="86" y="324" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+  <path d="M123.5 328 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="104.75" y="341" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">48</text>
+  <text x="142.25" y="341" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">49</text>
+  <path d="M90 348 h67" fill="none" stroke="var(--kd,#168966)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="169" y="324" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+  <path d="M206.5 328 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="187.75" y="341" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">50</text>
+  <text x="225.25" y="341" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">51</text>
+  <rect x="252" y="324" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+  <path d="M289.5 328 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="270.75" y="341" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">52</text>
+  <text x="308.25" y="341" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">53</text>
+  <rect x="335" y="324" width="75" height="24" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--kn,#9aa5b1)" stroke-dasharray="5 4"/>
+  <path d="M372.5 328 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="353.75" y="341" font-size="14" font-weight="600" fill="var(--kc,#5d6a7a)" text-anchor="middle">54</text>
+  <text x="391.25" y="341" font-size="14" font-weight="600" fill="var(--kc,#5d6a7a)" text-anchor="middle">55</text>
+  <path d="M414 336 H433" fill="none" stroke="var(--kn,#9aa5b1)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="433" y="324" width="126" height="24" rx="3" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+  <text x="496.0" y="341" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">≈ 1.5–2 MB</text>
+  <path d="M559 336 H594" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="22" y="376" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">组 7</text>
+  <rect x="82" y="355" width="332" height="30" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+  <rect x="86" y="358" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+  <path d="M123.5 362 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="104.75" y="375" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">56</text>
+  <text x="142.25" y="375" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">57</text>
+  <rect x="169" y="358" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+  <path d="M206.5 362 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="187.75" y="375" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">58</text>
+  <text x="225.25" y="375" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">59</text>
+  <rect x="252" y="358" width="75" height="24" rx="4" fill="var(--kz,#e8f0fb)" stroke="var(--ko,#c9d0d8)"/>
+  <path d="M289.5 362 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="270.75" y="375" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">60</text>
+  <text x="308.25" y="375" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">61</text>
+  <rect x="335" y="358" width="75" height="24" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--kn,#9aa5b1)" stroke-dasharray="5 4"/>
+  <path d="M372.5 362 v16" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="353.75" y="375" font-size="14" font-weight="600" fill="var(--kc,#5d6a7a)" text-anchor="middle">62</text>
+  <text x="391.25" y="375" font-size="14" font-weight="600" fill="var(--kc,#5d6a7a)" text-anchor="middle">63</text>
+  <path d="M414 370 H433" fill="none" stroke="var(--kn,#9aa5b1)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="433" y="358" width="126" height="24" rx="3" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+  <text x="496.0" y="375" font-size="14" font-weight="600" fill="var(--ka,#1f2933)" text-anchor="middle">≈ 1.5–2 MB</text>
+  <path d="M559 370 H594" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M594 132 V394 H576" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M576 394 V406" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M571 400 L576 406 L581 400" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="22" y="407" width="576" height="49" rx="5" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#2a78d6)"/>
+  <text x="33" y="428" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">L2  ·  60 MiB</text>
+  <text x="33" y="447" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">全芯片共享 · 可驻留上限 50 MB</text>
+  <path d="M310.0 456 V474" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M305.0 468 L310.0 474 L315.0 468" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="22" y="477" width="576" height="49" rx="5" fill="var(--kA,#ece9f7)" stroke="var(--kj,#4a3aa7)"/>
+  <text x="33" y="498" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">GDDR6  ·  81,920 MiB</text>
+  <text x="33" y="517" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">Samsung · 640 位 · 复制 1.39 TB/s</text>
+  <text x="22" y="548" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">SR9 采样给出编号。成对 L1 与组内缓存的共享范围来自逆向微基准。</text>
+  <text x="22" y="567" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">绿色底线标出补测的三对双向争用。虚线格为未观察到的编号。</text>
+</g>
+<g transform="translate(654,18)">
+  <rect x="0" y="0" width="428" height="576" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#c9d0d8)"/>
+  <text x="21" y="37" font-size="25" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">八卡节点</text>
+  <text x="21" y="62" font-size="15" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">两个 NUMA 节点，每节点连接四张 S5000</text>
+  <path d="M21 80 H407" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="21" y="106" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">本卡所在的 PCIe 分支</text>
+  <rect x="21" y="120" width="386" height="39" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+  <text x="33" y="145" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="start">CPU 根端口</text>
+  <text x="397" y="145" font-size="13" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="end">PCIe Gen5 ×16</text>
+  <path d="M101 159 V181 M101 222 V254" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="21" y="181" width="169" height="41" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+  <text x="101" y="207" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">PCIe 交换机</text>
+  <path d="M190 201 H313" fill="none" stroke="var(--kc,#5d6a7a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="313" y="181" width="94" height="41" rx="4" fill="var(--ks,#f7f9fa)" stroke="var(--ko,#c9d0d8)"/>
+  <text x="360" y="207" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">网卡</text>
+  <rect x="21" y="254" width="386" height="55" rx="5" fill="var(--kz,#e8f0fb)" stroke="var(--ke,#2a78d6)"/>
+  <text x="32" y="275" font-size="15" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="start">MTT S5000  ·  本卡</text>
+  <text x="32" y="294" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">主机 → 卡 57 GB/s     卡 → 主机 56 GB/s</text>
+  <text x="395" y="275" font-size="13" font-weight="650" fill="var(--kj,#4a3aa7)" text-anchor="end">MTLink ×14</text>
+  <path d="M173.0 309 L46.57142857142857 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M177.0 309 L50.57142857142857 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="25.41142857142857" y="394" width="46.32" height="37" rx="4" fill="var(--kA,#ece9f7)" stroke="var(--kj,#4a3aa7)"/>
+  <text x="48.57142857142857" y="418" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">A</text>
+  <path d="M186.0 309 L101.71428571428572 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M190.0 309 L105.71428571428572 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="80.55428571428573" y="394" width="46.32" height="37" rx="4" fill="var(--kA,#ece9f7)" stroke="var(--kj,#4a3aa7)"/>
+  <text x="103.71428571428572" y="418" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">B</text>
+  <path d="M199.0 309 L156.85714285714286 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M203.0 309 L160.85714285714286 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="135.69714285714286" y="394" width="46.32" height="37" rx="4" fill="var(--kA,#ece9f7)" stroke="var(--kj,#4a3aa7)"/>
+  <text x="158.85714285714286" y="418" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">C</text>
+  <path d="M212.0 309 L212.0 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M216.0 309 L216.0 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="190.84" y="394" width="46.32" height="37" rx="4" fill="var(--kA,#ece9f7)" stroke="var(--kj,#4a3aa7)"/>
+  <text x="214.0" y="418" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">D</text>
+  <path d="M225.0 309 L267.14285714285717 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M229.0 309 L271.14285714285717 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="245.98285714285717" y="394" width="46.32" height="37" rx="4" fill="var(--kA,#ece9f7)" stroke="var(--kj,#4a3aa7)"/>
+  <text x="269.14285714285717" y="418" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">E</text>
+  <path d="M238.0 309 L322.2857142857143 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M242.0 309 L326.2857142857143 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="301.12571428571425" y="394" width="46.32" height="37" rx="4" fill="var(--kA,#ece9f7)" stroke="var(--kj,#4a3aa7)"/>
+  <text x="324.2857142857143" y="418" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">F</text>
+  <path d="M251.0 309 L377.42857142857144 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M255.0 309 L381.42857142857144 394" fill="none" stroke="var(--kj,#4a3aa7)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="356.2685714285714" y="394" width="46.32" height="37" rx="4" fill="var(--kA,#ece9f7)" stroke="var(--kj,#4a3aa7)"/>
+  <text x="379.42857142857144" y="418" font-size="15" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">G</text>
+  <text x="214.0" y="455" font-size="14" font-weight="650" fill="var(--ka,#1f2933)" text-anchor="middle">七个对端 · 每个对端 2 条链路</text>
+  <path d="M21 476 H407" fill="none" stroke="var(--ko,#c9d0d8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="21" y="505" font-size="14" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">P2P 单向</text>
+  <text x="407" y="505" font-size="17" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="end">35 GB/s</text>
+  <text x="21" y="536" font-size="14" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">P2P 双向</text>
+  <text x="407" y="536" font-size="17" font-weight="700" fill="var(--ka,#1f2933)" text-anchor="end">68 GB/s</text>
+  <text x="21" y="562" font-size="12" font-weight="400" fill="var(--kc,#5d6a7a)" text-anchor="start">全节点八卡全互连，图中仅展开本卡的 14 条链路。</text>
+</g>
+</svg>
