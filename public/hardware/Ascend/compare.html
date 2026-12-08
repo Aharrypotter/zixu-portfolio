@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff"><meta name="description" content="Ascend 910B 与 910C 的芯片结构、Cube 与 Vector 数据路径、存储互连及同口径实测。">
+<title>910B vs 910C · 昇腾型号对比 · 硬件架构 · zixu</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../source.css?v=20261125-2">
+<link rel="stylesheet" href="../hardware.css?v=20261125-12">
+<link rel="stylesheet" href="./compare.css?v=20261208-1">
+<script defer src="../hardware.js?v=20261125-4"></script>
+<script defer src="./compare.js?v=20261208-1"></script></head>
+<body><a class="skip-link" href="#hardware-main">跳至正文</a>
+<header class="portfolio-nav"><a class="portfolio-brand" href="../../index.html">zixu <span>/ SYSTEMS ENGINEER</span></a>
+<nav aria-label="个人网站导航"><a href="../../work/index.html">项目成果</a><a href="../../writing/index.html">技术文章</a><a href="../index.html">硬件架构</a><a href="../../index.html#about">关于</a><a href="../../index.html#contact">联系</a></nav>
+<button type="button" class="theme" id="theme" aria-label="切换为深色主题">LIGHT</button></header>
+<main class="wrap" id="hardware-main">
+<div class="reader-nav">
+  <nav class="crumbs" aria-label="当前位置"><a href="../index.html">硬件架构</a><span><a href="./index.html">华为昇腾</a></span><span aria-current="page">型号对比</span></nav>
+  <nav class="model-switch" aria-label="昇腾型号"><a href="../Ascend-910B/index.html">910B</a><a href="../Ascend-910C/index.html">910C</a><span aria-current="page">型号对比</span></nav>
+</div>
+<article class="hygon-compare ascend-compare" aria-labelledby="ascend-compare-title">
+<header class="hygon-hero">
+  <span class="pkicker">ASCEND NPU / 型号对比</span>
+  <h1 id="ascend-compare-title">910B vs 910C</h1>
+  <p class="plede">两款设备都采用分离的 Cube 和 Vector 核。以 910B4-1 单设备和 910C 单 die 对比，Cube 核由 20 增至 24，Vector 核由 40 增至 48。同跑 4,096³ BF16 矩阵乘，吞吐从 245.2 到 321.2 TFLOPS。</p>
+  <nav class="jump" aria-label="本页目录"><a href="#architecture">硬件结构</a><a href="#memory">存储与互连</a><a href="#performance">精度与实测</a><a href="#evidence">实验与来源</a></nav>
+</header>
+
+<section id="architecture" class="sec hygon-section" aria-labelledby="architecture-title">
+<h2 id="architecture-title">硬件结构</h2>
+<div class="se-pair">
+  <section class="se-card device-core">
+    <div class="se-heading"><h3><a href="../Ascend-910B/index.html#chip">Ascend 910B</a></h3><span>910B4-1 · 单设备</span></div>
+    <div class="core-count cube">
+      <div><strong>20</strong> AIC · Cube</div>
+      <div class="core-cells" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="core-count vector">
+      <div><strong>40</strong> AIV · Vector</div>
+      <div class="core-cells" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+  </section>
+  <section class="se-card device-core">
+    <div class="se-heading"><h3><a href="../Ascend-910C/index.html#m5-chip">Ascend 910C</a></h3><span>单 die · 2 die / 模组</span></div>
+    <div class="core-count cube">
+      <div><strong>24</strong> AIC · Cube</div>
+      <div class="core-cells" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="core-count vector">
+      <div><strong>48</strong> AIV · Vector</div>
+      <div class="core-cells" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+  </section>
+</div>
+<p class="hygon-note">每个小格代表一个核，排列用于计数。两者均为 AIC-C-220（NpuArch 2201），AIC 与 AIV 分开调度，数量比为 1:2。</p>
+
+<h3 id="dataflow-title">操作数如何搬运</h3>
+<figure class="ascend-flow" aria-labelledby="dataflow-title">
+  <div class="flow-lane cube">
+    <h4>Cube <small>矩阵乘加</small></h4>
+    <ol aria-label="Cube 数据流">
+      <li><small>全局内存</small><strong>GM</strong></li>
+      <li><small>MTE2 搬入</small><strong>L1</strong><span>512 KB</span></li>
+      <li><small>MTE1 分发</small><strong>L0A / L0B</strong><span>各 64 KB</span></li>
+      <li><small>Mmad 累加</small><strong>L0C</strong><span>128 KB</span></li>
+      <li><small>FixPipe 写回</small><strong>GM / L1</strong></li>
+    </ol>
+  </div>
+  <div class="flow-lane vector">
+    <h4>Vector <small>向量计算</small></h4>
+    <ol aria-label="Vector 数据流">
+      <li><small>全局内存</small><strong>GM</strong></li>
+      <li><small>MTE2 搬入</small><strong>UB</strong><span>192 KB</span></li>
+      <li><small>Vector 读写</small><strong>UB</strong></li>
+      <li><small>MTE3 写回</small><strong>GM</strong></li>
+    </ol>
+  </div>
+  <figcaption>两款设备均使用显式管理的片上缓冲。跨流水线用 SetFlag / WaitFlag 协调。缓冲容量按每核标注，910B SDK 中的 512 / 64 / 128 / 192 KiB 与图中各缓冲对应。</figcaption>
+</figure>
+</section>
+
+<section id="memory" class="sec hygon-section" aria-labelledby="memory-title">
+<h2 id="memory-title">存储层次与互连</h2>
+<table class="hygon-table" aria-label="每设备的存储与主机链路">
+  <thead><tr><th scope="col">项目</th><th scope="col">910B4-1 · 单设备</th><th scope="col">910C · 单 die</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">共享 L2</th><td>168 MiB<small>SDK 配置为 176,160,768 B，设备查询显示 168 MB</small></td><td>192 MB<small>设备查询单位</small></td></tr>
+    <tr><th scope="row">本地 HBM</th><td>65,536 MB<small>管理工具报告，设备属性报告 62,420 MB</small></td><td>65,536 MiB<small>单 die 容量</small></td></tr>
+    <tr><th scope="row">主机复制</th><td>22.2 / 20.2 GB/s<small>H2D / D2H</small></td><td>57.2 / 41.4 GB/s<small>H2D / D2H</small></td></tr>
+  </tbody>
+</table>
+<p class="hygon-note">主机复制均使用 64 MiB 页锁定内存，分别计量两个方向。</p>
+
+<h3>对端设备怎么连</h3>
+<div class="se-pair">
+  <section class="se-card link-card" aria-labelledby="peer-b-title">
+    <div class="se-heading"><h3 id="peer-b-title">910B4-1</h3></div>
+    <div class="peer-route"><span>NPU</span><span>HCCS 可达</span><span>对端 NPU</span></div>
+    <p>框架复制两个方向均为 <b>20.82 GB/s</b>。HCCS 可达来自拓扑查询，复制实际经过的链路待确认。</p>
+  </section>
+  <section class="se-card link-card" aria-labelledby="peer-c-title">
+    <div class="se-heading"><h3 id="peer-c-title">910C</h3></div>
+    <div class="peer-route"><span>本 die</span><span>SIO</span><span>同模组 die</span></div>
+    <p><b>166.0 / 165.2 GB/s</b>，同模组两个方向的框架复制。</p>
+    <div class="peer-route"><span>本 die</span><span>HCCS 交换机</span><span>跨模组 die</span></div>
+    <p><b>135.1 / 134.8 GB/s</b>，跨模组两个方向的框架复制。</p>
+  </section>
+</div>
+<p class="hygon-note">各方向单独复制 256 MiB。数值对应各自的路径与框架实现。</p>
+</section>
+
+<section id="performance" class="sec hygon-section" aria-labelledby="performance-title">
+<h2 id="performance-title">精度与实测</h2>
+<p>每组沿用两页的成对复测，工作量和计量方式一致。矩阵吞吐对应单个逻辑设备，910C 以单 die 计。</p>
+<div class="bench" data-bench-switcher>
+  <fieldset class="bench-picker" hidden>
+    <legend>选择实测项目</legend>
+    <label><input type="radio" name="ascend-bench" value="matrix" checked><span>BF16 / FP16</span></label>
+    <label><input type="radio" name="ascend-bench" value="fp32"><span>FP32 / HF32</span></label>
+    <label><input type="radio" name="ascend-bench" value="int8"><span>INT8</span></label>
+    <label><input type="radio" name="ascend-bench" value="copy"><span>复制带宽</span></label>
+    <label><input type="radio" name="ascend-bench" value="latency"><span>搬运延迟</span></label>
+  </fieldset>
+<section class="bench-panel" data-bench="matrix" style="--scale:350" aria-labelledby="bench-matrix">
+  <header><h3 id="bench-matrix">BF16 / FP16 矩阵乘</h3><span>公用刻度 0–350 TFLOPS</span></header>
+  <div class="bench-case">
+    <h4>BF16<small>4,096³ · BF16 输入与输出</small></h4>
+    <ul aria-label="BF16实测">
+      <li class="bench-910b"><span>910B</span><span class="bench-track" aria-hidden="true"><span style="--value:245.2"></span></span><strong>245.2 <small>TFLOPS</small></strong></li>
+      <li class="bench-910c"><span>910C</span><span class="bench-track" aria-hidden="true"><span style="--value:321.2"></span></span><strong>321.2 <small>TFLOPS</small></strong></li>
+    </ul>
+  </div>
+  <div class="bench-case">
+    <h4>FP16<small>4,096³ · FP16 输入与输出</small></h4>
+    <ul aria-label="FP16实测">
+      <li class="bench-910b"><span>910B</span><span class="bench-track" aria-hidden="true"><span style="--value:244.2"></span></span><strong>244.2 <small>TFLOPS</small></strong></li>
+      <li class="bench-910c"><span>910C</span><span class="bench-track" aria-hidden="true"><span style="--value:318.1"></span></span><strong>318.1 <small>TFLOPS</small></strong></li>
+    </ul>
+  </div>
+  <p class="hygon-note">单设备运行 torch.mm(out=)，按 2MNK / 时间计算有效吞吐。</p>
+</section>
+<section class="bench-panel" data-bench="fp32" style="--scale:160" aria-labelledby="bench-fp32">
+  <header><h3 id="bench-fp32">FP32 矩阵乘与 HF32 开关</h3><span>公用刻度 0–160 TFLOPS</span></header>
+  <div class="bench-case">
+    <h4>HF32 关闭<small>2,048³ · FP32 输入与输出</small></h4>
+    <ul aria-label="HF32 关闭实测">
+      <li class="bench-910b"><span>910B</span><span class="bench-track" aria-hidden="true"><span style="--value:64.6"></span></span><strong>64.6 <small>TFLOPS</small></strong></li>
+      <li class="bench-910c"><span>910C</span><span class="bench-track" aria-hidden="true"><span style="--value:79.3"></span></span><strong>79.3 <small>TFLOPS</small></strong></li>
+    </ul>
+  </div>
+  <div class="bench-case">
+    <h4>HF32 开启<small>2,048³ · FP32 输入与输出</small></h4>
+    <ul aria-label="HF32 开启实测">
+      <li class="bench-910b"><span>910B</span><span class="bench-track" aria-hidden="true"><span style="--value:94.1"></span></span><strong>94.1 <small>TFLOPS</small></strong></li>
+      <li class="bench-910c"><span>910C</span><span class="bench-track" aria-hidden="true"><span style="--value:150.9"></span></span><strong>150.9 <small>TFLOPS</small></strong></li>
+    </ul>
+  </div>
+  <p class="hygon-note">两组的矩阵尺寸和 I/O 类型相同。切换 HF32 会改变计算精度，数值误差与 CPU 参考的对照见设备页。</p>
+</section>
+<section class="bench-panel" data-bench="int8" style="--scale:700" aria-labelledby="bench-int8">
+  <header><h3 id="bench-int8">INT8 矩阵乘与 B 矩阵布局</h3><span>公用刻度 0–700 TOPS</span></header>
+  <div class="bench-case">
+    <h4>B 行主序<small>4,096³ · INT8 → INT32</small></h4>
+    <ul aria-label="B 行主序实测">
+      <li class="bench-910b"><span>910B</span><span class="bench-track" aria-hidden="true"><span style="--value:415.8"></span></span><strong>415.8 <small>TOPS</small></strong></li>
+      <li class="bench-910c"><span>910C</span><span class="bench-track" aria-hidden="true"><span style="--value:511.9"></span></span><strong>511.9 <small>TOPS</small></strong></li>
+    </ul>
+  </div>
+  <div class="bench-case">
+    <h4>B 列主序视图<small>4,096³ · INT8 → INT32</small></h4>
+    <ul aria-label="B 列主序视图实测">
+      <li class="bench-910b"><span>910B</span><span class="bench-track" aria-hidden="true"><span style="--value:484.8"></span></span><strong>484.8 <small>TOPS</small></strong></li>
+      <li class="bench-910c"><span>910C</span><span class="bench-track" aria-hidden="true"><span style="--value:632.8"></span></span><strong>632.8 <small>TOPS</small></strong></li>
+    </ul>
+  </div>
+  <p class="hygon-note">量化矩阵乘使用 scale=1、无 bias。计时包含算子调用和输出分配，校验抽查三行，沿完整 K 维计算 CPU 参考。</p>
+</section>
+<section class="bench-panel" data-bench="copy" style="--scale:2500" aria-labelledby="bench-copy">
+  <header><h3 id="bench-copy">设备内复制与缓冲复用</h3><span>公用刻度 0–2500 GB/s</span></header>
+  <div class="bench-case">
+    <h4>1 对缓冲<small>128 MiB 源与目标合计</small></h4>
+    <ul aria-label="1 对缓冲实测">
+      <li class="bench-910b"><span>910B</span><span class="bench-track" aria-hidden="true"><span style="--value:869.0"></span></span><strong>869.0 <small>GB/s</small></strong></li>
+      <li class="bench-910c"><span>910C</span><span class="bench-track" aria-hidden="true"><span style="--value:2478.8"></span></span><strong>2478.8 <small>GB/s</small></strong></li>
+    </ul>
+  </div>
+  <div class="bench-case">
+    <h4>2 对缓冲<small>256 MiB 源与目标合计</small></h4>
+    <ul aria-label="2 对缓冲实测">
+      <li class="bench-910b"><span>910B</span><span class="bench-track" aria-hidden="true"><span style="--value:603.3"></span></span><strong>603.3 <small>GB/s</small></strong></li>
+      <li class="bench-910c"><span>910C</span><span class="bench-track" aria-hidden="true"><span style="--value:625.4"></span></span><strong>625.4 <small>GB/s</small></strong></li>
+    </ul>
+  </div>
+  <div class="bench-case">
+    <h4>4 对缓冲<small>512 MiB 源与目标合计</small></h4>
+    <ul aria-label="4 对缓冲实测">
+      <li class="bench-910b"><span>910B</span><span class="bench-track" aria-hidden="true"><span style="--value:595.4"></span></span><strong>595.4 <small>GB/s</small></strong></li>
+      <li class="bench-910c"><span>910C</span><span class="bench-track" aria-hidden="true"><span style="--value:615.4"></span></span><strong>615.4 <small>GB/s</small></strong></li>
+    </ul>
+  </div>
+  <p class="hygon-note">每次复制 64 MiB，按单份有效载荷计带宽。重复使用同一对缓冲时，910C 的结果明显高于轮换多对缓冲时。另一次同口径 256 MiB 单张量复制，910B 为 614.5 GB/s，910C 为 633.0 GB/s。</p>
+</section>
+<section class="bench-panel" data-bench="latency" style="--scale:220" aria-labelledby="bench-latency">
+  <header><h3 id="bench-latency">GM → UB 的 MTE2 依赖搬运</h3><span>公用刻度 0–220 ns</span></header>
+  <div class="bench-case">
+    <h4>1 MiB<small>地址跨度</small></h4>
+    <ul aria-label="1 MiB实测">
+      <li class="bench-910b"><span>910B</span><span class="bench-track" aria-hidden="true"><span style="--value:139.0"></span></span><strong>139.0 <small>ns</small></strong></li>
+      <li class="bench-910c"><span>910C</span><span class="bench-track" aria-hidden="true"><span style="--value:139.8"></span></span><strong>139.8 <small>ns</small></strong></li>
+    </ul>
+  </div>
+  <div class="bench-case">
+    <h4>16 MiB<small>地址跨度</small></h4>
+    <ul aria-label="16 MiB实测">
+      <li class="bench-910b"><span>910B</span><span class="bench-track" aria-hidden="true"><span style="--value:141.3"></span></span><strong>141.3 <small>ns</small></strong></li>
+      <li class="bench-910c"><span>910C</span><span class="bench-track" aria-hidden="true"><span style="--value:139.7"></span></span><strong>139.7 <small>ns</small></strong></li>
+    </ul>
+  </div>
+  <div class="bench-case">
+    <h4>64 MiB<small>地址跨度</small></h4>
+    <ul aria-label="64 MiB实测">
+      <li class="bench-910b"><span>910B</span><span class="bench-track" aria-hidden="true"><span style="--value:151.5"></span></span><strong>151.5 <small>ns</small></strong></li>
+      <li class="bench-910c"><span>910C</span><span class="bench-track" aria-hidden="true"><span style="--value:146.4"></span></span><strong>146.4 <small>ns</small></strong></li>
+    </ul>
+  </div>
+  <div class="bench-case">
+    <h4>256 MiB<small>地址跨度</small></h4>
+    <ul aria-label="256 MiB实测">
+      <li class="bench-910b"><span>910B</span><span class="bench-track" aria-hidden="true"><span style="--value:193.7"></span></span><strong>193.7 <small>ns</small></strong></li>
+      <li class="bench-910c"><span>910C</span><span class="bench-track" aria-hidden="true"><span style="--value:187.1"></span></span><strong>187.1 <small>ns</small></strong></li>
+    </ul>
+  </div>
+  <div class="bench-case">
+    <h4>512 MiB<small>地址跨度</small></h4>
+    <ul aria-label="512 MiB实测">
+      <li class="bench-910b"><span>910B</span><span class="bench-track" aria-hidden="true"><span style="--value:200.4"></span></span><strong>200.4 <small>ns</small></strong></li>
+      <li class="bench-910c"><span>910C</span><span class="bench-track" aria-hidden="true"><span style="--value:192.4"></span></span><strong>192.4 <small>ns</small></strong></li>
+    </ul>
+  </div>
+  <p class="hygon-note">每次搬运 32 B，步距 4 KiB。数值为每步净耗时中位数，包含同步和地址依赖。</p>
+</section>
+</div>
+
+<details class="ascend-disclosure">
+  <summary>其他复测与既有实测</summary>
+  <div class="disclosure-body">
+    <table class="hygon-table" aria-label="其他成对复测">
+      <thead><tr><th scope="col">复测项目</th><th scope="col">910B4-1</th><th scope="col">910C</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">FP32 AXPY</th><td>0.191 TFLOPS</td><td>0.508 TFLOPS</td></tr>
+        <tr><th scope="row">单 AIC Mmad</th><td>6.67 TFLOPS</td><td>7.25 TFLOPS</td></tr>
+      </tbody>
+    </table>
+    <p class="hygon-note">AXPY 使用三个 64 MiB 张量。Mmad 为 16×16×16，FP16 输入、FP32 累加，计入循环、同步与 L0C 复用开销。</p>
+    <table class="hygon-table" aria-label="各自的既有实测">
+      <thead><tr><th scope="col">既有实测</th><th scope="col">910B4-1</th><th scope="col">910C</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">BF16</th><td>245.9 TFLOPS<small>PyTorch GEMM，4,096³，BF16 输出</small></td><td>353 TFLOPS<small>Cube 实测，另有 8,192³ 库 GEMM 291 TFLOPS</small></td></tr>
+        <tr><th scope="row">FP16</th><td>245.5 TFLOPS<small>PyTorch GEMM，4,096³，FP16 输出</small></td><td>353 TFLOPS<small>Cube 实测，另有 8,192³ 库 GEMM 300 TFLOPS</small></td></tr>
+        <tr><th scope="row">FP32</th><td>66.1 TFLOPS<small>框架默认模式，4,096³ GEMM，小整数输入</small></td><td>88.4 TFLOPS<small>Cube 实测，另有 8,192³ 库 GEMM 87.7 TFLOPS</small></td></tr>
+        <tr><th scope="row">INT8</th><td>391.9 TOPS<small>4,096³ 量化算子，INT32 输出，scale=1</small></td><td>705 TOPS<small>Cube 实测，量化算子吞吐随布局变化</small></td></tr>
+        <tr><th scope="row">设备内复制</th><td>610.8 GB/s<small>256 MiB，PyTorch copy_，单份有效载荷</small></td><td>1.28 TB/s<small>Triton copy，持续测试 1.23 TB/s</small></td></tr>
+      </tbody>
+    </table>
+    <p class="hygon-note">既有实测按各自的算子、矩阵尺寸、指令或复制口径列出。横向比较使用上方的成对复测。</p>
+  </div>
+</details>
+</section>
+
+<section id="evidence" class="sec hygon-section" aria-labelledby="evidence-title">
+<h2 id="evidence-title">实验与来源</h2>
+<dl class="hygon-open">
+  <div><dt>计算结构与数据流</dt><dd>核数和存储容量来自各设备的属性查询和平台配置。Cube 与 Vector 的搬运路径参考 CANN 硬件文档，并结合设备页的算子 profile。<br><a href="../Ascend-910B/index.html#core">910B 计算路径</a> · <a href="../Ascend-910C/index.html#m5-core">910C 计算路径</a></dd></div>
+  <div><dt>测量方法与数值校验</dt><dd>矩阵复测以设备计时给出吞吐，CPU 参考抽查完整 K 维。复制复测按单份有效载荷计量，校验覆盖全量数据。<br><a href="../Ascend-910B/index.html#method">910B 实验方法</a> · <a href="../Ascend-910C/index.html#m5-retest">910C 实测对照</a></dd></div>
+</dl>
+</section>
+</article>
+</main>
+<footer class="hardware-footer wrap"><span>© 2026 ZIXU WANG / HARDWARE REFERENCE</span><a href="#hardware-main">回到正文 ↑</a></footer>
+</body></html>

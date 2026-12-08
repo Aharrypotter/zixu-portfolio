@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig-svg" viewBox="0 0 1100 628" role="img" aria-labelledby="ascend-910c-memory-title ascend-910c-memory-desc" font-family="Inter, Microsoft YaHei, Noto Sans SC, sans-serif">
+  <title id="ascend-910c-memory-title">Ascend 910C 单 die 存储层级与访问实测</title>
+  <desc id="ascend-910c-memory-desc">左侧区分 AIC、AIV 显式管理的缓冲和共享 L2、HBM。右侧分别展示标量访问、依赖搬运和设备复制。底部列出 SIO、HCCS_SW 与主机传输观测。</desc>
+  <defs><marker id="ascend-910c-memory-line-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kn,#9aa5b1)"/></marker><marker id="ascend-910c-memory-line-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kn,#9aa5b1)"/></marker><marker id="ascend-910c-memory-blue-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--ke,#2469bd)"/></marker><marker id="ascend-910c-memory-blue-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--ke,#2469bd)"/></marker><marker id="ascend-910c-memory-cube-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kg,#996513)"/></marker><marker id="ascend-910c-memory-cube-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kg,#996513)"/></marker><marker id="ascend-910c-memory-vector-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kd,#147554)"/></marker><marker id="ascend-910c-memory-vector-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kd,#147554)"/></marker><marker id="ascend-910c-memory-fabric-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kf,#b34f29)"/></marker><marker id="ascend-910c-memory-fabric-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kf,#b34f29)"/></marker><marker id="ascend-910c-memory-dram-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kj,#594aa2)"/></marker><marker id="ascend-910c-memory-dram-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kj,#594aa2)"/></marker></defs>
+  <rect width="1100" height="628" fill="var(--kE,#fff)"/>
+  <rect x="23" y="18" width="550" height="458" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--kn,#9aa5b1)"/>
+  <text x="39" y="45" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">单 die 存储结构</text>
+  <g data-paths="buffers">
+  <rect x="41" y="64" width="282" height="155" rx="8" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="57" y="91" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">AIC ×24 · 显式管理</text>
+  <rect x="56" y="104" width="252" height="37" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="182.0" y="127.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">L1 Buffer · 512 KiB</text>
+  <rect x="56" y="154" width="78" height="52" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="95.0" y="174" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">L0A</text>
+  <text x="95.0" y="192" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">64 KiB</text>
+  <rect x="143" y="154" width="78" height="52" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="182.0" y="174" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">L0B</text>
+  <text x="182.0" y="192" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">64 KiB</text>
+  <rect x="230" y="154" width="78" height="52" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="269.0" y="174" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">L0C</text>
+  <text x="269.0" y="192" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">128 KiB</text>
+  <path d="M182 220 V269" fill="none" stroke="var(--ke,#2469bd)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-memory-blue-end)" marker-start="url(#ascend-910c-memory-blue-start)"/>
+  </g>
+  <g data-paths="buffers mte">
+  <rect x="337" y="64" width="217" height="155" rx="8" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="353" y="91" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">AIV ×48 · 显式管理</text>
+  <rect x="352" y="104" width="187" height="53" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="445.5" y="124" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">UB · 192 KiB / AIV</text>
+  <text x="445.5" y="142" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">依赖读约 13 ns</text>
+  <text x="354" y="189" font-size="13" font-weight="600" text-anchor="start" fill="var(--ka,#202124)">MTE2 搬入 · MTE3 写回</text>
+  <path d="M445 220 V269" fill="none" stroke="var(--ke,#2469bd)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-memory-blue-end)" marker-start="url(#ascend-910c-memory-blue-start)"/>
+  </g>
+  <g data-paths="buffers scalar mte hbm fabric">
+  <rect x="41" y="270" width="513" height="68" rx="8" fill="var(--ku,#e3ecf8)" stroke="var(--ke,#2469bd)"/>
+  <text x="57" y="297" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">共享 L2 · 192 MB</text>
+  <text x="58" y="319" font-size="13" font-weight="600" text-anchor="start" fill="var(--ka,#202124)">标量依赖读 86–91 ns · MTE2 只读 5.33 TB/s</text>
+  </g>
+  <g data-paths="scalar mte hbm fabric">
+  <path d="M298 338 V377" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-memory-dram-end)" marker-start="url(#ascend-910c-memory-dram-start)"/>
+  <rect x="41" y="378" width="513" height="78" rx="8" fill="var(--kA,#ece9f7)" stroke="var(--kj,#594aa2)"/>
+  <text x="57" y="405" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">本地 HBM · 65,536 MiB</text>
+  <text x="58" y="431" font-size="13" font-weight="600" text-anchor="start" fill="var(--ka,#202124)">只读 1.56 TB/s · copy 1.28 TB/s · 持续 2 秒 1.23 TB/s</text>
+  </g>
+  <g data-paths="scalar">
+  <rect x="592" y="18" width="485" height="192" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--kn,#9aa5b1)"/>
+  <text x="608" y="45" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">标量 pointer chasing · 128 B 随机环</text>
+  <text x="610" y="74" font-size="13" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">≤16 KB</text>
+  <text x="1057" y="74" font-size="13" font-weight="400" text-anchor="end" fill="var(--ka,#202124)">2.8 ns · 标量数据缓存</text>
+  <text x="610" y="117" font-size="13" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">64 KB–128 MB</text>
+  <text x="1057" y="117" font-size="13" font-weight="400" text-anchor="end" fill="var(--ka,#202124)">86–91 ns · L2</text>
+  <text x="610" y="160" font-size="13" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">384–512 MB</text>
+  <text x="1057" y="160" font-size="13" font-weight="400" text-anchor="end" fill="var(--ka,#202124)">155–165 ns · HBM</text>
+  <path d="M610 88 H1057" fill="none" stroke="var(--ko,#d5d9df)" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M610 88 H616.2" fill="none" stroke="var(--ke,#2469bd)" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M616.2 88 H616.2" fill="none" stroke="var(--ke,#2469bd)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M610 131 H1057" fill="none" stroke="var(--ko,#d5d9df)" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M610 131 H799.2" fill="none" stroke="var(--ke,#2469bd)" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M799.2 131 H810.2" fill="none" stroke="var(--ke,#2469bd)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M610 174 H1057" fill="none" stroke="var(--ko,#d5d9df)" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M610 174 H951.0" fill="none" stroke="var(--ke,#2469bd)" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M951.0 174 H973.0" fill="none" stroke="var(--ke,#2469bd)" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+  <g data-paths="mte">
+  <rect x="592" y="224" width="485" height="145" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--kn,#9aa5b1)"/>
+  <text x="608" y="251" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">GM → UB · 依赖搬运</text>
+  <text x="610" y="277" font-size="13" font-weight="600" text-anchor="start" fill="var(--ka,#202124)">原测块大小 32 B / 512 B / 8 KB / 64 KB</text>
+  <text x="610" y="299" font-size="13" font-weight="400" text-anchor="start" fill="var(--ka,#202124)">对应 128 / 259 / 354 / 456 ns</text>
+  <text x="610" y="329" font-size="13" font-weight="600" text-anchor="start" fill="var(--ka,#202124)">复测 32 B · 1–512 MiB 地址跨度：139.7–192.4 ns</text>
+  <text x="610" y="351" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">各档中位数 · 包含地址依赖与同步开销</text>
+  </g>
+  <g data-paths="hbm">
+  <rect x="592" y="383" width="485" height="93" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--kn,#9aa5b1)"/>
+  <text x="608" y="410" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">HBM 流量 · 256 MiB 设备内复制</text>
+  <text x="610" y="435" font-size="13" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">复测 630.5 GB/s 有效载荷 · 合计读写约 1.26 TB/s</text>
+  <text x="610" y="457" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">两种带宽按不同的字节计数口径表示</text>
+  </g>
+  <g data-paths="fabric">
+  <path d="M187 513 V476" fill="none" stroke="var(--kf,#b34f29)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-memory-fabric-end)"/>
+  <path d="M409 476 V513" fill="none" stroke="var(--kf,#b34f29)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-memory-fabric-end)"/>
+  <rect x="23" y="514" width="550" height="95" rx="8" fill="var(--ky,#fdeee6)" stroke="var(--kf,#b34f29)"/>
+  <text x="39" y="541" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">片外可达 · SIO / HCCS_SW</text>
+  <text x="41" y="567" font-size="13" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">同模组 178 GB/s · 跨模组 137 GB/s（原测单向）</text>
+  <text x="41" y="591" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">双向复测的带宽与口径见实测摘要</text>
+  <rect x="592" y="514" width="485" height="95" rx="8" fill="var(--kx,#f1f2f4)" stroke="var(--kn,#9aa5b1)"/>
+  <text x="608" y="541" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">主机路径 · pinned 内存</text>
+  <text x="610" y="567" font-size="13" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">原测 H2D 59 GB/s · D2H 42 GB/s</text>
+  <text x="610" y="591" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">复测 64 MiB：H2D 59.1 GB/s · D2H 41.4 GB/s</text>
+  </g>
+</svg>

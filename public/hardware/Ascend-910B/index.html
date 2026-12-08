@@ -1,0 +1,815 @@
+<!doctype html><html lang="zh-CN" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><meta name="description" content="Ascend 910B4-1 本地设备探针、架构与 profile。"><title>Ascend 910B · 硬件架构 · zixu</title><link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../source.css?v=20261125-2"><link rel="stylesheet" href="../hardware.css?v=20261125-12"><script defer src="../hardware.js?v=20261125-4"></script><style>.b910-table-wrap{overflow-x:auto;border:1px solid var(--line)}.b910-table{width:100%;border-collapse:collapse;min-width:690px}.b910-table th,.b910-table td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top}.b910-table th{background:var(--card2);font-size:.88rem}.b910-table tr:last-child td{border-bottom:0}.b910-table small{display:block;color:var(--fg2)}.b910-note{color:var(--fg2);font-size:.9rem}.b910-note a,.b910-link{color:var(--accent);text-decoration:underline}.b910-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.b910-card{padding:20px;border:1px solid var(--line);background:var(--card)}.b910-card h4{margin:0 0 8px}.b910-card p{margin:0;color:var(--fg2)}@media(max-width:700px){.b910-panels{grid-template-columns:1fr}}</style><link rel="stylesheet" href="../ascend-diagrams.css?v=2">
+<script defer src="../ascend-diagrams.js?v=2"></script>
+<link rel="stylesheet" href="./ascend-reader.css?v=1">
+<script defer src="./ascend-reader.js?v=1"></script>
+</head><body><a class="skip-link" href="#hardware-main">跳至正文</a><header class="portfolio-nav"><a class="portfolio-brand" href="../../index.html">zixu <span>/ SYSTEMS ENGINEER</span></a><nav aria-label="个人网站导航"><a href="../../work/index.html">项目成果</a><a href="../../writing/index.html">技术文章</a><a href="../index.html">硬件架构</a><a href="../../index.html#about">关于</a><a href="../../index.html#contact">联系</a></nav><button type="button" class="theme" id="theme" aria-label="切换为深色主题">LIGHT</button></header><main class="wrap ascend-page" id="hardware-main"><div class="reader-nav"><nav class="crumbs" aria-label="当前位置"><a href="../index.html">硬件架构</a><span><a href="../Ascend/index.html">华为昇腾</a></span><span aria-current="page">Ascend 910B</span></nav><div class="reader-actions"><nav class="model-switch" aria-label="昇腾型号"><span aria-current="page">910B</span><a href="../Ascend-910C/index.html">910C</a><a href="../Ascend/compare.html">型号对比</a></nav><details class="device-switch"><summary>切换设备</summary><nav aria-label="选择设备"><span aria-current="page">Ascend 910B</span><a href="../Ascend-910C/index.html">Ascend 910C</a><a href="../H20-3e/index.html">H20-3e</a><a href="../Hygon-BW1000/index.html">Hygon BW1000</a><a href="../Hygon-BW1101/index.html">Hygon BW1101</a><a href="../MetaX-C550/index.html">MetaX C550</a><a href="../MTT-S5000/index.html">MTT S5000</a><a href="../PPU-ZW810E/index.html">PPU-ZW810E</a></nav></details><a class="compare-link" href="../compare/index.html">七卡横向对比</a></div></div><section class="panel" aria-labelledby="device-title" data-c="ascend"><div class="phead"><span class="pkicker">华为昇腾 · Ascend 910B4-1</span><h1 id="device-title">Ascend 910B</h1><p class="plede">以 910B4-1 单卡为单位，查看 AIC/AIV、矩阵运算、显存和互连的实测表现。</p></div><div class="legend"><span class="legend-l">数据标注</span><span class="tag t-m">实测</span><span class="tag t-q">查询</span><span class="tag t-a">架构</span><span class="tag t-s">SDK</span></div><div class="stats">
+<div class="stat"><span class="stat-k">计算单元</span><span class="stat-n"><span class="stat-v">20 + 40</span><span class="stat-u">AIC + AIV</span></span></div>
+<div class="stat"><span class="stat-k">BF16 矩阵</span><span class="stat-n"><span class="stat-v">245.2</span><span class="stat-u">TFLOPS</span></span></div>
+<div class="stat"><span class="stat-k">INT8 矩阵</span><span class="stat-n"><span class="stat-v">415.8</span><span class="stat-u">TOPS</span></span></div>
+<div class="stat"><span class="stat-k">FP32 向量</span><span class="stat-n"><span class="stat-v">0.191</span><span class="stat-u">TFLOPS</span></span></div>
+<div class="stat"><span class="stat-k">copy 带宽</span><span class="stat-n"><span class="stat-v">1.229</span><span class="stat-u">TB/s · D2D</span></span></div>
+<div class="stat"><span class="stat-k">显存</span><span class="stat-n"><span class="stat-v">65,536</span><span class="stat-u">MB · HBM</span></span></div>
+<div class="stat"><span class="stat-k">末级缓存</span><span class="stat-n"><span class="stat-v">168</span><span class="stat-u">MiB</span></span></div>
+<div class="stat"><span class="stat-k">功耗</span><span class="stat-n"><span class="stat-v">—</span><span class="stat-u">W</span></span></div>
+</div>
+<nav class="jump" aria-label="本页目录"><a href="#chip">芯片结构</a><a href="#core">AI Core 内部</a><a href="#limits">资源上限</a><a href="#memory">存储层次</a><a href="#compute">算力</a><a href="#method">完整参数</a></nav>
+<section class="sec" id="chip"><h3 class="sub-h">芯片结构</h3>
+<figure class="fig" data-fit="1" data-path-explorer aria-labelledby="b910-chip-cap">
+  <figcaption class="fig-cap" id="b910-chip-cap">
+    <span class="fig-cap-t">整卡逻辑结构与片外连接</span>
+    <details class="ascend-figure-notes">
+      <summary>图注与来源</summary>
+      <span class="fig-cap-n">20 AIC + 40 AIV 为设备查询值。方格展示 1:2 的逻辑组成，顺序和位置仅为图示。</span>
+      <span class="fig-cap-n ascend-diagram-sources"><a href="https://arxiv.org/html/2505.15112#S3.SS1">910B 论文图 3.1</a> · <a href="https://www.hiascend.com/doc_center/source/zh/HDK/2610/A2/A2npu/npusmi_0072.html">昇腾拓扑字段说明</a> · <a href="#core">展开 AIC / AIV 流水</a></span>
+    </details>
+  </figcaption>
+  <fieldset class="ascend-path-picker" data-path-picker hidden>
+    <legend>查看路径</legend>
+    <div class="b910-path-options">
+    <label><input type="radio" name="b910-chip-path" value="overview" checked><span>总览</span></label>
+    <label><input type="radio" name="b910-chip-path" value="compute"><span>计算阵列</span></label>
+    <label><input type="radio" name="b910-chip-path" value="memory"><span>L2 与 HBM</span></label>
+    <label><input type="radio" name="b910-chip-path" value="host" data-pan="0.7"><span>主机传输</span></label>
+    <label><input type="radio" name="b910-chip-path" value="peer" data-pan="0.7"><span>HCCS 可达</span></label>
+    </div>
+  </fieldset>
+  <div class="ascend-path-detail" aria-live="polite" aria-atomic="true">
+    <div data-path-detail="overview"><strong>单卡 20 AIC、40 AIV，共享 L2 与本卡 HBM。</strong><p>沿图右侧可查看主机复制和节点内 HCCS 可达关系。</p></div>
+    <div data-path-detail="compute" hidden><strong>AIC 和 AIV 独立调度，设备查询给出 20:40 的核数。</strong><p>每格按 1 AIC + 2 AIV 表示资源配比。FFTS+ 对应 SDK 的任务调度配置。</p></div>
+    <div data-path-detail="memory" hidden><strong>L2 的平台配置为 176,160,768 B，即 168 MiB。</strong><p>HBM 管理工具报告 65,536 MB。</p></div>
+    <div data-path-detail="host" hidden><strong>主机路径采用 64 MiB pinned 内存进行复制测量。</strong><p>单独计量两个方向，结果与工作集和复制方式绑定。</p></div>
+    <div data-path-detail="peer" hidden><strong>八卡拓扑查询中，每张卡经 HCCS 可达其他七张卡。</strong><p>查询报告 7 条链路条目，每条 4 lane。框架复制的实际物理路径仍待核对。</p></div>
+  </div>
+  <p class="ascend-path-hint">左右滚动查看完整路径。</p>
+  <div class="fig-plate" id="b910-chip-art" style="--fw:1100" tabindex="0" role="region"
+       aria-label="整卡逻辑结构与片外连接，原尺寸模式下可横向滚动">
+    <svg xmlns="http://www.w3.org/2000/svg" class="fig-svg" viewBox="0 0 1100 625" role="img" aria-labelledby="b910-chip-title b910-chip-desc" font-family="Inter, Microsoft YaHei, Noto Sans SC, sans-serif">
+  <title id="b910-chip-title">Ascend 910B4-1 整卡逻辑结构</title>
+  <desc id="b910-chip-desc">单设备共 20 个 Cube 核和 40 个 Vector 核，图以 20 个一比二逻辑组合呈现。整卡视图包含共享 L2、HBM、主机传输和八卡 HCCS 可达关系。</desc>
+  <defs><marker id="b910-chip-line-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kn,#9aa5b1)"/></marker><marker id="b910-chip-line-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kn,#9aa5b1)"/></marker><marker id="b910-chip-blue-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--ke,#2469bd)"/></marker><marker id="b910-chip-blue-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--ke,#2469bd)"/></marker><marker id="b910-chip-cube-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kg,#996513)"/></marker><marker id="b910-chip-cube-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kg,#996513)"/></marker><marker id="b910-chip-vector-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kd,#147554)"/></marker><marker id="b910-chip-vector-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kd,#147554)"/></marker><marker id="b910-chip-fabric-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kf,#b34f29)"/></marker><marker id="b910-chip-fabric-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kf,#b34f29)"/></marker><marker id="b910-chip-dram-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kj,#594aa2)"/></marker><marker id="b910-chip-dram-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kj,#594aa2)"/></marker></defs>
+  <rect width="1100" height="625" fill="var(--kE,#fff)"/>
+  <rect x="23" y="18" width="728" height="584" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--kn,#9aa5b1)"/>
+  <text x="39" y="45" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">Ascend 910B4-1 · 单设备</text>
+  <text x="735" y="45" font-size="13" font-weight="600" text-anchor="end" fill="var(--kc,#59616d)">AIC-C-220 / NpuArch 2201</text>
+  <g data-paths="compute">
+  <rect x="43" y="66" width="188" height="49" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--kn,#9aa5b1)"/>
+  <text x="137.0" y="86" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AI CPU ×6</text>
+  <text x="137.0" y="104" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">平台配置</text>
+  <rect x="245" y="66" width="229" height="49" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--kn,#9aa5b1)"/>
+  <text x="359.5" y="86" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">任务调度</text>
+  <text x="359.5" y="104" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">FFTS+（SDK 配置）</text>
+  </g>
+  <g data-paths="host peer">
+  <rect x="488" y="66" width="243" height="49" rx="4" fill="var(--ky,#fdeee6)" stroke="var(--kf,#b34f29)"/>
+  <text x="609.5" y="86" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">主机与卡间接口</text>
+  <text x="609.5" y="104" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">主机传输 / HCCS 可达</text>
+  </g>
+  <g data-paths="compute">
+  <path d="M359 115 V135" fill="none" stroke="var(--kn,#9aa5b1)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#b910-chip-line-end)" stroke-dasharray="5 4"/>
+  <text x="45" y="156" font-size="16" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">20 组计算资源</text>
+  <text x="731" y="156" font-size="13" font-weight="550" text-anchor="end" fill="var(--kc,#59616d)">每组 1 Cube（AIC）+ 2 Vector（AIV）</text>
+  <rect x="43" y="173" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="48" y="178" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="109.0" y="195.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="48" y="208" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="77.0" y="225.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="112" y="208" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="141.0" y="225.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="182" y="173" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="187" y="178" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="248.0" y="195.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="187" y="208" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="216.0" y="225.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="251" y="208" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="280.0" y="225.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="321" y="173" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="326" y="178" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="387.0" y="195.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="326" y="208" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="355.0" y="225.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="390" y="208" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="419.0" y="225.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="460" y="173" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="465" y="178" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="526.0" y="195.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="465" y="208" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="494.0" y="225.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="529" y="208" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="558.0" y="225.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="599" y="173" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="604" y="178" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="665.0" y="195.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="604" y="208" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="633.0" y="225.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="668" y="208" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="697.0" y="225.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="43" y="248" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="48" y="253" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="109.0" y="270.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="48" y="283" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="77.0" y="300.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="112" y="283" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="141.0" y="300.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="182" y="248" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="187" y="253" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="248.0" y="270.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="187" y="283" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="216.0" y="300.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="251" y="283" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="280.0" y="300.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="321" y="248" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="326" y="253" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="387.0" y="270.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="326" y="283" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="355.0" y="300.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="390" y="283" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="419.0" y="300.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="460" y="248" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="465" y="253" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="526.0" y="270.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="465" y="283" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="494.0" y="300.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="529" y="283" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="558.0" y="300.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="599" y="248" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="604" y="253" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="665.0" y="270.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="604" y="283" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="633.0" y="300.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="668" y="283" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="697.0" y="300.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="43" y="323" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="48" y="328" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="109.0" y="345.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="48" y="358" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="77.0" y="375.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="112" y="358" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="141.0" y="375.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="182" y="323" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="187" y="328" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="248.0" y="345.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="187" y="358" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="216.0" y="375.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="251" y="358" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="280.0" y="375.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="321" y="323" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="326" y="328" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="387.0" y="345.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="326" y="358" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="355.0" y="375.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="390" y="358" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="419.0" y="375.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="460" y="323" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="465" y="328" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="526.0" y="345.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="465" y="358" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="494.0" y="375.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="529" y="358" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="558.0" y="375.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="599" y="323" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="604" y="328" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="665.0" y="345.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="604" y="358" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="633.0" y="375.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="668" y="358" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="697.0" y="375.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="43" y="398" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="48" y="403" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="109.0" y="420.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="48" y="433" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="77.0" y="450.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="112" y="433" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="141.0" y="450.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="182" y="398" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="187" y="403" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="248.0" y="420.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="187" y="433" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="216.0" y="450.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="251" y="433" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="280.0" y="450.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="321" y="398" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="326" y="403" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="387.0" y="420.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="326" y="433" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="355.0" y="450.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="390" y="433" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="419.0" y="450.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="460" y="398" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="465" y="403" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="526.0" y="420.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="465" y="433" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="494.0" y="450.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="529" y="433" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="558.0" y="450.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="599" y="398" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="604" y="403" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="665.0" y="420.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="604" y="433" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="633.0" y="450.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="668" y="433" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="697.0" y="450.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <text x="45" y="487" font-size="13" font-weight="550" text-anchor="start" fill="var(--kc,#59616d)">20 AIC + 40 AIV · 设备查询</text>
+  <text x="731" y="487" font-size="12" font-weight="400" text-anchor="end" fill="var(--kc,#59616d)">示意排列，不标物理位置或核编号</text>
+  </g>
+  <g data-paths="memory">
+  <rect x="43" y="514" width="688" height="63" rx="4" fill="var(--ku,#e3ecf8)" stroke="var(--ke,#2469bd)"/>
+  <text x="387.0" y="534" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">共享 L2 Cache · 168 MiB</text>
+  <text x="387.0" y="552" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">配置值 176,160,768 B</text>
+  </g>
+  <g data-paths="compute memory">
+  <path d="M387 495 V513" fill="none" stroke="var(--ke,#2469bd)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#b910-chip-blue-end)" marker-start="url(#b910-chip-blue-start)"/>
+  </g>
+  <g data-paths="host">
+  <path d="M731 91 H780 V85 H798" fill="none" stroke="var(--kf,#b34f29)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#b910-chip-fabric-end)" marker-start="url(#b910-chip-fabric-start)"/>
+  </g>
+  <g data-paths="peer">
+  <path d="M731 104 H765 V268 H798" fill="none" stroke="var(--kf,#b34f29)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#b910-chip-fabric-end)" marker-start="url(#b910-chip-fabric-start)"/>
+  </g>
+  <g data-paths="memory">
+  <path d="M731 545 H798" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#b910-chip-dram-end)" marker-start="url(#b910-chip-dram-start)"/>
+  </g>
+  <g data-paths="host">
+  <rect x="798" y="23" width="278" height="120" rx="8" fill="var(--kx,#f1f2f4)" stroke="var(--kn,#9aa5b1)"/>
+  <text x="814" y="50" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">主机 CPU / 内存</text>
+  <text x="814" y="80" font-size="14" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">主机 → NPU  21.5 GB/s</text>
+  <text x="814" y="104" font-size="14" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">NPU → 主机  19.2 GB/s</text>
+  <text x="814" y="126" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">实测 · 64 MiB pinned 内存</text>
+  </g>
+  <g data-paths="peer">
+  <rect x="798" y="179" width="278" height="223" rx="8" fill="var(--ky,#fdeee6)" stroke="var(--kf,#b34f29)"/>
+  <text x="814" y="206" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">八卡节点 · HCCS</text>
+  <text x="814" y="230" font-size="13" font-weight="400" text-anchor="start" fill="var(--ka,#202124)">本卡与其他 7 张卡经 HCCS 可达</text>
+  <text x="814" y="253" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">查询 · 7 条链路条目 / 每条 4 lane</text>
+  <rect x="814" y="266" width="55" height="24" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="841.5" y="283.0" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">NPU</text>
+  <rect x="875" y="266" width="55" height="24" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="902.5" y="283.0" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">NPU</text>
+  <rect x="936" y="266" width="55" height="24" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="963.5" y="283.0" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">NPU</text>
+  <rect x="997" y="266" width="55" height="24" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="1024.5" y="283.0" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">NPU</text>
+  <rect x="814" y="297" width="55" height="24" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="841.5" y="314.0" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">NPU</text>
+  <rect x="875" y="297" width="55" height="24" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="902.5" y="314.0" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">NPU</text>
+  <rect x="936" y="297" width="55" height="24" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="963.5" y="314.0" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">NPU</text>
+  <rect x="997" y="297" width="55" height="24" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="1024.5" y="314.0" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">NPU</text>
+  <text x="814" y="353" font-size="12" font-weight="600" text-anchor="start" fill="var(--ka,#202124)">实测 · 跨卡框架复制 20.82 GB/s</text>
+  <text x="814" y="377" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">拓扑来自查询，复制的实际链路待确认</text>
+  </g>
+  <g data-paths="memory">
+  <rect x="798" y="465" width="278" height="137" rx="8" fill="var(--kA,#ece9f7)" stroke="var(--kj,#594aa2)"/>
+  <text x="814" y="492" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">本卡 HBM</text>
+  <text x="814" y="527" font-size="24" font-weight="700" text-anchor="start" fill="var(--ka,#202124)">65,536 MB</text>
+  <text x="814" y="551" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">管理工具报告容量</text>
+  </g>
+</svg>
+  </div>
+  <div class="fig-foot" style="gap:14px">
+    <a class="ascend-diagram-download" href="./chip-architecture.svg" download>下载 SVG</a>
+    <button class="fig-btn" type="button" aria-controls="b910-chip-art" aria-pressed="false">1:1</button>
+  </div>
+</figure>
+<details class="ascend-evidence"><summary><span>芯片分组与拓扑口径</span><small>设备查询与架构参考</small></summary>
+<div class="ascend-evidence-content">
+<p class="note">单卡与跨卡的查询分别来自设备属性和 npu-smi。逻辑分组用来表达 1 AIC : 2 AIV 的数量关系。</p>
+<p class="b910-note">20 AIC 和 40 AIV 是设备暴露的计算核数量，图中只用于表达规模。实际布局、核间配对和缓存切片分布仍需进一步验证。</p>
+<p class="b910-note">架构与数据流参考 <a href="https://www.hiascend.com/en-sg/document/detail/en/CANNCommunityEdition/910/programug/Ascendcopdevg/docs/en/guide/programming_guide/advanced_programming/hardware_implementation/basic_architecture.md">CANN A2 硬件架构与典型数据流</a>、<a href="https://arxiv.org/html/2609.16009">Ascend 910B AI Core 论文图 1</a>；图为依据资料与本站设备查询重新绘制的逻辑示意。</p>
+</div>
+</details>
+</section>
+<section class="sec" id="core"><h3 class="sub-h">AI Core 内部结构</h3>
+
+<figure class="fig" data-fit="1" data-path-explorer aria-labelledby="b910-core-cap">
+  <figcaption class="fig-cap" id="b910-core-cap">
+    <span class="fig-cap-t">Cube 和 Vector 各自的计算与搬运流水</span>
+    <details class="ascend-figure-notes">
+      <summary>图注与来源</summary>
+      <span class="fig-cap-n">数据通路参考 Atlas A2 文档和 910B 论文。缓冲容量取自 SDK，实例来自算子 Profile。</span>
+      <span class="fig-cap-n ascend-diagram-sources"><a href="https://www.hiascend.com/en-sg/document/detail/en/CANNCommunityEdition/910/programug/Ascendcopdevg/docs/en/guide/programming_guide/advanced_programming/hardware_implementation/basic_architecture.md">CANN A2 硬件结构与典型数据流</a> · <a href="https://arxiv.org/html/2505.15112#S3.SS1">910B 论文图 3.1</a> · <a href="https://ascendnpu-ir.readthedocs.io/en/latest/sources/developer_guide/features/CV/CVOptimization.html#architecture">混合算子工作区</a> · <a href="#profile">算子 profile</a></span>
+    </details>
+  </figcaption>
+  <fieldset class="ascend-path-picker" data-path-picker hidden>
+    <legend>查看路径</legend>
+    <div class="b910-path-options">
+    <label><input type="radio" name="b910-core-path" value="overview" checked><span>总览</span></label>
+    <label><input type="radio" name="b910-core-path" value="cube"><span>Cube 矩阵乘</span></label>
+    <label><input type="radio" name="b910-core-path" value="vector" data-pan="0.5"><span>Vector 运算</span></label>
+    <label><input type="radio" name="b910-core-path" value="mix"><span>Cube → Vector</span></label>
+    <label><input type="radio" name="b910-core-path" value="control"><span>指令调度</span></label>
+    </div>
+  </fieldset>
+  <div class="ascend-path-detail" aria-live="polite" aria-atomic="true">
+    <div data-path-detail="overview"><strong>AIC 与 AIV 有各自的取指、调度和片上缓冲。</strong><p>蓝线标出 GM 读写。橙线标出 Cube 结果经 GM 工作区交给 Vector 的路径。</p></div>
+    <div data-path-detail="cube" hidden><strong>MTE2 把矩阵块搬到 L1，MTE1 再分别填入 L0A 和 L0B。</strong><p>Mmad 使用 L0C 保存累加结果。FixPipe 可写回 GM 或 L1。可选参数从 L1 经 MTE1 到 BT、经 FixPipe 到 FP。本机 profile 中，MatMulV3 和 QuantBatchMatmulV3 均落在 AI_CORE。</p></div>
+    <div data-path-detail="vector" hidden><strong>MTE2 把输入搬到 UB，Vector 读取输入块并把结果写回同一个 UB。</strong><p>MTE2、Vector、MTE3 通过事件安排消费和写回，MTE3 把结果搬回 GM。本机 profile 中，Axpy 和 TensorMove 均落在 AI_VECTOR_CORE。</p></div>
+    <div data-path-detail="mix" hidden><strong>Cube 的累加结果从 L0C 经 FixPipe 进入 GM 工作区，AIV 再通过 MTE2 装入 UB。</strong><p>GM 工作区中的数据可由 L2 承接。图示为编译器采用的一种 Cube 到 Vector 交接路径。</p></div>
+    <div data-path-detail="control" hidden><strong>AIC 和 AIV 分别从 GM 经 ICache 取指，由各自的 Scalar 计算地址并分发指令。</strong><p>不同队列之间用 SetFlag / WaitFlag 管理依赖。PipeBarrier 约束同一流水中的读写顺序。</p></div>
+  </div>
+  <p class="ascend-path-hint">左右滚动查看完整路径。</p>
+  <div class="fig-plate" id="b910-core-art" style="--fw:1100" tabindex="0" role="region"
+       aria-label="Cube 和 Vector 各自的计算与搬运流水，原尺寸模式下可横向滚动">
+    <svg xmlns="http://www.w3.org/2000/svg" class="fig-svg" viewBox="0 0 1100 682" role="img" aria-labelledby="ascend-910b-core-title ascend-910b-core-desc" font-family="Inter, Microsoft YaHei, Noto Sans SC, sans-serif">
+  <title id="ascend-910b-core-title">Ascend 910B 核内计算与搬运流水</title>
+  <desc id="ascend-910b-core-desc">左边是独立的 AIC 矩阵流水，右边是 AIV 向量流水。顶部是 GM 和 Cube 到 Vector 的工作区交接。紫色虚线表示两类核各自从 GM 取指，经 ICache 进入 Scalar。</desc>
+  <defs><marker id="ascend-910b-core-line-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kn,#9aa5b1)"/></marker><marker id="ascend-910b-core-line-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kn,#9aa5b1)"/></marker><marker id="ascend-910b-core-blue-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--ke,#2469bd)"/></marker><marker id="ascend-910b-core-blue-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--ke,#2469bd)"/></marker><marker id="ascend-910b-core-cube-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kg,#996513)"/></marker><marker id="ascend-910b-core-cube-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kg,#996513)"/></marker><marker id="ascend-910b-core-vector-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kd,#147554)"/></marker><marker id="ascend-910b-core-vector-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kd,#147554)"/></marker><marker id="ascend-910b-core-fabric-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kf,#b34f29)"/></marker><marker id="ascend-910b-core-fabric-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kf,#b34f29)"/></marker><marker id="ascend-910b-core-dram-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kj,#594aa2)"/></marker><marker id="ascend-910b-core-dram-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kj,#594aa2)"/></marker></defs>
+  <rect width="1100" height="682" fill="var(--kE,#fff)"/>
+  <rect x="23" y="21" width="1054" height="104" rx="6" fill="var(--ku,#e3ecf8)" stroke="var(--ke,#2469bd)"/>
+  <text x="42" y="49" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">GM 地址空间</text>
+  <text x="42" y="70" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">HBM 后备 · L2 缓存 GM 访问</text>
+  <text x="1057" y="49" font-size="12" font-weight="400" text-anchor="end" fill="var(--kc,#59616d)">共享地址空间 / 按需显式搬入核内缓冲</text>
+  <rect x="23" y="152" width="530" height="482" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--kg,#996513)"/>
+  <rect x="570" y="152" width="507" height="482" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--kd,#147554)"/>
+  <g data-paths="cube mix control">
+  <text x="171" y="179" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">AIC · Cube 核</text>
+  <text x="535" y="179" font-size="12" font-weight="400" text-anchor="end" fill="var(--kc,#59616d)">每 die 20 个</text>
+  </g>
+  <g data-paths="vector mix control">
+  <text x="724" y="179" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">AIV · Vector 核</text>
+  <text x="1011" y="179" font-size="12" font-weight="400" text-anchor="end" fill="var(--kc,#59616d)">每 die 40 个</text>
+  </g>
+  <g data-paths="control">
+  <rect x="172" y="192" width="80" height="45" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--ko,#d5d9df)"/>
+  <text x="212.0" y="219.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">ICache</text>
+  <rect x="272" y="192" width="244" height="45" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--ko,#d5d9df)"/>
+  <text x="394.0" y="212" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">Scalar</text>
+  <text x="394.0" y="230" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">执行 Scalar 指令，分发其他指令</text>
+  <path d="M149 125 V215 H172" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-dram-end)" stroke-dasharray="5 4"/>
+  <path d="M252 215 H272" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="724" y="192" width="80" height="45" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--ko,#d5d9df)"/>
+  <text x="764.0" y="219.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">ICache</text>
+  <rect x="824" y="192" width="186" height="45" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--ko,#d5d9df)"/>
+  <text x="917.0" y="212" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">Scalar</text>
+  <text x="917.0" y="230" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">执行 Scalar 指令，分发其他指令</text>
+  <path d="M700 125 V215 H724" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-dram-end)" stroke-dasharray="5 4"/>
+  <path d="M804 215 H824" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-dram-end)" stroke-dasharray="5 4"/>
+  </g>
+  <g data-paths="cube mix">
+  <path d="M119 125 V283 H171" fill="none" stroke="var(--ke,#2469bd)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-blue-end)"/>
+  <text x="112" y="269" font-size="12" font-weight="650" text-anchor="end" fill="var(--ka,#202124)">MTE2</text>
+  <rect x="171" y="259" width="239" height="49" rx="4" fill="var(--ku,#e3ecf8)" stroke="var(--ke,#2469bd)"/>
+  <text x="290.5" y="279" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">L1 Buffer</text>
+  <text x="290.5" y="297" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">512 KiB · A、B 矩阵块</text>
+  <path d="M232 308 V338" fill="none" stroke="var(--kg,#996513)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-cube-end)"/>
+  <path d="M347 308 V338" fill="none" stroke="var(--kg,#996513)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-cube-end)"/>
+  <text x="290" y="327" font-size="12" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">MTE1</text>
+  <rect x="171" y="338" width="116" height="49" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="229.0" y="358" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">L0A</text>
+  <text x="229.0" y="376" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">64 KiB · A</text>
+  <rect x="294" y="338" width="116" height="49" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="352.0" y="358" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">L0B</text>
+  <text x="352.0" y="376" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">64 KiB · B</text>
+  <path d="M229 387 V411" fill="none" stroke="var(--kg,#996513)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-cube-end)"/>
+  <path d="M352 387 V411" fill="none" stroke="var(--kg,#996513)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-cube-end)"/>
+  <rect x="171" y="411" width="239" height="49" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="290.5" y="431" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">Cube · Mmad</text>
+  <text x="290.5" y="449" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">C ← A × B + C</text>
+  <path d="M290 460 V482" fill="none" stroke="var(--kg,#996513)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-cube-end)"/>
+  <rect x="171" y="482" width="239" height="49" rx="4" fill="var(--ku,#e3ecf8)" stroke="var(--ke,#2469bd)"/>
+  <text x="290.5" y="502" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">L0C</text>
+  <text x="290.5" y="520" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">128 KiB · 累加结果</text>
+  <path d="M383 482 H425 V437 H410" fill="none" stroke="var(--kg,#996513)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-cube-end)"/>
+  <text x="431" y="475" font-size="11.5" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">C 累加反馈</text>
+  <path d="M290 531 V553" fill="none" stroke="var(--kg,#996513)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-cube-end)"/>
+  <rect x="171" y="553" width="239" height="49" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="290.5" y="573" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">FixPipe</text>
+  <text x="290.5" y="591" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">结果布局转换与可选后处理</text>
+  <path d="M171 578 H67 V125" fill="none" stroke="var(--ke,#2469bd)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-blue-end)"/>
+  <text x="80" y="559" font-size="12" font-weight="550" text-anchor="start" fill="var(--ka,#202124)">写回 GM</text>
+  </g>
+  <g data-paths="cube">
+  <path d="M410 578 H530 V283 H410" fill="none" stroke="var(--kg,#996513)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-cube-end)" stroke-dasharray="5 4"/>
+  <text x="470" y="270" font-size="12" font-weight="600" text-anchor="middle" fill="var(--kc,#59616d)">可选写回 L1</text>
+  <rect x="438" y="338" width="78" height="43" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--ko,#d5d9df)"/>
+  <text x="477.0" y="358" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">BT</text>
+  <text x="477.0" y="376" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">偏置</text>
+  <path d="M477 381 V420 H410" fill="none" stroke="var(--kg,#996513)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-cube-end)" stroke-dasharray="5 4"/>
+  <rect x="438" y="508" width="78" height="43" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--ko,#d5d9df)"/>
+  <text x="477.0" y="528" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">FP</text>
+  <text x="477.0" y="546" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">后处理参数</text>
+  <path d="M477 551 V564 H410" fill="none" stroke="var(--kg,#996513)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-cube-end)" stroke-dasharray="5 4"/>
+  </g>
+  <g data-paths="vector mix">
+  <path d="M661 125 V328 H724" fill="none" stroke="var(--ke,#2469bd)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-blue-end)"/>
+  <text x="654" y="309" font-size="12" font-weight="650" text-anchor="end" fill="var(--ka,#202124)">MTE2</text>
+  <rect x="724" y="260" width="286" height="132" rx="6" fill="var(--ku,#e3ecf8)" stroke="var(--ke,#2469bd)"/>
+  <text x="867" y="285" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">Unified Buffer · 192 KiB / AIV</text>
+  <rect x="737" y="302" width="124" height="60" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="799.0" y="337.0" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">输入块</text>
+  <rect x="873" y="302" width="124" height="60" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="935.0" y="337.0" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">结果块</text>
+  <path d="M799 362 V450" fill="none" stroke="var(--kd,#147554)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-vector-end)"/>
+  <path d="M935 450 V362" fill="none" stroke="var(--kd,#147554)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-vector-end)"/>
+  <rect x="759" y="450" width="216" height="49" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="867.0" y="470" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">Vector</text>
+  <text x="867.0" y="488" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">逐元素 / 转换 / 归约</text>
+  <path d="M1010 331 H1036 V125" fill="none" stroke="var(--ke,#2469bd)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-blue-end)"/>
+  <text x="1029" y="254" font-size="12" font-weight="650" text-anchor="end" fill="var(--ka,#202124)">MTE3</text>
+  <text x="867" y="540" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">输入与结果分区位于同一个 UB</text>
+  </g>
+  <g data-paths="mix">
+  <path d="M67 125 V99 H377" fill="none" stroke="var(--kf,#b34f29)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-fabric-end)"/>
+  <path d="M600 99 H661 V125" fill="none" stroke="var(--kf,#b34f29)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-fabric-end)"/>
+  <rect x="377" y="83" width="223" height="31" rx="4" fill="var(--ky,#fdeee6)" stroke="var(--kf,#b34f29)"/>
+  <text x="488.5" y="103.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">Cube → Vector 的 GM 工作区</text>
+  </g>
+  <g data-paths="control" visibility="hidden" data-reveal="">
+  <path d="M394 237 V278 M107 278 H459" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M917 237 V278 M674 278 H969" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M107 278 V302" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="57" y="302" width="100" height="52" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--kj,#594aa2)"/>
+  <text x="107.0" y="322" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">MTE2</text>
+  <text x="107.0" y="340" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">GM 搬入</text>
+  <path d="M224 278 V302" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="174" y="302" width="100" height="52" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--kj,#594aa2)"/>
+  <text x="224.0" y="322" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">MTE1</text>
+  <text x="224.0" y="340" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">矩阵块搬运</text>
+  <path d="M341 278 V302" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="291" y="302" width="100" height="52" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--kj,#594aa2)"/>
+  <text x="341.0" y="322" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">M</text>
+  <text x="341.0" y="340" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">Cube 计算</text>
+  <path d="M458 278 V302" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="408" y="302" width="100" height="52" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--kj,#594aa2)"/>
+  <text x="458.0" y="322" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">FIX</text>
+  <text x="458.0" y="340" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">矩阵结果搬出</text>
+  <path d="M674 278 V302" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="624" y="302" width="100" height="52" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--kj,#594aa2)"/>
+  <text x="674.0" y="322" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">MTE2</text>
+  <text x="674.0" y="340" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">GM 搬入</text>
+  <path d="M821 278 V302" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="771" y="302" width="100" height="52" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--kj,#594aa2)"/>
+  <text x="821.0" y="322" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">V</text>
+  <text x="821.0" y="340" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">Vector 计算</text>
+  <path d="M968 278 V302" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="918" y="302" width="100" height="52" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--kj,#594aa2)"/>
+  <text x="968.0" y="322" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">MTE3</text>
+  <text x="968.0" y="340" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">UB 写回</text>
+  <text x="62" y="411" font-size="14" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">跨队列依赖示例 · AIC</text>
+  <rect x="62" y="431" width="137" height="52" rx="4" fill="var(--kE,#fff)" stroke="var(--kj,#594aa2)"/>
+  <text x="130.5" y="451" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">MTE1 · SetFlag</text>
+  <text x="130.5" y="469" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">矩阵块搬运完成</text>
+  <path d="M199 457 H228" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="228" y="431" width="98" height="52" rx="4" fill="var(--kA,#ece9f7)" stroke="var(--kj,#594aa2)"/>
+  <text x="277.0" y="462.0" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">事件</text>
+  <path d="M326 457 H355" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="355" y="431" width="155" height="52" rx="4" fill="var(--kE,#fff)" stroke="var(--kj,#594aa2)"/>
+  <text x="432.5" y="451" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">M · WaitFlag</text>
+  <text x="432.5" y="469" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">允许消费矩阵块</text>
+  <text x="618" y="411" font-size="14" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">跨队列依赖示例 · AIV</text>
+  <rect x="618" y="431" width="137" height="52" rx="4" fill="var(--kE,#fff)" stroke="var(--kj,#594aa2)"/>
+  <text x="686.5" y="451" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">MTE2 · SetFlag</text>
+  <text x="686.5" y="469" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">UB 输入就绪</text>
+  <path d="M755 457 H784" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="784" y="431" width="75" height="52" rx="4" fill="var(--kA,#ece9f7)" stroke="var(--kj,#594aa2)"/>
+  <text x="821.5" y="462.0" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">事件</text>
+  <path d="M859 457 H888" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="888" y="431" width="145" height="52" rx="4" fill="var(--kE,#fff)" stroke="var(--kj,#594aa2)"/>
+  <text x="960.5" y="451" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">V · WaitFlag</text>
+  <text x="960.5" y="469" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">允许读取 UB</text>
+  <rect x="257" y="547" width="586" height="56" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--kj,#594aa2)"/>
+  <text x="550.0" y="567" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">同一队列 · PipeBarrier</text>
+  <text x="550.0" y="585" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">等待前序指令的读写完成后，再放行后续指令</text>
+  </g>
+  <path d="M33 658 H66" fill="none" stroke="var(--ke,#2469bd)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-blue-end)"/>
+  <text x="77" y="662" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">GM 数据搬运</text>
+  <path d="M210 658 H243" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-dram-end)" stroke-dasharray="5 4"/>
+  <text x="254" y="662" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">指令通路</text>
+  <path d="M357 658 H390" fill="none" stroke="var(--kg,#996513)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-cube-end)" stroke-dasharray="5 4"/>
+  <text x="401" y="662" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">可选数据流</text>
+  <path d="M504 658 H537" fill="none" stroke="var(--kf,#b34f29)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910b-core-fabric-end)"/>
+  <text x="548" y="662" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">跨核交接的典型路径</text>
+</svg>
+  </div>
+  <div class="fig-foot" style="gap:14px">
+    <a class="ascend-diagram-download" href="./compute-paths.svg" download>下载 SVG</a>
+    <button class="fig-btn" type="button" aria-controls="b910-core-art" aria-pressed="false">1:1</button>
+  </div>
+</figure>
+<details class="ascend-evidence"><summary><span>路径说明与参考</span></summary>
+<div class="ascend-evidence-content">
+<p class="b910-note">Cube 核和 Vector 核各有执行与搬运路径。图示为架构层面的概念关系，不表示所有算子均使用同一种指令序列。<a href="https://www.hiascend.com/en-sg/document/detail/en/CANNCommunityEdition/910/programug/Ascendcopdevg/docs/en/guide/programming_guide/advanced_programming/hardware_implementation/basic_architecture.md">CANN 硬件架构文档</a></p>
+</div>
+</details>
+</section><section class="sec" id="limits"><h3 class="sub-h">执行资源与调度上限</h3>
+<div class="dtable ascend-reader-params">
+<div class="dt-group">每个逻辑设备</div>
+<div class="dt-row"><div class="dt-k">AIC / AIV</div><div class="dt-v">20 / 40，按单逻辑设备计。</div><div class="dt-s"><span class="tag t-q">查询</span></div></div>
+<div class="dt-row"><div class="dt-k">AIC 核内缓冲</div><div class="dt-v">L1 512 KiB，L0A / L0B 各 64 KiB，L0C 128 KiB。</div><div class="dt-s"><span class="tag t-s">SDK</span></div></div>
+<div class="dt-row"><div class="dt-k">AIV 核内缓冲</div><div class="dt-v">UB 192 KiB，供 Vector 输入和结果使用。</div><div class="dt-s"><span class="tag t-s">SDK</span></div></div>
+<div class="dt-row"><div class="dt-k">同步</div><div class="dt-v">SetFlag / WaitFlag 管理流水依赖，PipeBarrier 约束同一流水。</div><div class="dt-s"><span class="tag t-a">架构</span></div></div>
+</div>
+
+<details class="ascend-evidence"><summary><span>片上缓冲容量与证据</span><small>CANN 平台配置</small></summary>
+<div class="ascend-evidence-content">
+<p class="ascend-table-hint">横向滚动可查看全部列。</p><div class="b910-table-wrap ascend-table-scroll" tabindex="0" role="region" aria-label="实测明细表"><table class="b910-table"><thead><tr><th>资源</th><th>配置容量</th><th>作用</th><th>证据口径</th></tr></thead><tbody><tr><td>L1</td><td>512 KiB</td><td>Cube 路径片上缓冲</td><td>l1_size = 524,288 字节</td></tr><tr><td>L0A / L0B</td><td>各 64 KiB</td><td>矩阵输入缓冲</td><td>l0_a_size / l0_b_size</td></tr><tr><td>L0C</td><td>128 KiB</td><td>矩阵结果缓冲</td><td>l0_c_size = 131,072 字节</td></tr><tr><td>UB</td><td>192 KiB</td><td>Vector 路径缓冲</td><td>ub_size = 196,608 字节</td></tr><tr><td>L2</td><td>168 MiB</td><td>设备级缓存</td><td>l2_size = 176,160,768 字节</td></tr></tbody></table></div><p class="b910-note">参数来自 CANN 平台配置。尚未用冲突或容量探针独立验证。设备属性接口将 L2 输出为 168 MB。</p>
+</div>
+</details>
+</section>
+<section class="sec" id="memory"><h3 class="sub-h">存储层次与互连</h3>
+<figure class="fig" data-fit="1" data-path-explorer aria-labelledby="b910-memory-cap">
+  <figcaption class="fig-cap" id="b910-memory-cap">
+    <span class="fig-cap-t">片上缓冲、共享 L2 与片外访问</span>
+    <details class="ascend-figure-notes">
+      <summary>图注与来源</summary>
+      <span class="fig-cap-n">左侧是存储层次，右侧是依赖搬运与设备内复制实测，底部是主机和跨卡路径。</span>
+      <span class="fig-cap-n ascend-diagram-sources"><a href="#deep-probes">依赖搬运实测</a> · <a href="#interconnect">复制与互连实测</a></span>
+    </details>
+  </figcaption>
+  <fieldset class="ascend-path-picker" data-path-picker hidden>
+    <legend>查看路径</legend>
+    <div class="b910-path-options">
+    <label><input type="radio" name="b910-memory-path" value="overview" checked><span>总览</span></label>
+    <label><input type="radio" name="b910-memory-path" value="buffers"><span>核内缓冲</span></label>
+    <label><input type="radio" name="b910-memory-path" value="mte" data-pan="0.53"><span>GM → UB</span></label>
+    <label><input type="radio" name="b910-memory-path" value="hbm" data-pan="0.53"><span>设备内复制</span></label>
+    <label><input type="radio" name="b910-memory-path" value="host"><span>主机复制</span></label>
+    <label><input type="radio" name="b910-memory-path" value="peer" data-pan="0.53"><span>跨卡复制</span></label>
+    </div>
+  </fieldset>
+  <div class="ascend-path-detail" aria-live="polite" aria-atomic="true">
+    <div data-path-detail="overview"><strong>AIC 与 AIV 各自显式管理片上缓冲，GM 访问经过共享 L2。</strong><p>图中列出依赖搬运、设备内复制、主机复制和跨卡复制四种口径。</p></div>
+    <div data-path-detail="buffers" hidden><strong>AIC 使用 L1、L0A/L0B/L0C。AIV 使用独立的 UB。</strong><p>kernel 显式发起搬运，缓冲容量取自 910B4-1 CANN 平台配置。</p></div>
+    <div data-path-detail="mte" hidden><strong>单 AIV 每次依赖搬运 32 B，地址步距 4 KiB。</strong><p>每档是 64 组净耗时的中位数，包含同步。独立缓存命中时延需要单独测量。</p></div>
+    <div data-path-detail="hbm" hidden><strong>Tensor.copy_ 按一次复制的单份有效载荷计量。</strong><p>128、256、512 MiB 对应三个张量大小，可对照工作集扫描判断缓存影响。</p></div>
+    <div data-path-detail="host" hidden><strong>图下方左侧给出 64 MiB pinned 内存的 H2D 与 D2H。</strong><p>两个方向分别计时，使用有效载荷计算带宽。</p></div>
+    <div data-path-detail="peer" hidden><strong>图下方右侧给出两卡之间的 256 MiB 框架复制。</strong><p>HCCS 可达来自拓扑查询。这里保留框架复制的双方向实测值。</p></div>
+  </div>
+  <p class="ascend-path-hint">左右滚动查看完整路径。</p>
+  <div class="fig-plate" id="b910-memory-art" style="--fw:1100" tabindex="0" role="region"
+       aria-label="片上缓冲、共享 L2 与片外访问，原尺寸模式下可横向滚动">
+    <svg xmlns="http://www.w3.org/2000/svg" class="fig-svg" viewBox="0 0 1100 653" role="img" aria-labelledby="b910-memory-title b910-memory-desc" font-family="Inter, Microsoft YaHei, Noto Sans SC, sans-serif">
+  <title id="b910-memory-title">Ascend 910B 存储层次、访问时间与互连</title>
+  <desc id="b910-memory-desc">左侧是显式缓冲、共享 L2 和本卡 HBM。右侧显示既有的 GM 到 UB 依赖搬运时间与设备内复制。底部列出主机和跨卡框架复制结果。</desc>
+  <defs><marker id="b910-memory-line-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kn,#9aa5b1)"/></marker><marker id="b910-memory-line-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kn,#9aa5b1)"/></marker><marker id="b910-memory-blue-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--ke,#2469bd)"/></marker><marker id="b910-memory-blue-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--ke,#2469bd)"/></marker><marker id="b910-memory-cube-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kg,#996513)"/></marker><marker id="b910-memory-cube-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kg,#996513)"/></marker><marker id="b910-memory-vector-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kd,#147554)"/></marker><marker id="b910-memory-vector-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kd,#147554)"/></marker><marker id="b910-memory-fabric-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kf,#b34f29)"/></marker><marker id="b910-memory-fabric-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kf,#b34f29)"/></marker><marker id="b910-memory-dram-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kj,#594aa2)"/></marker><marker id="b910-memory-dram-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kj,#594aa2)"/></marker></defs>
+  <rect width="1100" height="653" fill="var(--kE,#fff)"/>
+  <g data-paths="buffers mte">
+  <rect x="23" y="19" width="553" height="231" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--kn,#9aa5b1)"/>
+  <text x="39" y="46" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">每核显式管理的缓冲</text>
+  </g>
+  <g data-paths="buffers">
+  <rect x="39" y="61" width="331" height="151" rx="6" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="52" y="85" font-size="14" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">AIC · 20 核</text>
+  <rect x="51" y="96" width="306" height="34" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="204.0" y="118.0" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">L1 Buffer · 512 KiB</text>
+  <rect x="51" y="143" width="98" height="55" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="100.0" y="163" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">L0A</text>
+  <text x="100.0" y="181" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">64 KiB</text>
+  <rect x="155" y="143" width="98" height="55" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="204.0" y="163" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">L0B</text>
+  <text x="204.0" y="181" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">64 KiB</text>
+  <rect x="259" y="143" width="98" height="55" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="308.0" y="163" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">L0C</text>
+  <text x="308.0" y="181" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">128 KiB</text>
+  </g>
+  <g data-paths="buffers mte">
+  <rect x="384" y="61" width="176" height="151" rx="6" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="398" y="85" font-size="14" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">AIV · 40 核</text>
+  <rect x="396" y="105" width="152" height="61" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="472.0" y="125" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">UB</text>
+  <text x="472.0" y="143" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">192 KiB / AIV</text>
+  <text x="398" y="193" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">Vector 输入 / 输出</text>
+  <text x="39" y="234" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">容量依据 910B4-1 平台配置</text>
+  </g>
+  <g data-paths="buffers">
+  <path d="M205 251 V281" fill="none" stroke="var(--ke,#2469bd)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#b910-memory-blue-end)" marker-start="url(#b910-memory-blue-start)"/>
+  </g>
+  <g data-paths="buffers mte">
+  <path d="M473 251 V281" fill="none" stroke="var(--ke,#2469bd)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#b910-memory-blue-end)" marker-start="url(#b910-memory-blue-start)"/>
+  </g>
+  <g data-paths="buffers mte hbm">
+  <rect x="23" y="283" width="553" height="82" rx="8" fill="var(--ku,#e3ecf8)" stroke="var(--ke,#2469bd)"/>
+  <text x="39" y="310" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">共享 L2 Cache · 168 MiB</text>
+  <text x="39" y="335" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">透明缓存 · 设备属性显示 168 MB，配置值为 176,160,768 B</text>
+  <path d="M284 365 V395" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#b910-memory-dram-end)" marker-start="url(#b910-memory-dram-start)"/>
+  <rect x="23" y="397" width="553" height="88" rx="8" fill="var(--kA,#ece9f7)" stroke="var(--kj,#594aa2)"/>
+  <text x="39" y="424" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">本地 HBM · 65,536 MB</text>
+  <text x="39" y="450" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">管理工具报告容量</text>
+  </g>
+  <g data-paths="mte">
+  <rect x="596" y="19" width="481" height="244" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--kn,#9aa5b1)"/>
+  <text x="612" y="46" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">单 AIV · GM → UB 依赖搬运</text>
+  <text x="613" y="68" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">32 B / 次 · 4 KiB 步距 · 64 组中位数</text>
+  <text x="613" y="94" font-size="12" font-weight="600" text-anchor="start" fill="var(--ka,#202124)">地址跨度</text>
+  <text x="1058" y="94" font-size="12" font-weight="600" text-anchor="end" fill="var(--ka,#202124)">净耗时</text>
+  <text x="613" y="119" font-size="12" font-weight="400" text-anchor="start" fill="var(--ka,#202124)">1 MiB</text>
+  <path d="M699 115 H975" fill="none" stroke="var(--ko,#d5d9df)" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M699 115 H873.4" fill="none" stroke="var(--ke,#2469bd)" stroke-width="5" stroke-linejoin="round"/>
+  <text x="1058" y="119" font-size="12" font-weight="650" text-anchor="end" fill="var(--ka,#202124)">139.0 ns</text>
+  <text x="613" y="141" font-size="12" font-weight="400" text-anchor="start" fill="var(--ka,#202124)">16 MiB</text>
+  <path d="M699 137 H975" fill="none" stroke="var(--ko,#d5d9df)" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M699 137 H876.3" fill="none" stroke="var(--ke,#2469bd)" stroke-width="5" stroke-linejoin="round"/>
+  <text x="1058" y="141" font-size="12" font-weight="650" text-anchor="end" fill="var(--ka,#202124)">141.3 ns</text>
+  <text x="613" y="163" font-size="12" font-weight="400" text-anchor="start" fill="var(--ka,#202124)">64 MiB</text>
+  <path d="M699 159 H975" fill="none" stroke="var(--ko,#d5d9df)" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M699 159 H889.1" fill="none" stroke="var(--ke,#2469bd)" stroke-width="5" stroke-linejoin="round"/>
+  <text x="1058" y="163" font-size="12" font-weight="650" text-anchor="end" fill="var(--ka,#202124)">151.5 ns</text>
+  <text x="613" y="185" font-size="12" font-weight="400" text-anchor="start" fill="var(--ka,#202124)">256 MiB</text>
+  <path d="M699 181 H975" fill="none" stroke="var(--ko,#d5d9df)" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M699 181 H942.0" fill="none" stroke="var(--ke,#2469bd)" stroke-width="5" stroke-linejoin="round"/>
+  <text x="1058" y="185" font-size="12" font-weight="650" text-anchor="end" fill="var(--ka,#202124)">193.7 ns</text>
+  <text x="613" y="207" font-size="12" font-weight="400" text-anchor="start" fill="var(--ka,#202124)">512 MiB</text>
+  <path d="M699 203 H975" fill="none" stroke="var(--ko,#d5d9df)" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M699 203 H950.4" fill="none" stroke="var(--ke,#2469bd)" stroke-width="5" stroke-linejoin="round"/>
+  <text x="1058" y="207" font-size="12" font-weight="650" text-anchor="end" fill="var(--ka,#202124)">200.4 ns</text>
+  <text x="613" y="240" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">时间含搬运与同步，单级缓存命中延迟另需测量</text>
+  </g>
+  <g data-paths="hbm">
+  <rect x="596" y="280" width="481" height="205" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--kn,#9aa5b1)"/>
+  <text x="612" y="307" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">设备内复制 · 单份有效载荷</text>
+  <text x="613" y="331" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">Tensor.copy_ · 工作集为单个张量大小</text>
+  <text x="614" y="361" font-size="13" font-weight="400" text-anchor="start" fill="var(--ka,#202124)">128 MiB</text>
+  <path d="M699 357 H975" fill="none" stroke="var(--ko,#d5d9df)" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M699 357 H940.8" fill="none" stroke="var(--kj,#594aa2)" stroke-width="5" stroke-linejoin="round"/>
+  <text x="1058" y="361" font-size="13" font-weight="650" text-anchor="end" fill="var(--ka,#202124)">613.2 GB/s</text>
+  <text x="614" y="397" font-size="13" font-weight="400" text-anchor="start" fill="var(--ka,#202124)">256 MiB</text>
+  <path d="M699 393 H975" fill="none" stroke="var(--ko,#d5d9df)" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M699 393 H940.7" fill="none" stroke="var(--kj,#594aa2)" stroke-width="5" stroke-linejoin="round"/>
+  <text x="1058" y="397" font-size="13" font-weight="650" text-anchor="end" fill="var(--ka,#202124)">613.0 GB/s</text>
+  <text x="614" y="433" font-size="13" font-weight="400" text-anchor="start" fill="var(--ka,#202124)">512 MiB</text>
+  <path d="M699 429 H975" fill="none" stroke="var(--ko,#d5d9df)" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M699 429 H945.9" fill="none" stroke="var(--kj,#594aa2)" stroke-width="5" stroke-linejoin="round"/>
+  <text x="1058" y="433" font-size="13" font-weight="650" text-anchor="end" fill="var(--ka,#202124)">626.2 GB/s</text>
+  <text x="613" y="466" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">不同大小的缓存影响见工作集扫描</text>
+  </g>
+  <g data-paths="host">
+  <rect x="23" y="507" width="514" height="123" rx="8" fill="var(--kx,#f1f2f4)" stroke="var(--kn,#9aa5b1)"/>
+  <text x="39" y="534" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">主机路径 · pinned 内存</text>
+  <text x="41" y="562" font-size="14" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">64 MiB：H2D 21.5 GB/s · D2H 19.2 GB/s</text>
+  <text x="41" y="588" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">复制方向以 NPU 为参照</text>
+  </g>
+  <g data-paths="peer">
+  <rect x="553" y="507" width="524" height="123" rx="8" fill="var(--ky,#fdeee6)" stroke="var(--kf,#b34f29)"/>
+  <text x="569" y="534" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">卡间路径 · 256 MiB 框架复制</text>
+  <text x="571" y="562" font-size="14" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">正向 20.82 GB/s · 反向 20.82 GB/s</text>
+  <text x="571" y="588" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">拓扑查询显示 HCCS 可达。框架复制的实际链路待确认。</text>
+  </g>
+</svg>
+  </div>
+  <div class="fig-foot" style="gap:14px">
+    <a class="ascend-diagram-download" href="./memory-interconnect.svg" download>下载 SVG</a>
+    <button class="fig-btn" type="button" aria-controls="b910-memory-art" aria-pressed="false">1:1</button>
+  </div>
+</figure>
+<section class="memory-metrics" aria-labelledby="memory-metrics"><h4 id="memory-metrics">实测延迟与带宽</h4><p id="memory-metrics-note">延迟与带宽分别测量。MTE2 依赖时间包含同步，标量随机环另计。框架复制与拓扑查询分别报告。</p><p class="ascend-table-hint">横向滚动可查看全部列。</p><div class="ascend-table-scroll" role="region" tabindex="0" aria-labelledby="memory-metrics"><table class="ascend-reader-table hygon-table" aria-labelledby="memory-metrics" aria-describedby="memory-metrics-note"><thead><tr><th scope="col">访问路径</th><th scope="col">延迟<small>ns / 步</small></th><th scope="col">带宽</th></tr></thead><tbody>
+<tr><th scope="row">GM → UB<small>32 B，64 / 512 MiB 地址跨度</small></th><td class="mem-latency">151.5 / 200.4</td><td class="">MTE2 依赖搬运，含同步</td></tr>
+<tr><th scope="row">设备内 D2D<small>256 MiB，Tensor.copy_</small></th><td class="">—</td><td class="">614.5 GB/s<small>单份有效载荷；读写合计约 1.229 TB/s</small></td></tr>
+<tr><th scope="row">主机内存<small>64 MiB pinned</small></th><td class="">—</td><td class="">22.2 / 20.2 GB/s<small>H2D / D2H</small></td></tr>
+<tr><th scope="row">对端 NPU<small>拓扑显示 HCCS 可达</small></th><td class="">—</td><td class="">20.82 / 20.82 GB/s<small>256 MiB，框架复制双向分别计时</small></td></tr>
+</tbody></table></div></section>
+<details class="ascend-evidence"><summary><span>设备内复制实测</span><small>16 / 64 / 256 MiB</small></summary>
+<div class="ascend-evidence-content">
+<p class="ascend-table-hint">横向滚动可查看全部列。</p><div class="b910-table-wrap ascend-table-scroll" tabindex="0" role="region" aria-label="实测明细表"><table class="b910-table"><thead><tr><th>工作集 · 每个张量</th><th>中位耗时</th><th>有效载荷带宽</th><th>校验</th></tr></thead><tbody><tr><td>16 MiB<small>int32 · device-to-device copy</small></td><td>19.3 μs</td><td>869.3 GB/s</td><td>全量一致</td></tr><tr><td>64 MiB<small>int32 · device-to-device copy</small></td><td>109.6 μs</td><td>612.2 GB/s</td><td>全量一致</td></tr><tr><td>256 MiB<small>int32 · device-to-device copy</small></td><td>439.5 μs</td><td>610.8 GB/s</td><td>全量一致</td></tr></tbody></table></div><p class="b910-note">预热 5 次，7 组，每组 10 次；NPU event 计时，以每次复制的单份数据量除以耗时，读写流量合计约为该值两倍。16 / 64 MiB 结果可能受到缓存影响；该组结果不直接给出单级缓存延迟；其他实验见后文。</p>
+</div>
+</details>
+
+<details class="ascend-evidence"><summary><span>互连与主机路径明细</span><small>拓扑与跨设备复制</small></summary>
+<div class="ascend-evidence-content">
+<section class="sec" id="interconnect"><h3 class="sub-h">互连与主机路径</h3>
+<figure class="fig" data-fit="1"><figcaption class="fig-cap"><span class="fig-cap-t">八卡 HCCS 拓扑查询</span><span class="fig-cap-n">npu-smi 拓扑显示每对不同 NPU 的路径为 HCCS；H 表示经过 HCCS，不代表已确认物理直连。</span></figcaption><div class="fig-plate" tabindex="0" style="--fw:1100"><svg class="fig-svg" viewBox="0 0 1100 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="八卡 HCCS 拓扑查询矩阵"><rect x="20" y="20" width="1060" height="350" rx="12" fill="var(--kC)" stroke="var(--kn)"/><text x="50" y="55" font-size="17" font-weight="700" fill="var(--ka)">节点间路径</text><text x="190" y="60" font-size="12" fill="var(--kc)">目标 NPU</text><text x="210" y="84" text-anchor="middle" font-size="13" fill="var(--kc)">0</text><text x="168" y="120" text-anchor="middle" font-size="13" fill="var(--kc)">0</text><rect x="190" y="100" width="39" height="22" rx="3" fill="var(--ks)" stroke="var(--ko)"/><text x="209" y="116" text-anchor="middle" font-size="11" fill="var(--ka)">—</text><rect x="238" y="100" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="257" y="116" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="286" y="100" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="305" y="116" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="334" y="100" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="353" y="116" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="382" y="100" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="401" y="116" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="430" y="100" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="449" y="116" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="478" y="100" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="497" y="116" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="526" y="100" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="545" y="116" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><text x="258" y="84" text-anchor="middle" font-size="13" fill="var(--kc)">1</text><text x="168" y="150" text-anchor="middle" font-size="13" fill="var(--kc)">1</text><rect x="190" y="130" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="209" y="146" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="238" y="130" width="39" height="22" rx="3" fill="var(--ks)" stroke="var(--ko)"/><text x="257" y="146" text-anchor="middle" font-size="11" fill="var(--ka)">—</text><rect x="286" y="130" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="305" y="146" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="334" y="130" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="353" y="146" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="382" y="130" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="401" y="146" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="430" y="130" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="449" y="146" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="478" y="130" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="497" y="146" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="526" y="130" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="545" y="146" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><text x="306" y="84" text-anchor="middle" font-size="13" fill="var(--kc)">2</text><text x="168" y="180" text-anchor="middle" font-size="13" fill="var(--kc)">2</text><rect x="190" y="160" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="209" y="176" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="238" y="160" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="257" y="176" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="286" y="160" width="39" height="22" rx="3" fill="var(--ks)" stroke="var(--ko)"/><text x="305" y="176" text-anchor="middle" font-size="11" fill="var(--ka)">—</text><rect x="334" y="160" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="353" y="176" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="382" y="160" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="401" y="176" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="430" y="160" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="449" y="176" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="478" y="160" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="497" y="176" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="526" y="160" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="545" y="176" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><text x="354" y="84" text-anchor="middle" font-size="13" fill="var(--kc)">3</text><text x="168" y="210" text-anchor="middle" font-size="13" fill="var(--kc)">3</text><rect x="190" y="190" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="209" y="206" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="238" y="190" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="257" y="206" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="286" y="190" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="305" y="206" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="334" y="190" width="39" height="22" rx="3" fill="var(--ks)" stroke="var(--ko)"/><text x="353" y="206" text-anchor="middle" font-size="11" fill="var(--ka)">—</text><rect x="382" y="190" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="401" y="206" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="430" y="190" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="449" y="206" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="478" y="190" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="497" y="206" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="526" y="190" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="545" y="206" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><text x="402" y="84" text-anchor="middle" font-size="13" fill="var(--kc)">4</text><text x="168" y="240" text-anchor="middle" font-size="13" fill="var(--kc)">4</text><rect x="190" y="220" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="209" y="236" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="238" y="220" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="257" y="236" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="286" y="220" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="305" y="236" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="334" y="220" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="353" y="236" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="382" y="220" width="39" height="22" rx="3" fill="var(--ks)" stroke="var(--ko)"/><text x="401" y="236" text-anchor="middle" font-size="11" fill="var(--ka)">—</text><rect x="430" y="220" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="449" y="236" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="478" y="220" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="497" y="236" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="526" y="220" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="545" y="236" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><text x="450" y="84" text-anchor="middle" font-size="13" fill="var(--kc)">5</text><text x="168" y="270" text-anchor="middle" font-size="13" fill="var(--kc)">5</text><rect x="190" y="250" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="209" y="266" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="238" y="250" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="257" y="266" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="286" y="250" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="305" y="266" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="334" y="250" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="353" y="266" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="382" y="250" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="401" y="266" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="430" y="250" width="39" height="22" rx="3" fill="var(--ks)" stroke="var(--ko)"/><text x="449" y="266" text-anchor="middle" font-size="11" fill="var(--ka)">—</text><rect x="478" y="250" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="497" y="266" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="526" y="250" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="545" y="266" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><text x="498" y="84" text-anchor="middle" font-size="13" fill="var(--kc)">6</text><text x="168" y="300" text-anchor="middle" font-size="13" fill="var(--kc)">6</text><rect x="190" y="280" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="209" y="296" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="238" y="280" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="257" y="296" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="286" y="280" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="305" y="296" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="334" y="280" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="353" y="296" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="382" y="280" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="401" y="296" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="430" y="280" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="449" y="296" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="478" y="280" width="39" height="22" rx="3" fill="var(--ks)" stroke="var(--ko)"/><text x="497" y="296" text-anchor="middle" font-size="11" fill="var(--ka)">—</text><rect x="526" y="280" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="545" y="296" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><text x="546" y="84" text-anchor="middle" font-size="13" fill="var(--kc)">7</text><text x="168" y="330" text-anchor="middle" font-size="13" fill="var(--kc)">7</text><rect x="190" y="310" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="209" y="326" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="238" y="310" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="257" y="326" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="286" y="310" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="305" y="326" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="334" y="310" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="353" y="326" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="382" y="310" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="401" y="326" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="430" y="310" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="449" y="326" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="478" y="310" width="39" height="22" rx="3" fill="var(--ku)" stroke="var(--kk)"/><text x="497" y="326" text-anchor="middle" font-size="11" fill="var(--ka)">H</text><rect x="526" y="310" width="39" height="22" rx="3" fill="var(--ks)" stroke="var(--ko)"/><text x="545" y="326" text-anchor="middle" font-size="11" fill="var(--ka)">—</text><rect x="620" y="70" width="420" height="88" rx="6" fill="var(--kq)" stroke="var(--kd)"/><text x="640" y="100" font-size="16" font-weight="700" fill="var(--ka)">HCCS 链路查询</text><text x="640" y="128" font-size="13" fill="var(--kc)">报告 7 条 link 条目，每条 4 lane</text><rect x="620" y="177" width="420" height="88" rx="6" fill="var(--ku)" stroke="var(--kk)"/><text x="640" y="207" font-size="16" font-weight="700" fill="var(--ka)">链路 speed 字段：224</text><text x="640" y="235" font-size="13" fill="var(--kc)">原样记录工具字段，未推算实际带宽</text><text x="640" y="315" font-size="13" fill="var(--kc)">跨卡复制测量见下方表格；实际传输路径待确认。</text></svg></div><div class="fig-foot"><button class="fig-btn" type="button" aria-pressed="false">1 : 1</button></div></figure><p class="b910-note">拓扑和链路类别取自设备查询。每条 link 报告 4 个 lane，链路到具体对端的映射尚未核实。</p><details class="ascend-evidence"><summary><span>双向跨卡复制</span><small>64 / 256 MiB · 双向</small></summary>
+<div class="ascend-evidence-content">
+<p class="ascend-table-hint">横向滚动可查看全部列。</p><div class="b910-table-wrap ascend-table-scroll" tabindex="0" role="region" aria-label="实测明细表"><table class="b910-table"><thead><tr><th scope="col">方向</th><th scope="col">每次有效载荷</th><th scope="col">中位耗时</th><th scope="col">有效载荷带宽</th><th scope="col">结果</th></tr></thead><tbody><tr><td>正向</td><td>64 MiB</td><td>3.281 ms</td><td>20.45 GB/s</td><td>全量一致</td></tr><tr><td>反向</td><td>64 MiB</td><td>3.281 ms</td><td>20.46 GB/s</td><td>全量一致</td></tr><tr><td>正向</td><td>256 MiB</td><td>12.894 ms</td><td>20.82 GB/s</td><td>全量一致</td></tr><tr><td>反向</td><td>256 MiB</td><td>12.893 ms</td><td>20.82 GB/s</td><td>全量一致</td></tr></tbody></table></div><p class="b910-note">双向设备访问查询均成功。PyTorch <code>Tensor.copy_</code>，每组 5 次、7 组，双卡同步的主机墙钟计时，完整数据回读一致。框架内部使用何种链路或是否中转尚未独立确认，因此不能把该数直接称为 HCCS 链路峰值。</p>
+</div>
+</details>
+</section>
+</div>
+</details>
+</section><section class="sec" id="compute"><h3 class="sub-h">算力与实测</h3>
+<section class="bw-rating" aria-labelledby="compute-rates"><h4 id="compute-rates">算子与指令实测</h4><p id="compute-rates-note">表中区分框架算子、全局内存 AXPY 与单 AIC 指令探针。FP32 数值对照见下方摘要。</p><p class="ascend-table-hint">横向滚动可查看全部列。</p><div class="ascend-table-scroll" role="region" tabindex="0" aria-labelledby="compute-rates"><table class="ascend-reader-table hygon-table" aria-labelledby="compute-rates" aria-describedby="compute-rates-note"><thead><tr><th scope="col">项目</th><th scope="col">工作负载</th><th scope="col">实测吞吐</th></tr></thead><tbody>
+<tr><th scope="row">BF16 / FP16 矩阵</th><td class="">4096³ · torch.mm</td><td class="rating-measured">245.2 / 244.2 TFLOPS</td></tr>
+<tr><th scope="row">INT8 矩阵</th><td class="">4096³ · B 行主序 / 列主序视图</td><td class="rating-measured">415.8 / 484.8 TOPS</td></tr>
+<tr><th scope="row">FP32 矩阵</th><td class="">2048³ · HF32 关闭 / 开启</td><td class="rating-measured">64.6 / 94.1 TFLOPS</td></tr>
+<tr><th scope="row">FP32 AXPY</th><td class="">3 个 64 MiB 张量</td><td class="rating-measured">0.191 TFLOPS</td></tr>
+<tr><th scope="row">单 AIC Mmad</th><td class="">FP16 → FP32 · 16×16×16</td><td class="rating-measured">6.67 TFLOPS</td></tr>
+</tbody></table></div></section><div class="cgrid ascend-reader-perf"><figure class="chart"><figcaption class="chart-h"><span class="chart-t">INT8 4096³ · 布局对照</span><span class="chart-u">TOPS</span></figcaption><div class="bars"><div class="brow"><span class="bname">B 行主序</span><span class="btrack" aria-hidden="true"><span class="bfill" style="width:59.39%"></span></span><span class="bval">415.8</span></div>
+<div class="brow"><span class="bname">B 列主序视图</span><span class="btrack" aria-hidden="true"><span class="bfill" style="width:69.25%"></span></span><span class="bval">484.8</span></div></div></figure><figure class="chart"><figcaption class="chart-h"><span class="chart-t">64 MiB D2D · 轮换总工作集</span><span class="chart-u">GB/s</span></figcaption><div class="bars"><div class="brow"><span class="bname">128 MiB</span><span class="btrack" aria-hidden="true"><span class="bfill" style="width:32.18%"></span></span><span class="bval">869.0</span></div>
+<div class="brow"><span class="bname">256 MiB</span><span class="btrack" aria-hidden="true"><span class="bfill" style="width:22.34%"></span></span><span class="bval">603.3</span></div>
+<div class="brow"><span class="bname">512 MiB</span><span class="btrack" aria-hidden="true"><span class="bfill" style="width:22.05%"></span></span><span class="bval">595.4</span></div></div></figure></div><p class="note">INT8 计时包含框架算子与输出分配。复制每次有效载荷固定为 64 MiB，图中横向标签是全部源与目标缓冲的合计。算法对复用与带宽的依赖可参见论文的算子对照。<a href="https://arxiv.org/html/2607.20120#S5">Ascend to Science，§5</a></p>
+
+<details class="ascend-evidence"><summary><span>FP16 / BF16 矩阵乘明细</span><small>原测 · 6 项</small></summary>
+<div class="ascend-evidence-content">
+<p class="b910-note">PyTorch <code>torch.mm(out=)</code>，A、B 和输出均为所标精度，2MNK / 时间；输入为 −2 至 2 的整数。5 次预热，7 组，每组 8 或 20 次，表中为组均值的中位数。</p><p class="ascend-table-hint">横向滚动可查看全部列。</p><div class="b910-table-wrap ascend-table-scroll" tabindex="0" role="region" aria-label="实测明细表"><table class="b910-table"><thead><tr><th>输入与输出</th><th>矩阵 M × N × K</th><th>中位耗时</th><th>有效吞吐</th><th>结果检查</th></tr></thead><tbody><tr><td>FLOAT16</td><td>1,024³</td><td>18.4 μs</td><td><strong>116.6 TFLOPS</strong></td><td>抽查 3 行一致<small>CPU 完整 K 参考，按输出格式舍入</small></td></tr><tr><td>FLOAT16</td><td>2,048³</td><td>82.6 μs</td><td><strong>208.0 TFLOPS</strong></td><td>抽查 3 行一致<small>CPU 完整 K 参考，按输出格式舍入</small></td></tr><tr><td>FLOAT16</td><td>4,096³</td><td>559.9 μs</td><td><strong>245.5 TFLOPS</strong></td><td>抽查 3 行一致<small>CPU 完整 K 参考，按输出格式舍入</small></td></tr><tr><td>BFLOAT16</td><td>1,024³</td><td>18.5 μs</td><td><strong>116.1 TFLOPS</strong></td><td>抽查 3 行一致<small>CPU 完整 K 参考，按输出格式舍入</small></td></tr><tr><td>BFLOAT16</td><td>2,048³</td><td>82.7 μs</td><td><strong>207.8 TFLOPS</strong></td><td>抽查 3 行一致<small>CPU 完整 K 参考，按输出格式舍入</small></td></tr><tr><td>BFLOAT16</td><td>4,096³</td><td>558.9 μs</td><td><strong>245.9 TFLOPS</strong></td><td>抽查 3 行一致<small>CPU 完整 K 参考，按输出格式舍入</small></td></tr></tbody></table></div><p class="b910-note">另对 256³ 的 FP16、BF16、FP32 进行了 65,536 个输出的逐元素比较，均一致。结果是该算子和测试形状的实测吞吐，并非宣称指令峰值或所有数值范围的精度。</p>
+</div>
+</details>
+
+<details class="ascend-evidence"><summary><span>INT8 布局与轮换复制明细</span><small>9 项 · 7 组 · 样本范围</small></summary>
+<div class="ascend-evidence-content">
+<section class="memory-metrics" aria-labelledby="bw-aligned-samples"><h4 id="bw-aligned-samples">INT8 与轮换复制实测</h4><p id="bw-aligned-samples-note">7 组 NPU event 测量。INT8→INT32、scale=1、无 bias，输入整数 −3 至 3。128³ 全量验证，其他规模验证 3 行的完整 K。轮换复制的总工作集按源和目标合计。</p><p class="ascend-table-hint">横向滚动可查看全部列。</p><div class="ascend-table-scroll" role="region" tabindex="0" aria-labelledby="bw-aligned-samples"><table class="ascend-reader-table hygon-table" aria-labelledby="bw-aligned-samples" aria-describedby="bw-aligned-samples-note"><thead><tr><th scope="col">操作 / 范围</th><th scope="col">有效吞吐</th><th scope="col">中位 μs</th><th scope="col">7 组范围 μs</th><th scope="col">正确性</th></tr></thead><tbody>
+<tr><th scope="row">128³ · B 行主序</th><td class="">0.07 TOPS</td><td class="">64.36</td><td class="">61.87–67.66</td><td class="">128 行与 CPU 一致</td></tr>
+<tr><th scope="row">1,024³ · B 行主序</th><td class="">34.38 TOPS</td><td class="">62.47</td><td class="">61.60–64.47</td><td class="">3 行与 CPU 一致</td></tr>
+<tr><th scope="row">2,048³ · B 行主序</th><td class="">272.12 TOPS</td><td class="">63.13</td><td class="">62.19–65.68</td><td class="">3 行与 CPU 一致</td></tr>
+<tr><th scope="row">2,048³ · B 列主序视图</th><td class="">270.87 TOPS</td><td class="">63.42</td><td class="">62.19–66.63</td><td class="">3 行与 CPU 一致</td></tr>
+<tr><th scope="row">4,096³ · B 行主序</th><td class="">415.76 TOPS</td><td class="">330.57</td><td class="">329.13–331.14</td><td class="">3 行与 CPU 一致</td></tr>
+<tr><th scope="row">4,096³ · B 列主序视图</th><td class="">484.78 TOPS</td><td class="">283.50</td><td class="">281.52–283.95</td><td class="">3 行与 CPU 一致</td></tr>
+<tr><th scope="row">1 对缓冲 · 128 MiB 总量</th><td class="">869.0 GB/s</td><td class="">77.23</td><td class="">76.99–77.68</td><td class="">全量一致</td></tr>
+<tr><th scope="row">2 对缓冲 · 256 MiB 总量</th><td class="">603.3 GB/s</td><td class="">111.24</td><td class="">110.23–111.32</td><td class="">全量一致</td></tr>
+<tr><th scope="row">4 对缓冲 · 512 MiB 总量</th><td class="">595.4 GB/s</td><td class="">112.71</td><td class="">111.73–112.99</td><td class="">全量一致</td></tr>
+</tbody></table></div></section><p class="note"><a href="https://www.hiascend.com/en-sg/document/detail/en/Pytorch/2610/apiref/customapi/docs/en/custom_APIs/torch_npu/torch_npu-npu_quant_matmul.md">TorchNPU INT8 API</a></p>
+</div>
+</details>
+<section class="sec" id="evidence"><h3 class="sub-h">实测与 Profile</h3>
+<div id="same-probe"><h4>同协议实测</h4><p class="note">每项预热 5 次、测试 7 组，报告组均值的中位数和范围。</p><details class="ascend-evidence"><summary><span>同协议实测摘要</span><small>10 项 · 中位数及分组范围</small></summary>
+<div class="ascend-evidence-content">
+<p class="ascend-table-hint">横向滚动可查看全部列。</p><div class="ascend-table-scroll" tabindex="0" role="region" aria-label="同协议实测"><table class="ascend-evidence-table"><thead><tr><th scope="col">操作</th><th scope="col">吞吐或带宽</th><th scope="col">中位耗时（μs）</th><th scope="col">7 组耗时范围（μs）</th><th scope="col">校验</th></tr></thead><tbody>
+<tr><th scope="row">D2D · 16 MiB</th><td class="ascend-numeric">957.2 GB/s</td><td class="ascend-numeric">17.5</td><td class="ascend-numeric">16.6–21.1</td><td class="ascend-numeric">全量一致</td></tr>
+<tr><th scope="row">D2D · 64 MiB</th><td class="ascend-numeric">786.1 GB/s</td><td class="ascend-numeric">85.4</td><td class="ascend-numeric">82.6–85.6</td><td class="ascend-numeric">全量一致</td></tr>
+<tr><th scope="row">D2D · 256 MiB</th><td class="ascend-numeric">614.5 GB/s</td><td class="ascend-numeric">436.8</td><td class="ascend-numeric">435.2–437.7</td><td class="ascend-numeric">全量一致</td></tr>
+<tr><th scope="row">H2D · 64 MiB</th><td class="ascend-numeric">22.2 GB/s</td><td class="ascend-numeric">3028.3</td><td class="ascend-numeric">3005.8–8206.5</td><td class="ascend-numeric">全量一致</td></tr>
+<tr><th scope="row">D2H · 64 MiB</th><td class="ascend-numeric">20.2 GB/s</td><td class="ascend-numeric">3324.1</td><td class="ascend-numeric">3320.1–7756.7</td><td class="ascend-numeric">全量一致</td></tr>
+<tr><th scope="row">FP16 · 4096³</th><td class="ascend-numeric">244.2 TFLOPS</td><td class="ascend-numeric">562.7</td><td class="ascend-numeric">561.9–563.7</td><td class="ascend-numeric">抽查 3 行一致</td></tr>
+<tr><th scope="row">BF16 · 4096³</th><td class="ascend-numeric">245.2 TFLOPS</td><td class="ascend-numeric">560.5</td><td class="ascend-numeric">560.0–562.0</td><td class="ascend-numeric">抽查 3 行一致</td></tr>
+<tr><th scope="row">FP32 · 2048³ · HF32 关闭</th><td class="ascend-numeric">64.6 TFLOPS</td><td class="ascend-numeric">265.8</td><td class="ascend-numeric">265.3–277.1</td><td class="ascend-numeric">3 行最大绝对误差 4.25e-05</td></tr>
+<tr><th scope="row">FP32 · 2048³ · HF32 开启</th><td class="ascend-numeric">94.1 TFLOPS</td><td class="ascend-numeric">182.5</td><td class="ascend-numeric">182.4–184.8</td><td class="ascend-numeric">3 行最大绝对误差 0.0075</td></tr>
+<tr><th scope="row">FP32 AXPY · 3 × 64 MiB</th><td class="ascend-numeric">0.191 TFLOPS</td><td class="ascend-numeric">175.9</td><td class="ascend-numeric">174.7–176.4</td><td class="ascend-numeric">全量一致</td></tr>
+</tbody></table></div><p class="note">设备内复制、GEMM、AXPY 使用 NPU event。主机复制使用墙钟计时，每组后同步。带宽按单份有效载荷，GEMM 按 2MNK，AXPY 按每元素 2 FLOP。</p>
+</div>
+</details></div><details class="ascend-evidence"><summary><span>既有实测与 Profile</span><small>矩阵 · 向量 · 缓存</small></summary>
+<div class="ascend-evidence-content">
+<section class="sec" id="followup"><h3 class="sub-h">补充探针：矩阵、向量与存储</h3><p class="b910-note">4 次预热，7 组 NPU event 计时。先计算组内平均耗时，再取中位数。</p><details class="ascend-evidence"><summary><span>FP32 与 INT8 矩阵乘</span><small>7 项 · 按尺寸</small></summary>
+<div class="ascend-evidence-content">
+<p class="ascend-table-hint">横向滚动可查看全部列。</p><div class="b910-table-wrap ascend-table-scroll" tabindex="0" role="region" aria-label="实测明细表"><table class="b910-table"><thead><tr><th scope="col">输入 / 输出</th><th scope="col">M × N × K</th><th scope="col">中位耗时</th><th scope="col">有效吞吐</th><th scope="col">结果检查</th></tr></thead><tbody><tr><td>FP32 → FP32</td><td>1,024³</td><td>41.7 μs</td><td>51.5 TFLOPS</td><td>抽查 3 行<small>CPU 参考，完整 K</small></td></tr><tr><td>FP32 → FP32</td><td>2,048³</td><td>264.1 μs</td><td>65.1 TFLOPS</td><td>抽查 3 行<small>CPU 参考，完整 K</small></td></tr><tr><td>FP32 → FP32</td><td>4,096³</td><td>2077.9 μs</td><td>66.1 TFLOPS</td><td>抽查 3 行<small>CPU 参考，完整 K</small></td></tr><tr><td>INT8 → INT32</td><td>128³</td><td>61.9 μs</td><td>0.1 TOPS</td><td>全量<small>CPU 参考，完整 K</small></td></tr><tr><td>INT8 → INT32</td><td>1,024³</td><td>62.4 μs</td><td>34.4 TOPS</td><td>抽查 3 行<small>CPU 参考，完整 K</small></td></tr><tr><td>INT8 → INT32</td><td>2,048³</td><td>61.6 μs</td><td>278.9 TOPS</td><td>抽查 3 行<small>CPU 参考，完整 K</small></td></tr><tr><td>INT8 → INT32</td><td>4,096³</td><td>350.7 μs</td><td>391.9 TOPS</td><td>抽查 3 行<small>CPU 参考，完整 K</small></td></tr></tbody></table></div><p class="b910-note">FP32 为框架默认模式的 <code>torch.mm(out=)</code>，仅用小整数输入校验，不能据此确定非整数精度模式或原生指令峰值。INT8 使用 <code>npu_quant_matmul</code>，ND 布局、scale=1、无 bias，INT32 输出；包含算子调用和输出分配，不是裸指令峰值。128³ 全量校验，大尺寸抽查 3 行。</p>
+</div>
+</details>
+<details class="ascend-evidence"><summary><span>FP32 AXPY · 全局内存工作集</span><small>3 个 64 MiB 张量</small></summary>
+<div class="ascend-evidence-content">
+<p class="ascend-table-hint">横向滚动可查看全部列。</p><div class="b910-table-wrap ascend-table-scroll" tabindex="0" role="region" aria-label="实测明细表"><table class="b910-table"><thead><tr><th scope="col">运算</th><th scope="col">数据量</th><th scope="col">中位耗时</th><th scope="col">有效算术吞吐</th><th scope="col">逻辑流量</th></tr></thead><tbody><tr><td>z = x + 2y</td><td>3 个 64 MiB 张量</td><td>174.2 μs</td><td>0.193 TFLOPS</td><td>1155 GB/s</td></tr></tbody></table></div><p class="b910-note">按每元素 2 FLOP、两次输入与一次输出估算逻辑字节，结果受读写和缓存影响，不能视为向量单元的指令峰值。16,777,216 个结果逐元素验证。</p>
+</div>
+</details>
+<details class="ascend-evidence"><summary><span>复制工作集扫描</span><small>1–512 MiB · 7 项</small></summary>
+<div class="ascend-evidence-content">
+<p class="ascend-table-hint">横向滚动可查看全部列。</p><div class="b910-table-wrap ascend-table-scroll" tabindex="0" role="region" aria-label="实测明细表"><table class="b910-table"><thead><tr><th scope="col">每个张量大小</th><th scope="col">中位耗时</th><th scope="col">有效载荷带宽</th><th scope="col">校验</th></tr></thead><tbody><tr><td>1 MiB</td><td>15.7 μs</td><td>66.6 GB/s</td><td>全量一致</td></tr><tr><td>4 MiB</td><td>16.6 μs</td><td>252.5 GB/s</td><td>全量一致</td></tr><tr><td>16 MiB</td><td>16.6 μs</td><td>1009.6 GB/s</td><td>全量一致</td></tr><tr><td>64 MiB</td><td>97.9 μs</td><td>685.3 GB/s</td><td>全量一致</td></tr><tr><td>128 MiB</td><td>218.9 μs</td><td>613.2 GB/s</td><td>全量一致</td></tr><tr><td>256 MiB</td><td>437.9 μs</td><td>613.0 GB/s</td><td>全量一致</td></tr><tr><td>512 MiB</td><td>857.4 μs</td><td>626.2 GB/s</td><td>全量一致</td></tr></tbody></table></div><p class="b910-note">源和目标各一份，表格以单份有效载荷计算；1–16 MiB 的短任务更受调用与缓存影响。不同工作集结果不等于各级缓存独立带宽，不能单凭拐点判定缓存容量。</p>
+</div>
+</details>
+<details class="ascend-evidence"><summary><span>主机与设备传输</span><small>64 MiB pinned · 双向</small></summary>
+<div class="ascend-evidence-content">
+<p class="ascend-table-hint">横向滚动可查看全部列。</p><div class="b910-table-wrap ascend-table-scroll" tabindex="0" role="region" aria-label="实测明细表"><table class="b910-table"><thead><tr><th scope="col">方向</th><th scope="col">每次中位耗时</th><th scope="col">有效载荷带宽</th><th scope="col">7 组耗时范围</th></tr></thead><tbody><tr><td>主机 → NPU</td><td>3.120 ms</td><td>21.5 GB/s</td><td>3.104–9.223 ms</td></tr><tr><td>NPU → 主机</td><td>3.502 ms</td><td>19.2 GB/s</td><td>3.462–4.608 ms</td></tr></tbody></table></div><p class="b910-note">64 MiB pinned 主机内存，异步 copy，每组 5 次后同步，以主机墙钟计时，全部数据核对一致。此处报告复制中位数。</p>
+</div>
+</details>
+</section>
+<section class="sec" id="deep-probes"><h3 class="sub-h">缓存访问与原生计算探针</h3><p class="b910-note">计时器以长循环标定约 49.86 MHz，以下时间采用该频率估计换算。</p><details class="ascend-evidence"><summary><span>GM → UB 依赖搬运：地址范围扫描</span><small>32 B · 5 个地址跨度</small></summary>
+<div class="ascend-evidence-content">
+<p class="ascend-table-hint">横向滚动可查看全部列。</p><div class="b910-table-wrap ascend-table-scroll" tabindex="0" role="region" aria-label="实测明细表"><table class="b910-table"><thead><tr><th scope="col">地址范围</th><th scope="col">每次净耗时中位数</th><th scope="col">64 组范围</th><th scope="col">样本</th></tr></thead><tbody><tr><td>1 MiB</td><td>139.0 ns</td><td>138.0–166.7 ns</td><td>64 组</td></tr><tr><td>16 MiB</td><td>141.3 ns</td><td>140.0–233.0 ns</td><td>64 组</td></tr><tr><td>64 MiB</td><td>151.5 ns</td><td>140.3–224.2 ns</td><td>64 组</td></tr><tr><td>256 MiB</td><td>193.7 ns</td><td>172.2–240.5 ns</td><td>64 组</td></tr><tr><td>512 MiB</td><td>200.4 ns</td><td>187.8–263.4 ns</td><td>64 组</td></tr></tbody></table></div><p class="b910-note">AIV 每次搬运 32 B 并等待 MTE2 完成，读回值参与生成下一地址；地址按 4 KiB 间隔分布，主测减去不发 MTE2 的对照，再除以 1,024 次。这个数字包含同步与地址依赖开销；地址跨度不等于实际缓存占用，不能直接当成独立 L2 或 HBM 命中延迟，也不能由此判断 L2 容量。</p>
+</div>
+</details>
+<details class="ascend-evidence"><summary><span>Cube Mmad 单核吞吐</span><small>单 AIC · 6.67 TFLOPS</small></summary>
+<div class="ascend-evidence-content">
+<p class="ascend-table-hint">横向滚动可查看全部列。</p><div class="b910-table-wrap ascend-table-scroll" tabindex="0" role="region" aria-label="实测明细表"><table class="b910-table"><thead><tr><th scope="col">路径</th><th scope="col">每组 Mmad</th><th scope="col">计时计数中位数</th><th scope="col">有效吞吐</th><th scope="col">数值验证</th></tr></thead><tbody><tr><td>FP16 × FP16 → FP32</td><td>4 条 L0C lane × 1,024 轮</td><td>251 计时器 tick</td><td>6.67 TFLOPS / AIC</td><td>1,024 个输出全部一致</td></tr></tbody></table></div><p class="b910-note">Ascend C <code>Mmad</code> 16 × 16 × 16，单 AIC，操作数常驻 L0，按一次乘加计 2 FLOP；256 组。4 条 lane 跨轮复用 L0C，含写后写依赖、循环与同步开销；没有证明达到峰值，也未完成机器指令反汇编。校时依赖主机墙钟近似，本数值仅用于此探针口径。</p>
+</div>
+</details>
+<details class="ascend-evidence"><summary><span>FP32 与 HF32 数值对照</span><small>两种尺寸 · CPU FP64 参考</small></summary>
+<div class="ascend-evidence-content">
+<p class="ascend-table-hint">横向滚动可查看全部列。</p><div class="b910-table-wrap ascend-table-scroll" tabindex="0" role="region" aria-label="实测明细表"><table class="b910-table"><thead><tr><th scope="col">M × N × K</th><th scope="col">allow_hf32</th><th scope="col">有效吞吐</th><th scope="col">最大绝对误差</th><th scope="col">平均绝对误差</th><th scope="col">校验范围</th></tr></thead><tbody><tr><td>256³</td><td>关闭</td><td>1.32 TFLOPS</td><td>2.32e-05</td><td>1.63e-06</td><td>65,536 个</td></tr><tr><td>256³</td><td>开启</td><td>1.47 TFLOPS</td><td>0.0112</td><td>0.00188</td><td>65,536 个</td></tr><tr><td>2,048³</td><td>关闭</td><td>64.84 TFLOPS</td><td>0.00012</td><td>1.3e-05</td><td>6,144 个</td></tr><tr><td>2,048³</td><td>开启</td><td>94.67 TFLOPS</td><td>0.0239</td><td>0.00527</td><td>6,144 个</td></tr></tbody></table></div><p class="b910-note">相同随机 FP32 输入，对照 CPU FP64 矩阵乘；256³ 全量核对，2048³ 检查 3 行。7 组，每组 8 次，NPU event 计时。误差是这一组输入的观察值，不能推广为所有输入或模型精度。</p><p class="b910-note">Ascend C 探针基于 <a href="https://github.com/RinShiina/ascend-mubench/tree/345bf3b27acff472156984ee8d644e59730c4038">ascend-mubench，修订 345bf3b</a>，在独立目录限定设备、移除设备重置、补充输出核对并修改地址范围扫描。</p>
+</div>
+</details>
+</section>
+<section class="sec" id="profile"><h3 class="sub-h">Profile：算子落在哪类核</h3>
+<p class="note">已发布的 Profile 摘要中 MatMulV3 / MatMulV2 和量化矩阵乘落在 AI_CORE，TensorMove 和 Axpy 落在 AI_VECTOR_CORE。</p>
+<details class="ascend-evidence"><summary><span>Profile 算子与核心类型</span><small>两批实验 · 算子与执行类型</small></summary>
+<div class="ascend-evidence-content">
+<p class="b910-note">在另一张同型号空闲卡上采集，CANN msprof · PipeUtilization；BF16 2048³ 矩阵乘及 8 MiB 张量复制各执行 4 次。以下是本次调用的记录。</p><p class="ascend-table-hint">横向滚动可查看全部列。</p><div class="b910-table-wrap ascend-table-scroll" tabindex="0" role="region" aria-label="实测明细表"><table class="b910-table"><thead><tr><th>PyTorch 操作</th><th>Profile 算子</th><th>核心类型 / block 数</th><th>平均任务耗时</th></tr></thead><tbody><tr><td>torch.mm</td><td>MatMulV3</td><td>AI_CORE · 20</td><td>82.112 μs</td></tr><tr><td>Tensor.copy_</td><td>TensorMove</td><td>AI_VECTOR_CORE · 40</td><td>8.570 μs</td></tr></tbody></table></div><h4>补充 profile · 2048³ FP32 与 INT8</h4><p class="ascend-table-hint">横向滚动可查看全部列。</p><div class="b910-table-wrap ascend-table-scroll" tabindex="0" role="region" aria-label="实测明细表"><table class="b910-table"><thead><tr><th scope="col">操作</th><th scope="col">profile 算子</th><th scope="col">核心类型</th><th scope="col">调用次数 / 平均任务耗时</th></tr></thead><tbody><tr><td>FP32 torch.mm</td><td>MatMulV2</td><td>AI_CORE</td><td>4 次 · 264.965 μs</td></tr><tr><td>INT8 npu_quant_matmul</td><td>QuantBatchMatmulV3</td><td>AI_CORE</td><td>4 次 · 49.887 μs</td></tr><tr><td>FP32 AXPY</td><td>Axpy</td><td>AI_VECTOR_CORE</td><td>4 次 · 13.335 μs</td></tr></tbody></table></div><p class="b910-note">这次 profile 使用 2048³ 或 2048² 输入，全 1 数据；它证明本次调用落在报告的核类型，不单凭 profiler 名称断言原生指令。。</p><p class="b910-note">profile 跟踪有采集开销，任务耗时与上方 event 批量计时不是同一种口径。Block 数是该次算子启动的任务配置，不能单凭它推断物理布局或所有算子的调度方式。</p>
+</div>
+</details>
+</section>
+</div>
+</details>
+</section>
+</section>
+<section class="sec" id="method"><h3 class="sub-h">参数表</h3>
+<div class="dtable">
+<div class="dt-group">芯片</div>
+<div class="dt-row"><div class="dt-k">架构与目标</div><div class="dt-v">AIC-C-220（NpuArch 2201），芯片型号为 Ascend910B4-1。</div><div class="dt-s"><span class="tag t-q">查询</span></div></div>
+<div class="dt-row"><div class="dt-k">核数</div><div class="dt-v">单卡 20 个 Cube 核（AIC）和 40 个 Vector 核（AIV），计算核数量配比为 1:2。</div><div class="dt-s"><span class="tag t-q">查询</span></div></div>
+<div class="dt-row"><div class="dt-k">任务调度</div><div class="dt-v">平台配置使用 FFTS+。AIC 与 AIV 分开调度，各核有独立的 Scalar。</div><div class="dt-s"><span class="tag t-s">SDK</span><span class="tag t-a">架构</span></div></div>
+<div class="dt-row"><div class="dt-k">启动块数</div><div class="dt-v">BF16 2048³ 矩阵乘报告 20 个 block，8 MiB 张量复制报告 40 个 block。两项为对应算子的启动配置。</div><div class="dt-s"><span class="tag t-m">实测</span></div></div>
+<div class="dt-row"><div class="dt-k">额定功耗</div><div class="dt-v">待查。</div><div class="dt-s"></div></div>
+<div class="dt-group">AI Core</div>
+<div class="dt-row"><div class="dt-k">核内流水线</div><div class="dt-v">AIC 的典型搬运路径为 GM → L1 → L0A / L0B → Cube → L0C。FixPipe 搬出结果。AIV 的典型路径为 GM → UB → Vector → UB → GM。</div><div class="dt-s"><span class="tag t-a">架构</span></div></div>
+<div class="dt-row"><div class="dt-k">流水线同步</div><div class="dt-v"><code>SetFlag</code> / <code>WaitFlag</code> 管理跨流水线的依赖，<code>PipeBarrier</code> 约束同一流水线中的操作顺序。</div><div class="dt-s"><span class="tag t-a">架构</span></div></div>
+<div class="dt-row"><div class="dt-k">Cube 单元</div><div class="dt-v">单 AIC 的 16 × 16 × 16 Mmad（FP16 → FP32）探针实测 6.67 TFLOPS。计时包括循环、同步和 L0C 复用开销。</div><div class="dt-s"><span class="tag t-m">实测</span></div></div>
+<div class="dt-row"><div class="dt-k">算子调度</div><div class="dt-v">Profile 中，<code>MatMulV2</code>、<code>MatMulV3</code> 和 <code>QuantBatchMatmulV3</code> 由 AI_CORE 执行。<code>Axpy</code> 和 <code>TensorMove</code> 由 AI_VECTOR_CORE 执行。</div><div class="dt-s"><span class="tag t-m">实测</span></div></div>
+<div class="dt-group">存储</div>
+<div class="dt-row"><div class="dt-k">L1 与 L0</div><div class="dt-v">每 AIC 有 512 KiB L1、各 64 KiB 的 L0A 和 L0B，以及 128 KiB L0C。由软件显式管理。</div><div class="dt-s"><span class="tag t-s">SDK</span></div></div>
+<div class="dt-row"><div class="dt-k">UB</div><div class="dt-v">每 AIV 有 192 KiB UB，用于向量运算的数据输入与结果。</div><div class="dt-s"><span class="tag t-s">SDK</span></div></div>
+<div class="dt-row"><div class="dt-k">L2</div><div class="dt-v">设备共享末级缓存。平台配置为 176,160,768 B（168 MiB）。</div><div class="dt-s"><span class="tag t-s">SDK</span></div></div>
+<div class="dt-row"><div class="dt-k">显存</div><div class="dt-v">HBM 容量为 65,536 MB，沿用管理工具的报告单位。</div><div class="dt-s"><span class="tag t-q">查询</span></div></div>
+<div class="dt-row"><div class="dt-k">设备内复制</div><div class="dt-v">256 MiB D2D 复制实测 614.5 GB/s 有效载荷，按读写合计约 1.229 TB/s。</div><div class="dt-s"><span class="tag t-m">实测</span></div></div>
+<div class="dt-row"><div class="dt-k">依赖搬运延迟</div><div class="dt-v">MTE2 每次搬运 32 B 到 UB。64 MiB 和 512 MiB 地址跨度对应的中位耗时分别为 151.5 ns 和 200.4 ns，均包含同步开销。<a href="#deep-probes">查看工作集扫描</a></div><div class="dt-s"><span class="tag t-m">实测</span></div></div>
+<div class="dt-group">算力</div>
+<div class="dt-row"><div class="dt-k">BF16 / FP16 GEMM</div><div class="dt-v">4096³ 的 <code>torch.mm</code> 分别实测 245.2 和 244.2 TFLOPS。</div><div class="dt-s"><span class="tag t-m">实测</span></div></div>
+<div class="dt-row"><div class="dt-k">INT8 矩阵</div><div class="dt-v">4096³ INT8→INT32 算子，B 矩阵采用行主序时为 415.8 TOPS，采用列主序视图时为 484.8 TOPS。<a href="#bw-aligned-samples">查看分组实测</a></div><div class="dt-s"><span class="tag t-m">实测</span></div></div>
+<div class="dt-row"><div class="dt-k">FP32 矩阵与 HF32</div><div class="dt-v">2048³ 的 <code>torch.mm</code> 在 HF32 关闭、开启时分别实测 64.6、94.1 TFLOPS。</div><div class="dt-s"><span class="tag t-m">实测</span></div></div>
+<div class="dt-row"><div class="dt-k">FP32 向量</div><div class="dt-v">3 个 64 MiB 张量的 AXPY 实测 0.191 TFLOPS，使用全局内存工作集。</div><div class="dt-s"><span class="tag t-m">实测</span></div></div>
+<div class="dt-group">互连</div>
+<div class="dt-row"><div class="dt-k">HCCS 拓扑</div><div class="dt-v">八卡节点中，设备查询报告每对异卡均经 HCCS 可达。</div><div class="dt-s"><span class="tag t-q">查询</span></div></div>
+<div class="dt-row"><div class="dt-k">跨卡复制</div><div class="dt-v">256 MiB 框架复制分别测量两个方向，有效载荷带宽均为 20.82 GB/s。<a href="#interconnect">查看互连实测</a></div><div class="dt-s"><span class="tag t-m">实测</span></div></div>
+<div class="dt-row"><div class="dt-k">主机复制</div><div class="dt-v">64 MiB 页锁定主机内存，H2D 实测 22.2 GB/s，D2H 实测 20.2 GB/s。</div><div class="dt-s"><span class="tag t-m">实测</span></div></div>
+</div>
+
+<details class="ascend-evidence"><summary><span>公开资料与对应口径</span><small>架构 · 容量 · 拓扑 · Profile</small></summary>
+<div class="ascend-evidence-content">
+<ul class="deflist"><li><span class="k">架构</span><span class="v"><a href="https://www.hiascend.com/en-sg/document/detail/en/CANNCommunityEdition/910/programug/Ascendcopdevg/docs/en/guide/programming_guide/advanced_programming/hardware_implementation/basic_architecture.md">Cube / Vector 分离模式与典型流水</a></span></li><li><span class="k">芯片规格</span><span class="v"><a href="https://www.hiascend.com/doc_center/source/en/CANNCommunityEdition/900/API/ascendcopapi/atlasascendc_api_07_1030.html">GetCoreNumAic</a> · <a href="https://www.hiascend.com/en-sg/document/detail/en/canncommercial/800/apiref/ascendcopapi/atlasascendc_api_07_1034.html">GetCoreMemSize（字节）</a></span></li><li><span class="k">互连</span><span class="v"><a href="https://www.hiascend.com/doc_center/source/zh/HDK/2610/A2/A2npu/npusmi_0072.html">本代拓扑字段与查询口径</a></span></li><li><span class="k">Profiler</span><span class="v"><a href="https://www.hiascend.com/doc_center/source/en/CANNCommunityEdition/910/devaids/Profiling/atlasprofiling_16_0069.html">msprof 指令利用率与产品支持字段</a></span></li></ul>
+</div>
+</details>
+
+</section></section></main><footer class="hardware-footer wrap"><span>© 2026 ZIXU WANG / HARDWARE REFERENCE</span><a href="#hardware-main">回到正文 ↑</a></footer></body></html>

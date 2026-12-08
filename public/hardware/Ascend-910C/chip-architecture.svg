@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig-svg" viewBox="0 0 1100 551" role="img" aria-labelledby="ascend-910c-chip-title ascend-910c-chip-desc" font-family="Inter, Microsoft YaHei, Noto Sans SC, sans-serif">
+  <title id="ascend-910c-chip-title">Ascend 910C 双 die 模组与节点互连</title>
+  <desc id="ascend-910c-chip-desc">模组内两个 die 通过 SIO 相连，各自包含 24 个 Cube 核、48 个 Vector 核、L2 和 HBM。模组间由 HCCS 交换机连接。图中标注 SIO、HCCS 和主机复制带宽。</desc>
+  <defs><marker id="ascend-910c-chip-line-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kn,#9aa5b1)"/></marker><marker id="ascend-910c-chip-line-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kn,#9aa5b1)"/></marker><marker id="ascend-910c-chip-blue-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--ke,#2469bd)"/></marker><marker id="ascend-910c-chip-blue-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--ke,#2469bd)"/></marker><marker id="ascend-910c-chip-cube-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kg,#996513)"/></marker><marker id="ascend-910c-chip-cube-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kg,#996513)"/></marker><marker id="ascend-910c-chip-vector-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kd,#147554)"/></marker><marker id="ascend-910c-chip-vector-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kd,#147554)"/></marker><marker id="ascend-910c-chip-fabric-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kf,#b34f29)"/></marker><marker id="ascend-910c-chip-fabric-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kf,#b34f29)"/></marker><marker id="ascend-910c-chip-dram-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kj,#594aa2)"/></marker><marker id="ascend-910c-chip-dram-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kj,#594aa2)"/></marker></defs>
+  <rect width="1100" height="551" fill="var(--kE,#fff)"/>
+  <rect x="23" y="18" width="1054" height="330" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--kn,#9aa5b1)"/>
+  <text x="39" y="45" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">Ascend 910C · 一个模组，两个计算 die</text>
+  <text x="1058" y="45" font-size="13" font-weight="600" text-anchor="end" fill="var(--kc,#59616d)">AIC-C-220 / NpuArch 2201</text>
+  <rect x="43" y="67" width="378" height="260" rx="8" fill="var(--kE,#fff)" stroke="var(--kn,#9aa5b1)"/>
+  <text x="59" y="94" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">Die 0</text>
+  <g data-paths="compute">
+  <rect x="57" y="107" width="167" height="54" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="140.5" y="127" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">24 AIC</text>
+  <text x="140.5" y="145" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">Cube 矩阵运算</text>
+  <rect x="240" y="107" width="167" height="54" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="323.5" y="127" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">48 AIV</text>
+  <text x="323.5" y="145" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">Vector 向量运算</text>
+  <text x="232" y="186" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">AI CPU ×6 · FFTS+ 调度</text>
+  </g>
+  <g data-paths="compute memory">
+  <path d="M142 162 V202" fill="none" stroke="var(--ke,#2469bd)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-chip-blue-end)" marker-start="url(#ascend-910c-chip-blue-start)"/>
+  <path d="M324 162 V202" fill="none" stroke="var(--ke,#2469bd)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-chip-blue-end)" marker-start="url(#ascend-910c-chip-blue-start)"/>
+  </g>
+  <g data-paths="memory">
+  <rect x="57" y="203" width="350" height="41" rx="4" fill="var(--ku,#e3ecf8)" stroke="var(--ke,#2469bd)"/>
+  <text x="232.0" y="228.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">L2 Cache · 192 MB</text>
+  <path d="M232 244 V268" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-chip-dram-end)" marker-start="url(#ascend-910c-chip-dram-start)"/>
+  <rect x="57" y="268" width="350" height="48" rx="4" fill="var(--kA,#ece9f7)" stroke="var(--kj,#594aa2)"/>
+  <text x="232.0" y="288" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">HBM · 65,536 MiB</text>
+  <text x="232.0" y="306" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">本 die 容量 · 1600 MHz</text>
+  </g>
+  <rect x="679" y="67" width="378" height="260" rx="8" fill="var(--kE,#fff)" stroke="var(--kn,#9aa5b1)"/>
+  <text x="695" y="94" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">Die 1</text>
+  <g data-paths="compute">
+  <rect x="693" y="107" width="167" height="54" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="776.5" y="127" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">24 AIC</text>
+  <text x="776.5" y="145" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">Cube 矩阵运算</text>
+  <rect x="876" y="107" width="167" height="54" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="959.5" y="127" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">48 AIV</text>
+  <text x="959.5" y="145" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">Vector 向量运算</text>
+  <text x="868" y="186" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">AI CPU ×6 · FFTS+ 调度</text>
+  </g>
+  <g data-paths="compute memory">
+  <path d="M778 162 V202" fill="none" stroke="var(--ke,#2469bd)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-chip-blue-end)" marker-start="url(#ascend-910c-chip-blue-start)"/>
+  <path d="M960 162 V202" fill="none" stroke="var(--ke,#2469bd)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-chip-blue-end)" marker-start="url(#ascend-910c-chip-blue-start)"/>
+  </g>
+  <g data-paths="memory">
+  <rect x="693" y="203" width="350" height="41" rx="4" fill="var(--ku,#e3ecf8)" stroke="var(--ke,#2469bd)"/>
+  <text x="868.0" y="228.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">L2 Cache · 192 MB</text>
+  <path d="M868 244 V268" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-chip-dram-end)" marker-start="url(#ascend-910c-chip-dram-start)"/>
+  <rect x="693" y="268" width="350" height="48" rx="4" fill="var(--kA,#ece9f7)" stroke="var(--kj,#594aa2)"/>
+  <text x="868.0" y="288" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">HBM · 65,536 MiB</text>
+  <text x="868.0" y="306" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">本 die 容量 · 1600 MHz</text>
+  </g>
+  <g data-paths="sio">
+  <text x="550" y="131" font-size="16" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">SIO · 同模组</text>
+  <path d="M421 165 H679" fill="none" stroke="var(--kf,#b34f29)" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#ascend-910c-chip-fabric-end)" marker-start="url(#ascend-910c-chip-fabric-start)"/>
+  <text x="550" y="193" font-size="13" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">单向实测 178 GB/s</text>
+  <text x="550" y="215" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">论文链路标称 270 GB/s / 方向</text>
+  </g>
+  <g data-paths="host">
+  <path d="M232 348 V391" fill="none" stroke="var(--kn,#9aa5b1)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-chip-line-end)" marker-start="url(#ascend-910c-chip-line-start)" stroke-dasharray="5 4"/>
+  <rect x="23" y="392" width="422" height="105" rx="8" fill="var(--kx,#f1f2f4)" stroke="var(--kn,#9aa5b1)"/>
+  <text x="39" y="419" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">主机内存 · pinned</text>
+  <text x="39" y="448" font-size="14" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">主机 → die 59 GB/s · die → 主机 42 GB/s</text>
+  <text x="39" y="478" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">复制实测 · 虚线表示逻辑路径</text>
+  </g>
+  <g data-paths="switch">
+  <path d="M868 348 V391" fill="none" stroke="var(--kf,#b34f29)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-chip-fabric-end)" marker-start="url(#ascend-910c-chip-fabric-start)"/>
+  <rect x="529" y="392" width="547" height="105" rx="8" fill="var(--ky,#fdeee6)" stroke="var(--kf,#b34f29)"/>
+  <text x="545" y="419" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">HCCS_SW · 跨模组交换</text>
+  <text x="548" y="448" font-size="14" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">跨模组复制 · 单向实测 137 GB/s</text>
+  <text x="548" y="478" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">交换机连接不同模组</text>
+  </g>
+  <text x="24" y="531" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">按逻辑连接绘制 · 核数与 HBM 容量均按单 die</text>
+</svg>

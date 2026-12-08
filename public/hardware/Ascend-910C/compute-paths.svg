@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig-svg" viewBox="0 0 1100 682" role="img" aria-labelledby="ascend-910c-core-title ascend-910c-core-desc" font-family="Inter, Microsoft YaHei, Noto Sans SC, sans-serif">
+  <title id="ascend-910c-core-title">Ascend 910C 核内计算与搬运流水</title>
+  <desc id="ascend-910c-core-desc">左边是独立的 AIC 矩阵流水，右边是 AIV 向量流水。顶部是 GM 和 Cube 到 Vector 的工作区交接。紫色虚线表示两类核各自从 GM 取指，经 ICache 进入 Scalar。</desc>
+  <defs><marker id="ascend-910c-core-line-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kn,#9aa5b1)"/></marker><marker id="ascend-910c-core-line-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kn,#9aa5b1)"/></marker><marker id="ascend-910c-core-blue-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--ke,#2469bd)"/></marker><marker id="ascend-910c-core-blue-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--ke,#2469bd)"/></marker><marker id="ascend-910c-core-cube-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kg,#996513)"/></marker><marker id="ascend-910c-core-cube-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kg,#996513)"/></marker><marker id="ascend-910c-core-vector-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kd,#147554)"/></marker><marker id="ascend-910c-core-vector-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kd,#147554)"/></marker><marker id="ascend-910c-core-fabric-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kf,#b34f29)"/></marker><marker id="ascend-910c-core-fabric-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kf,#b34f29)"/></marker><marker id="ascend-910c-core-dram-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kj,#594aa2)"/></marker><marker id="ascend-910c-core-dram-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kj,#594aa2)"/></marker></defs>
+  <rect width="1100" height="682" fill="var(--kE,#fff)"/>
+  <rect x="23" y="21" width="1054" height="104" rx="6" fill="var(--ku,#e3ecf8)" stroke="var(--ke,#2469bd)"/>
+  <text x="42" y="49" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">GM 地址空间</text>
+  <text x="42" y="70" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">HBM 后备 · L2 缓存 GM 访问</text>
+  <text x="1057" y="49" font-size="12" font-weight="400" text-anchor="end" fill="var(--kc,#59616d)">共享地址空间 / 按需显式搬入核内缓冲</text>
+  <rect x="23" y="152" width="530" height="482" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--kg,#996513)"/>
+  <rect x="570" y="152" width="507" height="482" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--kd,#147554)"/>
+  <g data-paths="cube mix control">
+  <text x="171" y="179" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">AIC · Cube 核</text>
+  <text x="535" y="179" font-size="12" font-weight="400" text-anchor="end" fill="var(--kc,#59616d)">每 die 24 个</text>
+  </g>
+  <g data-paths="vector mix control">
+  <text x="724" y="179" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">AIV · Vector 核</text>
+  <text x="1011" y="179" font-size="12" font-weight="400" text-anchor="end" fill="var(--kc,#59616d)">每 die 48 个</text>
+  </g>
+  <g data-paths="control">
+  <rect x="172" y="192" width="80" height="45" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--ko,#d5d9df)"/>
+  <text x="212.0" y="219.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">ICache</text>
+  <rect x="272" y="192" width="244" height="45" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--ko,#d5d9df)"/>
+  <text x="394.0" y="212" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">Scalar</text>
+  <text x="394.0" y="230" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">执行 Scalar 指令，分发其他指令</text>
+  <path d="M149 125 V215 H172" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-dram-end)" stroke-dasharray="5 4"/>
+  <path d="M252 215 H272" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="724" y="192" width="80" height="45" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--ko,#d5d9df)"/>
+  <text x="764.0" y="219.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">ICache</text>
+  <rect x="824" y="192" width="186" height="45" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--ko,#d5d9df)"/>
+  <text x="917.0" y="212" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">Scalar</text>
+  <text x="917.0" y="230" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">执行 Scalar 指令，分发其他指令</text>
+  <path d="M700 125 V215 H724" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-dram-end)" stroke-dasharray="5 4"/>
+  <path d="M804 215 H824" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-dram-end)" stroke-dasharray="5 4"/>
+  </g>
+  <g data-paths="cube mix">
+  <path d="M119 125 V283 H171" fill="none" stroke="var(--ke,#2469bd)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-blue-end)"/>
+  <text x="112" y="269" font-size="12" font-weight="650" text-anchor="end" fill="var(--ka,#202124)">MTE2</text>
+  <rect x="171" y="259" width="239" height="49" rx="4" fill="var(--ku,#e3ecf8)" stroke="var(--ke,#2469bd)"/>
+  <text x="290.5" y="279" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">L1 Buffer</text>
+  <text x="290.5" y="297" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">512 KiB · A、B 矩阵块</text>
+  <path d="M232 308 V338" fill="none" stroke="var(--kg,#996513)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-cube-end)"/>
+  <path d="M347 308 V338" fill="none" stroke="var(--kg,#996513)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-cube-end)"/>
+  <text x="290" y="327" font-size="12" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">MTE1</text>
+  <rect x="171" y="338" width="116" height="49" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="229.0" y="358" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">L0A</text>
+  <text x="229.0" y="376" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">64 KiB · A</text>
+  <rect x="294" y="338" width="116" height="49" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="352.0" y="358" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">L0B</text>
+  <text x="352.0" y="376" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">64 KiB · B</text>
+  <path d="M229 387 V411" fill="none" stroke="var(--kg,#996513)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-cube-end)"/>
+  <path d="M352 387 V411" fill="none" stroke="var(--kg,#996513)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-cube-end)"/>
+  <rect x="171" y="411" width="239" height="49" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="290.5" y="431" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">Cube · Mmad</text>
+  <text x="290.5" y="449" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">C ← A × B + C</text>
+  <path d="M290 460 V482" fill="none" stroke="var(--kg,#996513)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-cube-end)"/>
+  <rect x="171" y="482" width="239" height="49" rx="4" fill="var(--ku,#e3ecf8)" stroke="var(--ke,#2469bd)"/>
+  <text x="290.5" y="502" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">L0C</text>
+  <text x="290.5" y="520" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">128 KiB · 累加结果</text>
+  <path d="M383 482 H425 V437 H410" fill="none" stroke="var(--kg,#996513)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-cube-end)"/>
+  <text x="431" y="475" font-size="11.5" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">C 累加反馈</text>
+  <path d="M290 531 V553" fill="none" stroke="var(--kg,#996513)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-cube-end)"/>
+  <rect x="171" y="553" width="239" height="49" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="290.5" y="573" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">FixPipe</text>
+  <text x="290.5" y="591" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">结果布局转换与可选后处理</text>
+  <path d="M171 578 H67 V125" fill="none" stroke="var(--ke,#2469bd)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-blue-end)"/>
+  <text x="80" y="559" font-size="12" font-weight="550" text-anchor="start" fill="var(--ka,#202124)">写回 GM</text>
+  </g>
+  <g data-paths="cube">
+  <path d="M410 578 H530 V283 H410" fill="none" stroke="var(--kg,#996513)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-cube-end)" stroke-dasharray="5 4"/>
+  <text x="470" y="270" font-size="12" font-weight="600" text-anchor="middle" fill="var(--kc,#59616d)">可选写回 L1</text>
+  <rect x="438" y="338" width="78" height="43" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--ko,#d5d9df)"/>
+  <text x="477.0" y="358" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">BT</text>
+  <text x="477.0" y="376" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">偏置</text>
+  <path d="M477 381 V420 H410" fill="none" stroke="var(--kg,#996513)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-cube-end)" stroke-dasharray="5 4"/>
+  <rect x="438" y="508" width="78" height="43" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--ko,#d5d9df)"/>
+  <text x="477.0" y="528" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">FP</text>
+  <text x="477.0" y="546" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">后处理参数</text>
+  <path d="M477 551 V564 H410" fill="none" stroke="var(--kg,#996513)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-cube-end)" stroke-dasharray="5 4"/>
+  </g>
+  <g data-paths="vector mix">
+  <path d="M661 125 V328 H724" fill="none" stroke="var(--ke,#2469bd)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-blue-end)"/>
+  <text x="654" y="309" font-size="12" font-weight="650" text-anchor="end" fill="var(--ka,#202124)">MTE2</text>
+  <rect x="724" y="260" width="286" height="132" rx="6" fill="var(--ku,#e3ecf8)" stroke="var(--ke,#2469bd)"/>
+  <text x="867" y="285" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">Unified Buffer · 192 KiB / AIV</text>
+  <rect x="737" y="302" width="124" height="60" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="799.0" y="337.0" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">输入块</text>
+  <rect x="873" y="302" width="124" height="60" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="935.0" y="337.0" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">结果块</text>
+  <path d="M799 362 V450" fill="none" stroke="var(--kd,#147554)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-vector-end)"/>
+  <path d="M935 450 V362" fill="none" stroke="var(--kd,#147554)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-vector-end)"/>
+  <rect x="759" y="450" width="216" height="49" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="867.0" y="470" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">Vector</text>
+  <text x="867.0" y="488" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">逐元素 / 转换 / 归约</text>
+  <path d="M1010 331 H1036 V125" fill="none" stroke="var(--ke,#2469bd)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-blue-end)"/>
+  <text x="1029" y="254" font-size="12" font-weight="650" text-anchor="end" fill="var(--ka,#202124)">MTE3</text>
+  <text x="867" y="540" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">输入与结果分区位于同一个 UB</text>
+  </g>
+  <g data-paths="mix">
+  <path d="M67 125 V99 H377" fill="none" stroke="var(--kf,#b34f29)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-fabric-end)"/>
+  <path d="M600 99 H661 V125" fill="none" stroke="var(--kf,#b34f29)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-fabric-end)"/>
+  <rect x="377" y="83" width="223" height="31" rx="4" fill="var(--ky,#fdeee6)" stroke="var(--kf,#b34f29)"/>
+  <text x="488.5" y="103.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">Cube → Vector 的 GM 工作区</text>
+  </g>
+  <g data-paths="control" visibility="hidden" data-reveal="">
+  <path d="M394 237 V278 M107 278 H459" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M917 237 V278 M674 278 H969" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M107 278 V302" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="57" y="302" width="100" height="52" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--kj,#594aa2)"/>
+  <text x="107.0" y="322" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">MTE2</text>
+  <text x="107.0" y="340" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">GM 搬入</text>
+  <path d="M224 278 V302" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="174" y="302" width="100" height="52" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--kj,#594aa2)"/>
+  <text x="224.0" y="322" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">MTE1</text>
+  <text x="224.0" y="340" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">矩阵块搬运</text>
+  <path d="M341 278 V302" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="291" y="302" width="100" height="52" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--kj,#594aa2)"/>
+  <text x="341.0" y="322" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">M</text>
+  <text x="341.0" y="340" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">Cube 计算</text>
+  <path d="M458 278 V302" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="408" y="302" width="100" height="52" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--kj,#594aa2)"/>
+  <text x="458.0" y="322" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">FIX</text>
+  <text x="458.0" y="340" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">矩阵结果搬出</text>
+  <path d="M674 278 V302" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="624" y="302" width="100" height="52" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--kj,#594aa2)"/>
+  <text x="674.0" y="322" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">MTE2</text>
+  <text x="674.0" y="340" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">GM 搬入</text>
+  <path d="M821 278 V302" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="771" y="302" width="100" height="52" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--kj,#594aa2)"/>
+  <text x="821.0" y="322" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">V</text>
+  <text x="821.0" y="340" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">Vector 计算</text>
+  <path d="M968 278 V302" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="918" y="302" width="100" height="52" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--kj,#594aa2)"/>
+  <text x="968.0" y="322" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">MTE3</text>
+  <text x="968.0" y="340" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">UB 写回</text>
+  <text x="62" y="411" font-size="14" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">跨队列依赖示例 · AIC</text>
+  <rect x="62" y="431" width="137" height="52" rx="4" fill="var(--kE,#fff)" stroke="var(--kj,#594aa2)"/>
+  <text x="130.5" y="451" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">MTE1 · SetFlag</text>
+  <text x="130.5" y="469" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">矩阵块搬运完成</text>
+  <path d="M199 457 H228" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="228" y="431" width="98" height="52" rx="4" fill="var(--kA,#ece9f7)" stroke="var(--kj,#594aa2)"/>
+  <text x="277.0" y="462.0" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">事件</text>
+  <path d="M326 457 H355" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="355" y="431" width="155" height="52" rx="4" fill="var(--kE,#fff)" stroke="var(--kj,#594aa2)"/>
+  <text x="432.5" y="451" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">M · WaitFlag</text>
+  <text x="432.5" y="469" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">允许消费矩阵块</text>
+  <text x="618" y="411" font-size="14" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">跨队列依赖示例 · AIV</text>
+  <rect x="618" y="431" width="137" height="52" rx="4" fill="var(--kE,#fff)" stroke="var(--kj,#594aa2)"/>
+  <text x="686.5" y="451" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">MTE2 · SetFlag</text>
+  <text x="686.5" y="469" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">UB 输入就绪</text>
+  <path d="M755 457 H784" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="784" y="431" width="75" height="52" rx="4" fill="var(--kA,#ece9f7)" stroke="var(--kj,#594aa2)"/>
+  <text x="821.5" y="462.0" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">事件</text>
+  <path d="M859 457 H888" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="888" y="431" width="145" height="52" rx="4" fill="var(--kE,#fff)" stroke="var(--kj,#594aa2)"/>
+  <text x="960.5" y="451" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">V · WaitFlag</text>
+  <text x="960.5" y="469" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">允许读取 UB</text>
+  <rect x="257" y="547" width="586" height="56" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--kj,#594aa2)"/>
+  <text x="550.0" y="567" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">同一队列 · PipeBarrier</text>
+  <text x="550.0" y="585" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">等待前序指令的读写完成后，再放行后续指令</text>
+  </g>
+  <path d="M33 658 H66" fill="none" stroke="var(--ke,#2469bd)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-blue-end)"/>
+  <text x="77" y="662" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">GM 数据搬运</text>
+  <path d="M210 658 H243" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-dram-end)" stroke-dasharray="5 4"/>
+  <text x="254" y="662" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">指令通路</text>
+  <path d="M357 658 H390" fill="none" stroke="var(--kg,#996513)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-cube-end)" stroke-dasharray="5 4"/>
+  <text x="401" y="662" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">可选数据流</text>
+  <path d="M504 658 H537" fill="none" stroke="var(--kf,#b34f29)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-fabric-end)"/>
+  <text x="548" y="662" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">跨核交接的典型路径</text>
+</svg>

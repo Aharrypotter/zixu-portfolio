@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig-svg" viewBox="0 0 1100 625" role="img" aria-labelledby="b910-chip-title b910-chip-desc" font-family="Inter, Microsoft YaHei, Noto Sans SC, sans-serif">
+  <title id="b910-chip-title">Ascend 910B4-1 整卡逻辑结构</title>
+  <desc id="b910-chip-desc">单设备共 20 个 Cube 核和 40 个 Vector 核，图以 20 个一比二逻辑组合呈现。整卡视图包含共享 L2、HBM、主机传输和八卡 HCCS 可达关系。</desc>
+  <defs><marker id="b910-chip-line-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kn,#9aa5b1)"/></marker><marker id="b910-chip-line-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kn,#9aa5b1)"/></marker><marker id="b910-chip-blue-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--ke,#2469bd)"/></marker><marker id="b910-chip-blue-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--ke,#2469bd)"/></marker><marker id="b910-chip-cube-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kg,#996513)"/></marker><marker id="b910-chip-cube-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kg,#996513)"/></marker><marker id="b910-chip-vector-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kd,#147554)"/></marker><marker id="b910-chip-vector-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kd,#147554)"/></marker><marker id="b910-chip-fabric-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kf,#b34f29)"/></marker><marker id="b910-chip-fabric-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kf,#b34f29)"/></marker><marker id="b910-chip-dram-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kj,#594aa2)"/></marker><marker id="b910-chip-dram-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kj,#594aa2)"/></marker></defs>
+  <rect width="1100" height="625" fill="var(--kE,#fff)"/>
+  <rect x="23" y="18" width="728" height="584" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--kn,#9aa5b1)"/>
+  <text x="39" y="45" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">Ascend 910B4-1 · 单设备</text>
+  <text x="735" y="45" font-size="13" font-weight="600" text-anchor="end" fill="var(--kc,#59616d)">AIC-C-220 / NpuArch 2201</text>
+  <g data-paths="compute">
+  <rect x="43" y="66" width="188" height="49" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--kn,#9aa5b1)"/>
+  <text x="137.0" y="86" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AI CPU ×6</text>
+  <text x="137.0" y="104" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">平台配置</text>
+  <rect x="245" y="66" width="229" height="49" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--kn,#9aa5b1)"/>
+  <text x="359.5" y="86" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">任务调度</text>
+  <text x="359.5" y="104" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">FFTS+（SDK 配置）</text>
+  </g>
+  <g data-paths="host peer">
+  <rect x="488" y="66" width="243" height="49" rx="4" fill="var(--ky,#fdeee6)" stroke="var(--kf,#b34f29)"/>
+  <text x="609.5" y="86" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">主机与卡间接口</text>
+  <text x="609.5" y="104" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">主机传输 / HCCS 可达</text>
+  </g>
+  <g data-paths="compute">
+  <path d="M359 115 V135" fill="none" stroke="var(--kn,#9aa5b1)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#b910-chip-line-end)" stroke-dasharray="5 4"/>
+  <text x="45" y="156" font-size="16" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">20 组计算资源</text>
+  <text x="731" y="156" font-size="13" font-weight="550" text-anchor="end" fill="var(--kc,#59616d)">每组 1 Cube（AIC）+ 2 Vector（AIV）</text>
+  <rect x="43" y="173" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="48" y="178" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="109.0" y="195.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="48" y="208" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="77.0" y="225.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="112" y="208" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="141.0" y="225.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="182" y="173" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="187" y="178" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="248.0" y="195.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="187" y="208" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="216.0" y="225.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="251" y="208" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="280.0" y="225.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="321" y="173" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="326" y="178" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="387.0" y="195.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="326" y="208" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="355.0" y="225.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="390" y="208" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="419.0" y="225.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="460" y="173" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="465" y="178" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="526.0" y="195.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="465" y="208" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="494.0" y="225.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="529" y="208" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="558.0" y="225.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="599" y="173" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="604" y="178" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="665.0" y="195.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="604" y="208" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="633.0" y="225.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="668" y="208" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="697.0" y="225.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="43" y="248" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="48" y="253" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="109.0" y="270.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="48" y="283" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="77.0" y="300.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="112" y="283" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="141.0" y="300.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="182" y="248" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="187" y="253" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="248.0" y="270.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="187" y="283" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="216.0" y="300.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="251" y="283" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="280.0" y="300.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="321" y="248" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="326" y="253" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="387.0" y="270.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="326" y="283" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="355.0" y="300.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="390" y="283" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="419.0" y="300.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="460" y="248" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="465" y="253" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="526.0" y="270.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="465" y="283" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="494.0" y="300.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="529" y="283" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="558.0" y="300.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="599" y="248" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="604" y="253" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="665.0" y="270.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="604" y="283" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="633.0" y="300.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="668" y="283" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="697.0" y="300.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="43" y="323" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="48" y="328" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="109.0" y="345.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="48" y="358" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="77.0" y="375.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="112" y="358" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="141.0" y="375.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="182" y="323" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="187" y="328" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="248.0" y="345.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="187" y="358" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="216.0" y="375.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="251" y="358" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="280.0" y="375.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="321" y="323" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="326" y="328" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="387.0" y="345.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="326" y="358" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="355.0" y="375.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="390" y="358" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="419.0" y="375.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="460" y="323" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="465" y="328" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="526.0" y="345.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="465" y="358" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="494.0" y="375.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="529" y="358" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="558.0" y="375.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="599" y="323" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="604" y="328" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="665.0" y="345.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="604" y="358" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="633.0" y="375.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="668" y="358" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="697.0" y="375.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="43" y="398" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="48" y="403" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="109.0" y="420.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="48" y="433" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="77.0" y="450.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="112" y="433" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="141.0" y="450.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="182" y="398" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="187" y="403" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="248.0" y="420.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="187" y="433" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="216.0" y="450.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="251" y="433" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="280.0" y="450.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="321" y="398" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="326" y="403" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="387.0" y="420.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="326" y="433" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="355.0" y="450.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="390" y="433" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="419.0" y="450.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="460" y="398" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="465" y="403" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="526.0" y="420.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="465" y="433" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="494.0" y="450.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="529" y="433" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="558.0" y="450.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="599" y="398" width="132" height="67" rx="4" fill="var(--kC,#fbfcfd)" stroke="var(--ko,#d5d9df)"/>
+  <rect x="604" y="403" width="122" height="25" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="665.0" y="420.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIC</text>
+  <rect x="604" y="433" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="633.0" y="450.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <rect x="668" y="433" width="58" height="25" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="697.0" y="450.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">AIV</text>
+  <text x="45" y="487" font-size="13" font-weight="550" text-anchor="start" fill="var(--kc,#59616d)">20 AIC + 40 AIV · 设备查询</text>
+  <text x="731" y="487" font-size="12" font-weight="400" text-anchor="end" fill="var(--kc,#59616d)">示意排列，不标物理位置或核编号</text>
+  </g>
+  <g data-paths="memory">
+  <rect x="43" y="514" width="688" height="63" rx="4" fill="var(--ku,#e3ecf8)" stroke="var(--ke,#2469bd)"/>
+  <text x="387.0" y="534" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">共享 L2 Cache · 168 MiB</text>
+  <text x="387.0" y="552" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">配置值 176,160,768 B</text>
+  </g>
+  <g data-paths="compute memory">
+  <path d="M387 495 V513" fill="none" stroke="var(--ke,#2469bd)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#b910-chip-blue-end)" marker-start="url(#b910-chip-blue-start)"/>
+  </g>
+  <g data-paths="host">
+  <path d="M731 91 H780 V85 H798" fill="none" stroke="var(--kf,#b34f29)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#b910-chip-fabric-end)" marker-start="url(#b910-chip-fabric-start)"/>
+  </g>
+  <g data-paths="peer">
+  <path d="M731 104 H765 V268 H798" fill="none" stroke="var(--kf,#b34f29)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#b910-chip-fabric-end)" marker-start="url(#b910-chip-fabric-start)"/>
+  </g>
+  <g data-paths="memory">
+  <path d="M731 545 H798" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#b910-chip-dram-end)" marker-start="url(#b910-chip-dram-start)"/>
+  </g>
+  <g data-paths="host">
+  <rect x="798" y="23" width="278" height="120" rx="8" fill="var(--kx,#f1f2f4)" stroke="var(--kn,#9aa5b1)"/>
+  <text x="814" y="50" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">主机 CPU / 内存</text>
+  <text x="814" y="80" font-size="14" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">主机 → NPU  21.5 GB/s</text>
+  <text x="814" y="104" font-size="14" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">NPU → 主机  19.2 GB/s</text>
+  <text x="814" y="126" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">实测 · 64 MiB pinned 内存</text>
+  </g>
+  <g data-paths="peer">
+  <rect x="798" y="179" width="278" height="223" rx="8" fill="var(--ky,#fdeee6)" stroke="var(--kf,#b34f29)"/>
+  <text x="814" y="206" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">八卡节点 · HCCS</text>
+  <text x="814" y="230" font-size="13" font-weight="400" text-anchor="start" fill="var(--ka,#202124)">本卡与其他 7 张卡经 HCCS 可达</text>
+  <text x="814" y="253" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">查询 · 7 条链路条目 / 每条 4 lane</text>
+  <rect x="814" y="266" width="55" height="24" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="841.5" y="283.0" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">NPU</text>
+  <rect x="875" y="266" width="55" height="24" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="902.5" y="283.0" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">NPU</text>
+  <rect x="936" y="266" width="55" height="24" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="963.5" y="283.0" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">NPU</text>
+  <rect x="997" y="266" width="55" height="24" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="1024.5" y="283.0" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">NPU</text>
+  <rect x="814" y="297" width="55" height="24" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="841.5" y="314.0" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">NPU</text>
+  <rect x="875" y="297" width="55" height="24" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="902.5" y="314.0" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">NPU</text>
+  <rect x="936" y="297" width="55" height="24" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="963.5" y="314.0" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">NPU</text>
+  <rect x="997" y="297" width="55" height="24" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="1024.5" y="314.0" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">NPU</text>
+  <text x="814" y="353" font-size="12" font-weight="600" text-anchor="start" fill="var(--ka,#202124)">实测 · 跨卡框架复制 20.82 GB/s</text>
+  <text x="814" y="377" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">拓扑来自查询，复制的实际链路待确认</text>
+  </g>
+  <g data-paths="memory">
+  <rect x="798" y="465" width="278" height="137" rx="8" fill="var(--kA,#ece9f7)" stroke="var(--kj,#594aa2)"/>
+  <text x="814" y="492" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">本卡 HBM</text>
+  <text x="814" y="527" font-size="24" font-weight="700" text-anchor="start" fill="var(--ka,#202124)">65,536 MB</text>
+  <text x="814" y="551" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">管理工具报告容量</text>
+  </g>
+</svg>

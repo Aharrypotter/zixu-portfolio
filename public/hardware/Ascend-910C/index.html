@@ -6,15 +6,151 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../source.css?v=20261125-2">
 <link rel="stylesheet" href="../hardware.css?v=20261125-12">
-<script defer src="../hardware.js?v=20261125-4"></script></head>
+<script defer src="../hardware.js?v=20261125-4"></script><link rel="stylesheet" href="../ascend-diagrams.css?v=2">
+<script defer src="../ascend-diagrams.js?v=2"></script>
+<link rel="stylesheet" href="../Ascend-910B/ascend-reader.css?v=1">
+<script defer src="../Ascend-910B/ascend-reader.js?v=1"></script>
+</head>
 <body><a class="skip-link" href="#hardware-main">跳至正文</a>
 <header class="portfolio-nav"><a class="portfolio-brand" href="../../index.html">zixu <span>/ SYSTEMS ENGINEER</span></a>
 <nav aria-label="个人网站导航"><a href="../../work/index.html">项目成果</a><a href="../../writing/index.html">技术文章</a><a href="../index.html">硬件架构</a><a href="../../index.html#about">关于</a><a href="../../index.html#contact">联系</a></nav>
 <button type="button" class="theme" id="theme" aria-label="切换为深色主题">LIGHT</button></header>
-<main class="wrap" id="hardware-main"><div class="reader-nav">
-<nav class="crumbs" aria-label="当前位置"><a href="../index.html">硬件架构</a><span>华为昇腾</span><span aria-current="page">Ascend 910C</span></nav>
-<div class="reader-actions"><details class="device-switch"><summary>切换设备</summary>
-<nav aria-label="选择设备"><a href="../Hygon-BW1101/index.html">Hygon BW1101</a><a href="../H20-3e/index.html">H20-3e</a><a href="../PPU-ZW810E/index.html">PPU-ZW810E</a><a href="../MTT-S5000/index.html">MTT S5000</a><a href="../MetaX-C550/index.html">MetaX C550</a><a href="../Hygon-BW1000/index.html">Hygon BW1000</a><span aria-current="page">Ascend 910C</span></nav></details><a class="compare-link" href="../compare/index.html">七卡横向对比</a></div></div><section class="panel" id="view-m5" aria-labelledby="device-title" data-c="ascend"><div class="phead"><span class="pkicker">华为昇腾 · AIC-C-220</span><h1 id="device-title">Ascend 910C</h1><p class="plede">Ascend 910C 是 NPU 而非 GPU：没有 SM、warp 与共享内存，一个核就是一个调度单位，核内是显式管理的多级缓冲，结构按 Cube 核、Vector 核与 L1 / L0 / UB 划分。一个模组有 2 个 die；“一张卡”指一个 die（一个 logical device），模组级的量另行标注。</p></div><div class="legend"><span class="legend-l">数据标注</span><span class="tag t-m">实测</span><span class="tag t-q">查询</span><span class="tag t-a">架构</span><span class="tag t-s">SDK</span><span class="tag t-i">推断</span></div><div class="stats"><div class="stat"><span class="stat-k">计算单元</span><span class="stat-n"><span class="stat-v">24+48</span><span class="stat-u">AIC + AIV</span></span></div><div class="stat"><span class="stat-k">BF16 矩阵</span><span class="stat-n"><span class="stat-v">353</span><span class="stat-u">TFLOPS</span></span></div><div class="stat"><span class="stat-k">INT8 矩阵</span><span class="stat-n"><span class="stat-v">705</span><span class="stat-u">TOPS</span></span></div><div class="stat"><span class="stat-k">FP32 向量</span><span class="stat-n"><span class="stat-v">5.2</span><span class="stat-u">TFLOPS</span></span></div><div class="stat"><span class="stat-k">copy 带宽</span><span class="stat-n"><span class="stat-v">1.28</span><span class="stat-u">TB/s</span></span></div><div class="stat"><span class="stat-k">显存</span><span class="stat-n"><span class="stat-v">65,536</span><span class="stat-u">MiB · HBM</span></span></div><div class="stat"><span class="stat-k">末级缓存</span><span class="stat-n"><span class="stat-v">192</span><span class="stat-u">MB</span></span></div><div class="stat"><span class="stat-k">功耗</span><span class="stat-n"><span class="stat-v">949.2</span><span class="stat-u">W（模组）</span></span></div></div><nav class="jump"><a href="#m5-chip">芯片结构</a><a href="#m5-core">AI Core 内部</a><a href="#m5-limits">资源上限</a><a href="#m5-memory">存储层次</a><a href="#m5-compute">算力</a><a href="#m5-params">完整参数</a></nav><section class="sec" id="m5-chip"><h3 class="sub-h">芯片结构</h3><figure class="fig" data-fit="1" aria-label="Ascend 910C 芯片结构：24 个 Cube 核 + 48 个 Vector 核的分布与片外连接（一个 die）"><figcaption class="fig-cap"><span class="fig-cap-t">24 个 Cube 核 + 48 个 Vector 核的分布与片外连接（一个 die）</span><span class="fig-cap-n">架构 AIC‑C‑220 · NpuArch 2201 · AI Core 最高 1800 MHz（空载 800） · 模组额定 949.2 W（满载 569、空载 176） · 显存 HBM 65,536 MiB</span></figcaption><div class="fig-plate" style="--fw:1100"><svg class="fig-svg" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 48 1100 792" font-family="Noto Sans SC, sans-serif">
+<main class="wrap ascend-page" id="hardware-main"><div class="reader-nav">
+<nav class="crumbs" aria-label="当前位置"><a href="../index.html">硬件架构</a><span><a href="../Ascend/index.html">华为昇腾</a></span><span aria-current="page">Ascend 910C</span></nav>
+<div class="reader-actions"><nav class="model-switch" aria-label="昇腾型号"><a href="../Ascend-910B/index.html">910B</a><span aria-current="page">910C</span><a href="../Ascend/compare.html">型号对比</a></nav><details class="device-switch"><summary>切换设备</summary>
+<nav aria-label="选择设备"><a href="../Ascend-910B/index.html">Ascend 910B</a><span aria-current="page">Ascend 910C</span><a href="../H20-3e/index.html">H20-3e</a><a href="../Hygon-BW1000/index.html">Hygon BW1000</a><a href="../Hygon-BW1101/index.html">Hygon BW1101</a><a href="../MetaX-C550/index.html">MetaX C550</a><a href="../MTT-S5000/index.html">MTT S5000</a><a href="../PPU-ZW810E/index.html">PPU-ZW810E</a></nav></details><a class="compare-link" href="../compare/index.html">七卡横向对比</a></div></div><section class="panel" id="view-m5" aria-labelledby="device-title" data-c="ascend"><div class="phead"><span class="pkicker">华为昇腾 · AIC-C-220</span><h1 id="device-title">Ascend 910C</h1><p class="plede">以 910C 单 die 为单位，查看 AIC/AIV、矩阵运算、显存和互连的实测表现。</p></div><div class="legend"><span class="legend-l">数据标注</span><span class="tag t-m">实测</span><span class="tag t-q">查询</span><span class="tag t-a">架构</span><span class="tag t-s">SDK</span><span class="tag t-i">推断</span></div><div class="stats">
+<div class="stat"><span class="stat-k">计算单元</span><span class="stat-n"><span class="stat-v">24 + 48</span><span class="stat-u">AIC + AIV</span></span></div>
+<div class="stat"><span class="stat-k">BF16 矩阵</span><span class="stat-n"><span class="stat-v">321.2</span><span class="stat-u">TFLOPS</span></span></div>
+<div class="stat"><span class="stat-k">INT8 矩阵</span><span class="stat-n"><span class="stat-v">511.9</span><span class="stat-u">TOPS</span></span></div>
+<div class="stat"><span class="stat-k">FP32 向量</span><span class="stat-n"><span class="stat-v">0.508</span><span class="stat-u">TFLOPS</span></span></div>
+<div class="stat"><span class="stat-k">copy 带宽</span><span class="stat-n"><span class="stat-v">1.266</span><span class="stat-u">TB/s · D2D</span></span></div>
+<div class="stat"><span class="stat-k">显存</span><span class="stat-n"><span class="stat-v">65,536</span><span class="stat-u">MiB · HBM</span></span></div>
+<div class="stat"><span class="stat-k">末级缓存</span><span class="stat-n"><span class="stat-v">192</span><span class="stat-u">MB</span></span></div>
+<div class="stat"><span class="stat-k">功耗</span><span class="stat-n"><span class="stat-v">949.2</span><span class="stat-u">W · 模组额定</span></span></div>
+</div>
+<nav class="jump" aria-label="本页目录"><a href="#m5-chip">芯片结构</a><a href="#m5-core">AI Core 内部</a><a href="#m5-limits">资源上限</a><a href="#m5-memory">存储层次</a><a href="#m5-compute">算力</a><a href="#m5-params">完整参数</a></nav>
+<section class="sec" id="m5-chip"><h3 class="sub-h">芯片结构</h3>
+<figure class="fig" data-fit="1" data-path-explorer aria-labelledby="c910-m5-chip-cap">
+  <figcaption class="fig-cap" id="c910-m5-chip-cap">
+    <span class="fig-cap-t">双 die 模组与节点互连</span>
+    <details class="ascend-figure-notes">
+      <summary>图注与来源</summary>
+      <span class="fig-cap-n">核数、HBM 和 L2 按单 die 标注。实测复制、拓扑查询与论文标称采用各自的口径。</span>
+      <span class="fig-cap-n ascend-diagram-sources"><a href="https://arxiv.org/html/2506.12708v2#S3.SS3.SSS1">华为 CloudMatrix384 图 3</a> · <a href="https://www.hiascend.com/doc_center/source/zh/HDK/2610/A3/A3npu/npusmia3_0072.html">Atlas A3 拓扑字段</a> · <a href="#m5-retest">本站复测</a></span>
+    </details>
+  </figcaption>
+  <fieldset class="ascend-path-picker" data-path-picker hidden>
+    <legend>查看路径</legend>
+    <div class="b910-path-options">
+    <label><input type="radio" name="c910-m5-chip-path" value="overview" checked><span>总览</span></label>
+    <label><input type="radio" name="c910-m5-chip-path" value="compute"><span>Die 内计算</span></label>
+    <label><input type="radio" name="c910-m5-chip-path" value="memory"><span>Die 内存储</span></label>
+    <label><input type="radio" name="c910-m5-chip-path" value="sio" data-pan="0.36"><span>模组内 SIO</span></label>
+    <label><input type="radio" name="c910-m5-chip-path" value="switch" data-pan="0.52"><span>跨模组 HCCS_SW</span></label>
+    <label><input type="radio" name="c910-m5-chip-path" value="host"><span>主机路径</span></label>
+    </div>
+  </fieldset>
+  <div class="ascend-path-detail" aria-live="polite" aria-atomic="true">
+    <div data-path-detail="overview"><strong>每个 910C 模组有两个计算 die，各有 24 AIC、48 AIV、L2 与 HBM。</strong><p>华为论文中的 CloudMatrix384 按 384 个双 die 封装计数。</p></div>
+    <div data-path-detail="compute" hidden><strong>每个 die 的 24 AIC 运行矩阵核，48 AIV 运行向量核。</strong><p>AIC 和 AIV 有各自的 Scalar 与核内缓冲。完整流水见下方计算路径。</p></div>
+    <div data-path-detail="memory" hidden><strong>每个 die 对应 192 MB L2 与 65,536 MiB HBM。</strong><p>核数和显存容量按单 die 表示，功耗记录按双 die 模组表示。</p></div>
+    <div data-path-detail="sio" hidden><strong>SIO 连通同模组的两个 die。</strong><p>原测单向 178 GB/s。256 MiB 框架复制复测的两个方向分别为 166.0 / 165.2 GB/s。</p></div>
+    <div data-path-detail="switch" hidden><strong>跨模组可达关系经过 HCCS 交换机。</strong><p>原测单向 137 GB/s。256 MiB 框架复制复测的两个方向分别为 135.1 / 134.8 GB/s。</p></div>
+    <div data-path-detail="host" hidden><strong>主机与 die 的复制带宽采用 pinned 内存测量。</strong><p>主机路径按逻辑端点绘制。</p></div>
+  </div>
+  <p class="ascend-path-hint">左右滚动查看完整路径。</p>
+  <div class="fig-plate" id="c910-m5-chip-art" style="--fw:1100" tabindex="0" role="region"
+       aria-label="双 die 模组与节点互连，原尺寸模式下可横向滚动">
+    <svg xmlns="http://www.w3.org/2000/svg" class="fig-svg" viewBox="0 0 1100 551" role="img" aria-labelledby="ascend-910c-chip-title ascend-910c-chip-desc" font-family="Inter, Microsoft YaHei, Noto Sans SC, sans-serif">
+  <title id="ascend-910c-chip-title">Ascend 910C 双 die 模组与节点互连</title>
+  <desc id="ascend-910c-chip-desc">模组内两个 die 通过 SIO 相连，各自包含 24 个 Cube 核、48 个 Vector 核、L2 和 HBM。模组间由 HCCS 交换机连接。图中标注 SIO、HCCS 和主机复制带宽。</desc>
+  <defs><marker id="ascend-910c-chip-line-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kn,#9aa5b1)"/></marker><marker id="ascend-910c-chip-line-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kn,#9aa5b1)"/></marker><marker id="ascend-910c-chip-blue-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--ke,#2469bd)"/></marker><marker id="ascend-910c-chip-blue-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--ke,#2469bd)"/></marker><marker id="ascend-910c-chip-cube-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kg,#996513)"/></marker><marker id="ascend-910c-chip-cube-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kg,#996513)"/></marker><marker id="ascend-910c-chip-vector-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kd,#147554)"/></marker><marker id="ascend-910c-chip-vector-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kd,#147554)"/></marker><marker id="ascend-910c-chip-fabric-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kf,#b34f29)"/></marker><marker id="ascend-910c-chip-fabric-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kf,#b34f29)"/></marker><marker id="ascend-910c-chip-dram-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kj,#594aa2)"/></marker><marker id="ascend-910c-chip-dram-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kj,#594aa2)"/></marker></defs>
+  <rect width="1100" height="551" fill="var(--kE,#fff)"/>
+  <rect x="23" y="18" width="1054" height="330" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--kn,#9aa5b1)"/>
+  <text x="39" y="45" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">Ascend 910C · 一个模组，两个计算 die</text>
+  <text x="1058" y="45" font-size="13" font-weight="600" text-anchor="end" fill="var(--kc,#59616d)">AIC-C-220 / NpuArch 2201</text>
+  <rect x="43" y="67" width="378" height="260" rx="8" fill="var(--kE,#fff)" stroke="var(--kn,#9aa5b1)"/>
+  <text x="59" y="94" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">Die 0</text>
+  <g data-paths="compute">
+  <rect x="57" y="107" width="167" height="54" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="140.5" y="127" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">24 AIC</text>
+  <text x="140.5" y="145" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">Cube 矩阵运算</text>
+  <rect x="240" y="107" width="167" height="54" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="323.5" y="127" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">48 AIV</text>
+  <text x="323.5" y="145" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">Vector 向量运算</text>
+  <text x="232" y="186" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">AI CPU ×6 · FFTS+ 调度</text>
+  </g>
+  <g data-paths="compute memory">
+  <path d="M142 162 V202" fill="none" stroke="var(--ke,#2469bd)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-chip-blue-end)" marker-start="url(#ascend-910c-chip-blue-start)"/>
+  <path d="M324 162 V202" fill="none" stroke="var(--ke,#2469bd)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-chip-blue-end)" marker-start="url(#ascend-910c-chip-blue-start)"/>
+  </g>
+  <g data-paths="memory">
+  <rect x="57" y="203" width="350" height="41" rx="4" fill="var(--ku,#e3ecf8)" stroke="var(--ke,#2469bd)"/>
+  <text x="232.0" y="228.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">L2 Cache · 192 MB</text>
+  <path d="M232 244 V268" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-chip-dram-end)" marker-start="url(#ascend-910c-chip-dram-start)"/>
+  <rect x="57" y="268" width="350" height="48" rx="4" fill="var(--kA,#ece9f7)" stroke="var(--kj,#594aa2)"/>
+  <text x="232.0" y="288" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">HBM · 65,536 MiB</text>
+  <text x="232.0" y="306" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">本 die 容量 · 1600 MHz</text>
+  </g>
+  <rect x="679" y="67" width="378" height="260" rx="8" fill="var(--kE,#fff)" stroke="var(--kn,#9aa5b1)"/>
+  <text x="695" y="94" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">Die 1</text>
+  <g data-paths="compute">
+  <rect x="693" y="107" width="167" height="54" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="776.5" y="127" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">24 AIC</text>
+  <text x="776.5" y="145" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">Cube 矩阵运算</text>
+  <rect x="876" y="107" width="167" height="54" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="959.5" y="127" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">48 AIV</text>
+  <text x="959.5" y="145" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">Vector 向量运算</text>
+  <text x="868" y="186" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">AI CPU ×6 · FFTS+ 调度</text>
+  </g>
+  <g data-paths="compute memory">
+  <path d="M778 162 V202" fill="none" stroke="var(--ke,#2469bd)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-chip-blue-end)" marker-start="url(#ascend-910c-chip-blue-start)"/>
+  <path d="M960 162 V202" fill="none" stroke="var(--ke,#2469bd)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-chip-blue-end)" marker-start="url(#ascend-910c-chip-blue-start)"/>
+  </g>
+  <g data-paths="memory">
+  <rect x="693" y="203" width="350" height="41" rx="4" fill="var(--ku,#e3ecf8)" stroke="var(--ke,#2469bd)"/>
+  <text x="868.0" y="228.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">L2 Cache · 192 MB</text>
+  <path d="M868 244 V268" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-chip-dram-end)" marker-start="url(#ascend-910c-chip-dram-start)"/>
+  <rect x="693" y="268" width="350" height="48" rx="4" fill="var(--kA,#ece9f7)" stroke="var(--kj,#594aa2)"/>
+  <text x="868.0" y="288" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">HBM · 65,536 MiB</text>
+  <text x="868.0" y="306" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">本 die 容量 · 1600 MHz</text>
+  </g>
+  <g data-paths="sio">
+  <text x="550" y="131" font-size="16" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">SIO · 同模组</text>
+  <path d="M421 165 H679" fill="none" stroke="var(--kf,#b34f29)" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#ascend-910c-chip-fabric-end)" marker-start="url(#ascend-910c-chip-fabric-start)"/>
+  <text x="550" y="193" font-size="13" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">单向实测 178 GB/s</text>
+  <text x="550" y="215" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">论文链路标称 270 GB/s / 方向</text>
+  </g>
+  <g data-paths="host">
+  <path d="M232 348 V391" fill="none" stroke="var(--kn,#9aa5b1)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-chip-line-end)" marker-start="url(#ascend-910c-chip-line-start)" stroke-dasharray="5 4"/>
+  <rect x="23" y="392" width="422" height="105" rx="8" fill="var(--kx,#f1f2f4)" stroke="var(--kn,#9aa5b1)"/>
+  <text x="39" y="419" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">主机内存 · pinned</text>
+  <text x="39" y="448" font-size="14" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">主机 → die 59 GB/s · die → 主机 42 GB/s</text>
+  <text x="39" y="478" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">复制实测 · 虚线表示逻辑路径</text>
+  </g>
+  <g data-paths="switch">
+  <path d="M868 348 V391" fill="none" stroke="var(--kf,#b34f29)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-chip-fabric-end)" marker-start="url(#ascend-910c-chip-fabric-start)"/>
+  <rect x="529" y="392" width="547" height="105" rx="8" fill="var(--ky,#fdeee6)" stroke="var(--kf,#b34f29)"/>
+  <text x="545" y="419" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">HCCS_SW · 跨模组交换</text>
+  <text x="548" y="448" font-size="14" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">跨模组复制 · 单向实测 137 GB/s</text>
+  <text x="548" y="478" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">交换机连接不同模组</text>
+  </g>
+  <text x="24" y="531" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">按逻辑连接绘制 · 核数与 HBM 容量均按单 die</text>
+</svg>
+  </div>
+  <div class="fig-foot" style="gap:14px">
+    <a class="ascend-diagram-download" href="./chip-architecture.svg" download>下载 SVG</a>
+    <button class="fig-btn" type="button" aria-controls="c910-m5-chip-art" aria-pressed="false">1:1</button>
+  </div>
+</figure>
+<details class="ascend-evidence"><summary><span>芯片分组与拓扑口径</span><small>设备与互连查询</small></summary>
+<div class="ascend-evidence-content">
+<p class="note">每 die 24 AIC、48 AIV，单模组含两个 die。芯片图同时标出模组内 SIO 和跨模组 HCCS_SW。</p>
+</div>
+</details>
+
+<details class="ascend-diagram-record"><summary>原图与完整标注</summary>
+<figure class="fig" data-fit="1" aria-label="Ascend 910C 芯片结构：24 个 Cube 核 + 48 个 Vector 核的分布与片外连接（一个 die）"><figcaption class="fig-cap"><span class="fig-cap-t">24 个 Cube 核 + 48 个 Vector 核的分布与片外连接（一个 die）</span><span class="fig-cap-n">架构 AIC‑C‑220 · NpuArch 2201 · AI Core 最高 1800 MHz（空载 800） · 模组额定 949.2 W（满载 569、空载 176） · 显存 HBM 65,536 MiB</span></figcaption><div class="fig-plate" style="--fw:1100"><svg class="fig-svg" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 48 1100 792" font-family="Noto Sans SC, sans-serif">
 <rect x="20.0" y="134.0" width="840.0" height="608.0" rx="16" fill="var(--kC)" stroke="var(--kb)" stroke-width="1.4"/>
 <polyline points="334.0,87.0 376.0,87.0" fill="none" stroke="var(--kf)" stroke-width="2.2"/>
 <polyline points="828.0,163.0 886.0,163.0" fill="none" stroke="var(--kf)" stroke-width="2.2"/>
@@ -23,11 +159,11 @@
 <polyline points="445.0,98.0 445.0,134.0" fill="none" stroke="var(--kf)" stroke-width="2.2"/>
 <polyline points="830.0,98.0 830.0,134.0" fill="none" stroke="var(--kc)" stroke-width="1.3" stroke-dasharray="5,4"/>
 <rect x="40.0" y="70.0" width="300.0" height="34.0" rx="6" fill="var(--kx)" stroke="var(--kn)" stroke-width="1.2"/>
-<text x="190.0" y="90.4" font-size="12" fill="var(--ka)" text-anchor="middle">主机 CPU（8 个 NUMA 节点）</text>
+<text x="190.0" y="90.4" font-size="12" fill="var(--ka)" text-anchor="middle">主机 CPU</text>
 <rect x="370.0" y="70.0" width="150.0" height="34.0" rx="6" fill="var(--ky)" stroke="var(--kf)" stroke-width="1.2"/>
 <text x="445.0" y="90.4" font-size="12" fill="var(--ka)" text-anchor="middle">数据面接口</text>
 <rect x="620.0" y="70.0" width="420.0" height="34.0" rx="6" fill="var(--kx)" stroke="var(--kn)" stroke-width="1.2"/>
-<text x="830.0" y="90.4" font-size="12" fill="var(--ka)" text-anchor="middle">PCI 管理功能：sysfs 里只有 2.5 GT/s ×1，不走数据</text>
+<text x="830.0" y="90.4" font-size="12" fill="var(--ka)" text-anchor="middle">主机与 die 的逻辑连接</text>
 <text x="457.0" y="124.0" font-size="11.5" fill="var(--kb)" text-anchor="start">实测 pinned 内存 主机→die 59 GB/s，die→主机 42 GB/s</text>
 <rect x="50.0" y="148.0" width="240.0" height="30.0" rx="6" fill="var(--kx)" stroke="var(--kn)" stroke-width="1.2"/>
 <text x="170.0" y="166.4" font-size="12" fill="var(--ka)" text-anchor="middle">AI CPU ×6</text>
@@ -222,10 +358,220 @@
 <text x="980.0" y="634.6" font-size="11.5" fill="var(--ka)" text-anchor="middle">copy 1.28 TB/s</text>
 <text x="980.0" y="651.2" font-size="11.5" fill="var(--ka)" text-anchor="middle">持续 2 秒 1.23 TB/s</text>
 <text x="20.0" y="768.0" font-size="11.5" fill="var(--kc)" text-anchor="start">显存：npu-smi 未给出位宽与类型；只读与 copy 都是实测。</text>
-<text x="20.0" y="788.0" font-size="11.5" fill="var(--kc)" text-anchor="start">整机 8 个模组 × 2 个 die：同模组为 SIO，其余经 HCCS 交换机全互联，构成一个互连域；本机属于一个 384 die 的 SuperPod。</text>
+<text x="20.0" y="788.0" font-size="11.5" fill="var(--kc)" text-anchor="start">同模组经 SIO 相连，跨模组经 HCCS 交换机相连。</text>
 <text x="20.0" y="808.0" font-size="11.5" fill="var(--kc)" text-anchor="start">各项按一个 die 计，功耗为模组值（两个 die 合计）</text>
-</svg></div><div class="fig-foot"><button type="button" class="fig-btn" aria-pressed="false">1:1</button></div></figure></section>
-<section class="sec" id="m5-core"><h3 class="sub-h">AI Core 内部结构</h3><figure class="fig" data-fit="1" aria-label="AI Core 内部结构（Cube 核与 Vector 核分开调度）"><figcaption class="fig-cap"><span class="fig-cap-t">Cube 核与 Vector 核分开调度</span><span class="fig-cap-n">容量与标称速率取自 CANN 平台描述文件，流水线与 event id 取自 CANN 头文件，吞吐为微基准实测</span></figcaption><div class="fig-plate" style="--fw:1100"><svg class="fig-svg" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 48 1100 880" font-family="Noto Sans SC, sans-serif">
+</svg></div><div class="fig-foot"><button type="button" class="fig-btn" aria-pressed="false">1:1</button></div></figure>
+</details>
+</section>
+<section class="sec" id="m5-core"><h3 class="sub-h">AI Core 内部结构</h3>
+
+<figure class="fig" data-fit="1" data-path-explorer aria-labelledby="c910-m5-core-cap">
+  <figcaption class="fig-cap" id="c910-m5-core-cap">
+    <span class="fig-cap-t">Cube / Vector 计算、搬运和指令调度</span>
+    <details class="ascend-figure-notes">
+      <summary>图注与来源</summary>
+      <span class="fig-cap-n">通路参考 CANN 和华为论文。另附缓冲容量、事件验证和算子 Profile 摘要。</span>
+      <span class="fig-cap-n ascend-diagram-sources"><a href="https://www.hiascend.com/en-sg/document/detail/en/CANNCommunityEdition/910/programug/Ascendcopdevg/docs/en/guide/programming_guide/advanced_programming/hardware_implementation/basic_architecture.md">CANN 典型数据流</a> · <a href="https://arxiv.org/html/2508.02520#S2.SS2">华为 xDeepServe 图 2</a> · <a href="#m5-retest">本站复测与 profile</a></span>
+    </details>
+  </figcaption>
+  <fieldset class="ascend-path-picker" data-path-picker hidden>
+    <legend>查看路径</legend>
+    <div class="b910-path-options">
+    <label><input type="radio" name="c910-m5-core-path" value="overview" checked><span>总览</span></label>
+    <label><input type="radio" name="c910-m5-core-path" value="cube"><span>Cube 矩阵乘</span></label>
+    <label><input type="radio" name="c910-m5-core-path" value="vector" data-pan="0.5"><span>Vector 运算</span></label>
+    <label><input type="radio" name="c910-m5-core-path" value="mix"><span>Cube → Vector</span></label>
+    <label><input type="radio" name="c910-m5-core-path" value="control"><span>指令调度</span></label>
+    </div>
+  </fieldset>
+  <div class="ascend-path-detail" aria-live="polite" aria-atomic="true">
+    <div data-path-detail="overview"><strong>910C 每个 die 内的 Cube 和 Vector 分开调度，各有私有缓冲与 Scalar。</strong><p>图示采用 CANN 的典型 GM 数据通路。原图中的平台接口标注和实测细节可在下方展开。</p></div>
+    <div data-path-detail="cube" hidden><strong>矩阵块由 MTE2 搬至 L1，经 MTE1 分别进入 L0A、L0B。</strong><p>Mmad 累加在 L0C，结果通过 FixPipe 搬出。复测 MatMulV2 与 QuantBatchMatmulV3 均报告 AI_CORE。</p></div>
+    <div data-path-detail="vector" hidden><strong>MTE2 从 GM 搬入 UB，Vector 读写 UB，MTE3 搬回 GM。</strong><p>本机复测的 AXPY 报告 AI_VECTOR_CORE。</p></div>
+    <div data-path-detail="mix" hidden><strong>计算核之间的一种典型交接方式，是从 FixPipe 写入 GM 工作区，再由 AIV 搬入 UB。</strong><p>工作区可由本 die 的 L2 承接。</p></div>
+    <div data-path-detail="control" hidden><strong>各核的 Scalar 各自取指、计算地址并将指令分发到对应队列。</strong><p>原实测逐一验证 EVENT_ID0–7。SetFlag / WaitFlag 表示跨流水依赖，PipeBarrier 约束同一流水。</p></div>
+  </div>
+  <p class="ascend-path-hint">左右滚动查看完整路径。</p>
+  <div class="fig-plate" id="c910-m5-core-art" style="--fw:1100" tabindex="0" role="region"
+       aria-label="Cube / Vector 计算、搬运和指令调度，原尺寸模式下可横向滚动">
+    <svg xmlns="http://www.w3.org/2000/svg" class="fig-svg" viewBox="0 0 1100 682" role="img" aria-labelledby="ascend-910c-core-title ascend-910c-core-desc" font-family="Inter, Microsoft YaHei, Noto Sans SC, sans-serif">
+  <title id="ascend-910c-core-title">Ascend 910C 核内计算与搬运流水</title>
+  <desc id="ascend-910c-core-desc">左边是独立的 AIC 矩阵流水，右边是 AIV 向量流水。顶部是 GM 和 Cube 到 Vector 的工作区交接。紫色虚线表示两类核各自从 GM 取指，经 ICache 进入 Scalar。</desc>
+  <defs><marker id="ascend-910c-core-line-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kn,#9aa5b1)"/></marker><marker id="ascend-910c-core-line-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kn,#9aa5b1)"/></marker><marker id="ascend-910c-core-blue-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--ke,#2469bd)"/></marker><marker id="ascend-910c-core-blue-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--ke,#2469bd)"/></marker><marker id="ascend-910c-core-cube-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kg,#996513)"/></marker><marker id="ascend-910c-core-cube-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kg,#996513)"/></marker><marker id="ascend-910c-core-vector-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kd,#147554)"/></marker><marker id="ascend-910c-core-vector-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kd,#147554)"/></marker><marker id="ascend-910c-core-fabric-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kf,#b34f29)"/></marker><marker id="ascend-910c-core-fabric-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kf,#b34f29)"/></marker><marker id="ascend-910c-core-dram-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kj,#594aa2)"/></marker><marker id="ascend-910c-core-dram-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kj,#594aa2)"/></marker></defs>
+  <rect width="1100" height="682" fill="var(--kE,#fff)"/>
+  <rect x="23" y="21" width="1054" height="104" rx="6" fill="var(--ku,#e3ecf8)" stroke="var(--ke,#2469bd)"/>
+  <text x="42" y="49" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">GM 地址空间</text>
+  <text x="42" y="70" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">HBM 后备 · L2 缓存 GM 访问</text>
+  <text x="1057" y="49" font-size="12" font-weight="400" text-anchor="end" fill="var(--kc,#59616d)">共享地址空间 / 按需显式搬入核内缓冲</text>
+  <rect x="23" y="152" width="530" height="482" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--kg,#996513)"/>
+  <rect x="570" y="152" width="507" height="482" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--kd,#147554)"/>
+  <g data-paths="cube mix control">
+  <text x="171" y="179" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">AIC · Cube 核</text>
+  <text x="535" y="179" font-size="12" font-weight="400" text-anchor="end" fill="var(--kc,#59616d)">每 die 24 个</text>
+  </g>
+  <g data-paths="vector mix control">
+  <text x="724" y="179" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">AIV · Vector 核</text>
+  <text x="1011" y="179" font-size="12" font-weight="400" text-anchor="end" fill="var(--kc,#59616d)">每 die 48 个</text>
+  </g>
+  <g data-paths="control">
+  <rect x="172" y="192" width="80" height="45" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--ko,#d5d9df)"/>
+  <text x="212.0" y="219.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">ICache</text>
+  <rect x="272" y="192" width="244" height="45" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--ko,#d5d9df)"/>
+  <text x="394.0" y="212" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">Scalar</text>
+  <text x="394.0" y="230" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">执行 Scalar 指令，分发其他指令</text>
+  <path d="M149 125 V215 H172" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-dram-end)" stroke-dasharray="5 4"/>
+  <path d="M252 215 H272" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="724" y="192" width="80" height="45" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--ko,#d5d9df)"/>
+  <text x="764.0" y="219.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">ICache</text>
+  <rect x="824" y="192" width="186" height="45" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--ko,#d5d9df)"/>
+  <text x="917.0" y="212" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">Scalar</text>
+  <text x="917.0" y="230" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">执行 Scalar 指令，分发其他指令</text>
+  <path d="M700 125 V215 H724" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-dram-end)" stroke-dasharray="5 4"/>
+  <path d="M804 215 H824" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-dram-end)" stroke-dasharray="5 4"/>
+  </g>
+  <g data-paths="cube mix">
+  <path d="M119 125 V283 H171" fill="none" stroke="var(--ke,#2469bd)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-blue-end)"/>
+  <text x="112" y="269" font-size="12" font-weight="650" text-anchor="end" fill="var(--ka,#202124)">MTE2</text>
+  <rect x="171" y="259" width="239" height="49" rx="4" fill="var(--ku,#e3ecf8)" stroke="var(--ke,#2469bd)"/>
+  <text x="290.5" y="279" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">L1 Buffer</text>
+  <text x="290.5" y="297" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">512 KiB · A、B 矩阵块</text>
+  <path d="M232 308 V338" fill="none" stroke="var(--kg,#996513)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-cube-end)"/>
+  <path d="M347 308 V338" fill="none" stroke="var(--kg,#996513)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-cube-end)"/>
+  <text x="290" y="327" font-size="12" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">MTE1</text>
+  <rect x="171" y="338" width="116" height="49" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="229.0" y="358" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">L0A</text>
+  <text x="229.0" y="376" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">64 KiB · A</text>
+  <rect x="294" y="338" width="116" height="49" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="352.0" y="358" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">L0B</text>
+  <text x="352.0" y="376" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">64 KiB · B</text>
+  <path d="M229 387 V411" fill="none" stroke="var(--kg,#996513)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-cube-end)"/>
+  <path d="M352 387 V411" fill="none" stroke="var(--kg,#996513)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-cube-end)"/>
+  <rect x="171" y="411" width="239" height="49" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="290.5" y="431" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">Cube · Mmad</text>
+  <text x="290.5" y="449" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">C ← A × B + C</text>
+  <path d="M290 460 V482" fill="none" stroke="var(--kg,#996513)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-cube-end)"/>
+  <rect x="171" y="482" width="239" height="49" rx="4" fill="var(--ku,#e3ecf8)" stroke="var(--ke,#2469bd)"/>
+  <text x="290.5" y="502" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">L0C</text>
+  <text x="290.5" y="520" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">128 KiB · 累加结果</text>
+  <path d="M383 482 H425 V437 H410" fill="none" stroke="var(--kg,#996513)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-cube-end)"/>
+  <text x="431" y="475" font-size="11.5" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">C 累加反馈</text>
+  <path d="M290 531 V553" fill="none" stroke="var(--kg,#996513)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-cube-end)"/>
+  <rect x="171" y="553" width="239" height="49" rx="4" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="290.5" y="573" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">FixPipe</text>
+  <text x="290.5" y="591" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">结果布局转换与可选后处理</text>
+  <path d="M171 578 H67 V125" fill="none" stroke="var(--ke,#2469bd)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-blue-end)"/>
+  <text x="80" y="559" font-size="12" font-weight="550" text-anchor="start" fill="var(--ka,#202124)">写回 GM</text>
+  </g>
+  <g data-paths="cube">
+  <path d="M410 578 H530 V283 H410" fill="none" stroke="var(--kg,#996513)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-cube-end)" stroke-dasharray="5 4"/>
+  <text x="470" y="270" font-size="12" font-weight="600" text-anchor="middle" fill="var(--kc,#59616d)">可选写回 L1</text>
+  <rect x="438" y="338" width="78" height="43" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--ko,#d5d9df)"/>
+  <text x="477.0" y="358" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">BT</text>
+  <text x="477.0" y="376" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">偏置</text>
+  <path d="M477 381 V420 H410" fill="none" stroke="var(--kg,#996513)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-cube-end)" stroke-dasharray="5 4"/>
+  <rect x="438" y="508" width="78" height="43" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--ko,#d5d9df)"/>
+  <text x="477.0" y="528" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">FP</text>
+  <text x="477.0" y="546" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">后处理参数</text>
+  <path d="M477 551 V564 H410" fill="none" stroke="var(--kg,#996513)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-cube-end)" stroke-dasharray="5 4"/>
+  </g>
+  <g data-paths="vector mix">
+  <path d="M661 125 V328 H724" fill="none" stroke="var(--ke,#2469bd)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-blue-end)"/>
+  <text x="654" y="309" font-size="12" font-weight="650" text-anchor="end" fill="var(--ka,#202124)">MTE2</text>
+  <rect x="724" y="260" width="286" height="132" rx="6" fill="var(--ku,#e3ecf8)" stroke="var(--ke,#2469bd)"/>
+  <text x="867" y="285" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">Unified Buffer · 192 KiB / AIV</text>
+  <rect x="737" y="302" width="124" height="60" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="799.0" y="337.0" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">输入块</text>
+  <rect x="873" y="302" width="124" height="60" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="935.0" y="337.0" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">结果块</text>
+  <path d="M799 362 V450" fill="none" stroke="var(--kd,#147554)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-vector-end)"/>
+  <path d="M935 450 V362" fill="none" stroke="var(--kd,#147554)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-vector-end)"/>
+  <rect x="759" y="450" width="216" height="49" rx="4" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="867.0" y="470" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">Vector</text>
+  <text x="867.0" y="488" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">逐元素 / 转换 / 归约</text>
+  <path d="M1010 331 H1036 V125" fill="none" stroke="var(--ke,#2469bd)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-blue-end)"/>
+  <text x="1029" y="254" font-size="12" font-weight="650" text-anchor="end" fill="var(--ka,#202124)">MTE3</text>
+  <text x="867" y="540" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">输入与结果分区位于同一个 UB</text>
+  </g>
+  <g data-paths="mix">
+  <path d="M67 125 V99 H377" fill="none" stroke="var(--kf,#b34f29)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-fabric-end)"/>
+  <path d="M600 99 H661 V125" fill="none" stroke="var(--kf,#b34f29)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-fabric-end)"/>
+  <rect x="377" y="83" width="223" height="31" rx="4" fill="var(--ky,#fdeee6)" stroke="var(--kf,#b34f29)"/>
+  <text x="488.5" y="103.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">Cube → Vector 的 GM 工作区</text>
+  </g>
+  <g data-paths="control" visibility="hidden" data-reveal="">
+  <path d="M394 237 V278 M107 278 H459" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M917 237 V278 M674 278 H969" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M107 278 V302" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="57" y="302" width="100" height="52" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--kj,#594aa2)"/>
+  <text x="107.0" y="322" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">MTE2</text>
+  <text x="107.0" y="340" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">GM 搬入</text>
+  <path d="M224 278 V302" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="174" y="302" width="100" height="52" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--kj,#594aa2)"/>
+  <text x="224.0" y="322" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">MTE1</text>
+  <text x="224.0" y="340" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">矩阵块搬运</text>
+  <path d="M341 278 V302" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="291" y="302" width="100" height="52" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--kj,#594aa2)"/>
+  <text x="341.0" y="322" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">M</text>
+  <text x="341.0" y="340" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">Cube 计算</text>
+  <path d="M458 278 V302" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="408" y="302" width="100" height="52" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--kj,#594aa2)"/>
+  <text x="458.0" y="322" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">FIX</text>
+  <text x="458.0" y="340" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">矩阵结果搬出</text>
+  <path d="M674 278 V302" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="624" y="302" width="100" height="52" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--kj,#594aa2)"/>
+  <text x="674.0" y="322" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">MTE2</text>
+  <text x="674.0" y="340" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">GM 搬入</text>
+  <path d="M821 278 V302" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="771" y="302" width="100" height="52" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--kj,#594aa2)"/>
+  <text x="821.0" y="322" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">V</text>
+  <text x="821.0" y="340" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">Vector 计算</text>
+  <path d="M968 278 V302" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="918" y="302" width="100" height="52" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--kj,#594aa2)"/>
+  <text x="968.0" y="322" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">MTE3</text>
+  <text x="968.0" y="340" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">UB 写回</text>
+  <text x="62" y="411" font-size="14" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">跨队列依赖示例 · AIC</text>
+  <rect x="62" y="431" width="137" height="52" rx="4" fill="var(--kE,#fff)" stroke="var(--kj,#594aa2)"/>
+  <text x="130.5" y="451" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">MTE1 · SetFlag</text>
+  <text x="130.5" y="469" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">矩阵块搬运完成</text>
+  <path d="M199 457 H228" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="228" y="431" width="98" height="52" rx="4" fill="var(--kA,#ece9f7)" stroke="var(--kj,#594aa2)"/>
+  <text x="277.0" y="462.0" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">事件</text>
+  <path d="M326 457 H355" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="355" y="431" width="155" height="52" rx="4" fill="var(--kE,#fff)" stroke="var(--kj,#594aa2)"/>
+  <text x="432.5" y="451" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">M · WaitFlag</text>
+  <text x="432.5" y="469" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">允许消费矩阵块</text>
+  <text x="618" y="411" font-size="14" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">跨队列依赖示例 · AIV</text>
+  <rect x="618" y="431" width="137" height="52" rx="4" fill="var(--kE,#fff)" stroke="var(--kj,#594aa2)"/>
+  <text x="686.5" y="451" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">MTE2 · SetFlag</text>
+  <text x="686.5" y="469" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">UB 输入就绪</text>
+  <path d="M755 457 H784" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="784" y="431" width="75" height="52" rx="4" fill="var(--kA,#ece9f7)" stroke="var(--kj,#594aa2)"/>
+  <text x="821.5" y="462.0" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">事件</text>
+  <path d="M859 457 H888" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-dram-end)" stroke-dasharray="5 4"/>
+  <rect x="888" y="431" width="145" height="52" rx="4" fill="var(--kE,#fff)" stroke="var(--kj,#594aa2)"/>
+  <text x="960.5" y="451" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">V · WaitFlag</text>
+  <text x="960.5" y="469" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">允许读取 UB</text>
+  <rect x="257" y="547" width="586" height="56" rx="4" fill="var(--kx,#f1f2f4)" stroke="var(--kj,#594aa2)"/>
+  <text x="550.0" y="567" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">同一队列 · PipeBarrier</text>
+  <text x="550.0" y="585" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">等待前序指令的读写完成后，再放行后续指令</text>
+  </g>
+  <path d="M33 658 H66" fill="none" stroke="var(--ke,#2469bd)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-blue-end)"/>
+  <text x="77" y="662" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">GM 数据搬运</text>
+  <path d="M210 658 H243" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-dram-end)" stroke-dasharray="5 4"/>
+  <text x="254" y="662" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">指令通路</text>
+  <path d="M357 658 H390" fill="none" stroke="var(--kg,#996513)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-cube-end)" stroke-dasharray="5 4"/>
+  <text x="401" y="662" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">可选数据流</text>
+  <path d="M504 658 H537" fill="none" stroke="var(--kf,#b34f29)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-core-fabric-end)"/>
+  <text x="548" y="662" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">跨核交接的典型路径</text>
+</svg>
+  </div>
+  <div class="fig-foot" style="gap:14px">
+    <a class="ascend-diagram-download" href="./compute-paths.svg" download>下载 SVG</a>
+    <button class="fig-btn" type="button" aria-controls="c910-m5-core-art" aria-pressed="false">1:1</button>
+  </div>
+</figure>
+<details class="ascend-diagram-record"><summary>原图与完整标注</summary>
+<figure class="fig" data-fit="1" aria-label="AI Core 内部结构（Cube 核与 Vector 核分开调度）"><figcaption class="fig-cap"><span class="fig-cap-t">Cube 核与 Vector 核分开调度</span><span class="fig-cap-n">容量与标称速率取自 CANN 平台描述文件，流水线与 event id 取自 CANN 头文件，吞吐为微基准实测</span></figcaption><div class="fig-plate" style="--fw:1100"><svg class="fig-svg" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 48 1100 880" font-family="Noto Sans SC, sans-serif">
 <defs><marker id="ascend-core-aheb6834" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--kf)"/></marker></defs>
 <rect x="20.0" y="70.0" width="680.0" height="804.0" rx="14" fill="var(--kC)" stroke="var(--kb)" stroke-width="1.3"/>
 <rect x="36.0" y="84.0" width="312.0" height="30.0" rx="6" fill="var(--kt)" stroke="var(--kg)" stroke-width="1.2"/>
@@ -337,8 +683,22 @@
 <polyline points="528.0,262.0 528.0,296.0" fill="none" stroke="var(--kf)" stroke-width="1.8" marker-end="url(#ascend-core-aheb6834)"/>
 <polyline points="528.0,371.0 528.0,405.0" fill="none" stroke="var(--kf)" stroke-width="1.8" marker-end="url(#ascend-core-aheb6834)"/>
 <polyline points="528.0,480.0 528.0,514.0" fill="none" stroke="var(--kf)" stroke-width="1.8" marker-end="url(#ascend-core-aheb6834)"/>
-</svg></div><div class="fig-foot"><button type="button" class="fig-btn" aria-pressed="false">1:1</button></div></figure></section>
-<section class="sec" id="m5-limits"><h3 class="sub-h">执行资源上限与并发</h3><figure class="fig" data-fit="1" aria-label="执行资源上限与并发"><figcaption class="fig-cap"><span class="fig-cap-n">上限取自 CANN 平台描述文件与运行时，表与条形图为实测：向量指令长度、波次、核数扩展、跨核同步</span></figcaption><div class="fig-plate" style="--fw:1100"><svg class="fig-svg" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 62 1100 967" font-family="Noto Sans SC, sans-serif">
+</svg></div><div class="fig-foot"><button type="button" class="fig-btn" aria-pressed="false">1:1</button></div></figure>
+</details>
+</section>
+<section class="sec" id="m5-limits"><h3 class="sub-h">执行资源与调度上限</h3>
+<div class="dtable ascend-reader-params">
+<div class="dt-group">每个逻辑设备</div>
+<div class="dt-row"><div class="dt-k">AIC / AIV</div><div class="dt-v">24 / 48，按单逻辑设备计。</div><div class="dt-s"><span class="tag t-q">查询</span></div></div>
+<div class="dt-row"><div class="dt-k">AIC 核内缓冲</div><div class="dt-v">L1 512 KiB，L0A / L0B 各 64 KiB，L0C 128 KiB。</div><div class="dt-s"><span class="tag t-s">SDK</span></div></div>
+<div class="dt-row"><div class="dt-k">AIV 核内缓冲</div><div class="dt-v">UB 192 KiB，供 Vector 输入和结果使用。</div><div class="dt-s"><span class="tag t-s">SDK</span></div></div>
+<div class="dt-row"><div class="dt-k">同步</div><div class="dt-v">SetFlag / WaitFlag 管理流水依赖，PipeBarrier 约束同一流水。</div><div class="dt-s"><span class="tag t-a">架构</span></div></div>
+<div class="dt-row"><div class="dt-k">启动波次</div><div class="dt-v">原测 AIV 1–48 block 为一波，49–96 为两波；Cube 24 block 为一波。</div><div class="dt-s"><span class="tag t-m">实测</span></div></div>
+</div>
+
+<details class="ascend-evidence"><summary><span>并发、向量吞吐与同步原测</span><small>波数 · 指令长度 · SyncAll</small></summary>
+<div class="ascend-evidence-content">
+<figure class="fig" data-fit="1" aria-label="执行资源上限与并发"><figcaption class="fig-cap"><span class="fig-cap-n">上限取自 CANN 平台描述文件与运行时，表与条形图为实测：向量指令长度、波次、核数扩展、跨核同步</span></figcaption><div class="fig-plate" style="--fw:1100"><svg class="fig-svg" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 62 1100 967" font-family="Noto Sans SC, sans-serif">
 <rect x="20.0" y="84.0" width="480.0" height="89.0" rx="6" fill="var(--ks)" stroke="var(--kv)" stroke-width="1.2"/>
 <rect x="20.0" y="84.0" width="4.0" height="89.0" rx="0" fill="var(--kd)" stroke="none" stroke-width="1.2"/>
 <text x="36.0" y="105.0" font-size="13" font-weight="bold" fill="var(--ka)" text-anchor="start">每个 die</text>
@@ -515,8 +875,148 @@
 <text x="36.0" y="956.0" font-size="12.5" font-weight="bold" fill="var(--ka)" text-anchor="start">结论：blockDim 取核数的整数倍</text>
 <text x="36.0" y="976.0" font-size="12" fill="var(--kb)" text-anchor="start">AIV 侧 blockDim 1–48 为 1 波，49–96 为 2 波，97 起 3 波；Cube 侧 blockDim 25 的吞吐只有 24 核的 52%（两波各半），到 48（两整波）才回到 352 TFLOPS</text>
 <text x="36.0" y="996.0" font-size="12" fill="var(--kb)" text-anchor="start">向量侧同理：64 个元素的短指令只有 4.7 B/周期，16,384 个元素才到 122.3</text>
-</svg></div><div class="fig-foot"><button type="button" class="fig-btn" aria-pressed="false">1:1</button></div></figure></section>
-<section class="sec" id="m5-memory"><h3 class="sub-h">存储层次</h3><figure class="fig" data-fit="1" aria-label="存储层次：容量、延迟、带宽"><figcaption class="fig-cap"><span class="fig-cap-n">延迟为单核标量 pointer chasing 实测（128 B 节点随机环，3 次取最小），按 1800 MHz 折算周期；带宽为实测，另有标注的除外</span></figcaption><div class="fig-plate" style="--fw:1100"><svg class="fig-svg" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 41 1100 709" font-family="Noto Sans SC, sans-serif">
+</svg></div><div class="fig-foot"><button type="button" class="fig-btn" aria-pressed="false">1:1</button></div></figure>
+</div>
+</details>
+</section>
+<section class="sec" id="m5-memory"><h3 class="sub-h">存储层次与互连</h3>
+<figure class="fig" data-fit="1" data-path-explorer aria-labelledby="c910-m5-memory-cap">
+  <figcaption class="fig-cap" id="c910-m5-memory-cap">
+    <span class="fig-cap-t">显式缓冲、共享 L2 与片外访问</span>
+    <details class="ascend-figure-notes">
+      <summary>图注与来源</summary>
+      <span class="fig-cap-n">延迟区分标量随机环和 MTE 依赖搬运。原测与复测的工作集、总线和计量口径分别标注。</span>
+      <span class="fig-cap-n ascend-diagram-sources"><a href="https://www.hiascend.com/en-sg/document/detail/en/CANNCommunityEdition/910/programug/Ascendcopdevg/docs/en/guide/programming_guide/advanced_programming/hardware_implementation/basic_architecture.md">CANN 存储和搬运单元</a> · <a href="https://www.hiascend.com/doc_center/source/zh/HDK/2610/A3/A3npu/npusmia3_0072.html">Atlas A3 拓扑字段</a> · <a href="#m5-retest">访存实测摘要</a></span>
+    </details>
+  </figcaption>
+  <fieldset class="ascend-path-picker" data-path-picker hidden>
+    <legend>查看路径</legend>
+    <div class="b910-path-options">
+    <label><input type="radio" name="c910-m5-memory-path" value="overview" checked><span>总览</span></label>
+    <label><input type="radio" name="c910-m5-memory-path" value="buffers"><span>核内缓冲</span></label>
+    <label><input type="radio" name="c910-m5-memory-path" value="scalar" data-pan="0.53"><span>标量延迟</span></label>
+    <label><input type="radio" name="c910-m5-memory-path" value="mte" data-pan="0.53"><span>GM → UB</span></label>
+    <label><input type="radio" name="c910-m5-memory-path" value="hbm" data-pan="0.53"><span>HBM 带宽</span></label>
+    <label><input type="radio" name="c910-m5-memory-path" value="fabric"><span>片外互连</span></label>
+    </div>
+  </fieldset>
+  <div class="ascend-path-detail" aria-live="polite" aria-atomic="true">
+    <div data-path-detail="overview"><strong>片上 L1/L0/UB 由软件管理。L2 为 die 内共享缓存，HBM 对应该 die。</strong><p>右侧并列展示原测和复测采用的三种访存口径。</p></div>
+    <div data-path-detail="buffers" hidden><strong>Cube 侧的 L1/L0 与 Vector 侧的 UB 属于各自的核。</strong><p>标量扫描 GM 工作集时，L1/L0/UB 不参与自动缓存。</p></div>
+    <div data-path-detail="scalar" hidden><strong>同一条标量依赖读微基准覆盖核内标量数据缓存、L2 与 HBM 工作集。</strong><p>128 B 随机环，预热后 3 次取最小。粗线到区间下限，细线到上限。</p></div>
+    <div data-path-detail="mte" hidden><strong>MTE2 从 GM 将一块数据显式搬进 UB。</strong><p>原测改变搬运块大小，复测固定 32 B 并改变地址跨度。两组结果分别报告。</p></div>
+    <div data-path-detail="hbm" hidden><strong>原测 48 核 MTE2 只读 1.56 TB/s，copy 1.28 TB/s。</strong><p>256 MiB 复测中，630.5 GB/s 按单份载荷计，约 1.26 TB/s 按读写字节合计。</p></div>
+    <div data-path-detail="fabric" hidden><strong>主机 pinned 复制、同模组 SIO 和跨模组 HCCS_SW 各有实测数据。</strong><p>P2P 框架复制的物理通路与拓扑查询的可达关系采用各自的证据口径。</p></div>
+  </div>
+  <p class="ascend-path-hint">左右滚动查看完整路径。</p>
+  <div class="fig-plate" id="c910-m5-memory-art" style="--fw:1100" tabindex="0" role="region"
+       aria-label="显式缓冲、共享 L2 与片外访问，原尺寸模式下可横向滚动">
+    <svg xmlns="http://www.w3.org/2000/svg" class="fig-svg" viewBox="0 0 1100 628" role="img" aria-labelledby="ascend-910c-memory-title ascend-910c-memory-desc" font-family="Inter, Microsoft YaHei, Noto Sans SC, sans-serif">
+  <title id="ascend-910c-memory-title">Ascend 910C 单 die 存储层级与访问实测</title>
+  <desc id="ascend-910c-memory-desc">左侧区分 AIC、AIV 显式管理的缓冲和共享 L2、HBM。右侧分别展示标量访问、依赖搬运和设备复制。底部列出 SIO、HCCS_SW 与主机传输观测。</desc>
+  <defs><marker id="ascend-910c-memory-line-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kn,#9aa5b1)"/></marker><marker id="ascend-910c-memory-line-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kn,#9aa5b1)"/></marker><marker id="ascend-910c-memory-blue-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--ke,#2469bd)"/></marker><marker id="ascend-910c-memory-blue-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--ke,#2469bd)"/></marker><marker id="ascend-910c-memory-cube-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kg,#996513)"/></marker><marker id="ascend-910c-memory-cube-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kg,#996513)"/></marker><marker id="ascend-910c-memory-vector-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kd,#147554)"/></marker><marker id="ascend-910c-memory-vector-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kd,#147554)"/></marker><marker id="ascend-910c-memory-fabric-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kf,#b34f29)"/></marker><marker id="ascend-910c-memory-fabric-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kf,#b34f29)"/></marker><marker id="ascend-910c-memory-dram-end" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="var(--kj,#594aa2)"/></marker><marker id="ascend-910c-memory-dram-start" viewBox="0 0 9 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 L0 4 L9 8 Z" fill="var(--kj,#594aa2)"/></marker></defs>
+  <rect width="1100" height="628" fill="var(--kE,#fff)"/>
+  <rect x="23" y="18" width="550" height="458" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--kn,#9aa5b1)"/>
+  <text x="39" y="45" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">单 die 存储结构</text>
+  <g data-paths="buffers">
+  <rect x="41" y="64" width="282" height="155" rx="8" fill="var(--kt,#fdf3dc)" stroke="var(--kg,#996513)"/>
+  <text x="57" y="91" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">AIC ×24 · 显式管理</text>
+  <rect x="56" y="104" width="252" height="37" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="182.0" y="127.5" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">L1 Buffer · 512 KiB</text>
+  <rect x="56" y="154" width="78" height="52" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="95.0" y="174" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">L0A</text>
+  <text x="95.0" y="192" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">64 KiB</text>
+  <rect x="143" y="154" width="78" height="52" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="182.0" y="174" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">L0B</text>
+  <text x="182.0" y="192" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">64 KiB</text>
+  <rect x="230" y="154" width="78" height="52" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="269.0" y="174" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">L0C</text>
+  <text x="269.0" y="192" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">128 KiB</text>
+  <path d="M182 220 V269" fill="none" stroke="var(--ke,#2469bd)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-memory-blue-end)" marker-start="url(#ascend-910c-memory-blue-start)"/>
+  </g>
+  <g data-paths="buffers mte">
+  <rect x="337" y="64" width="217" height="155" rx="8" fill="var(--kq,#e3f5ee)" stroke="var(--kd,#147554)"/>
+  <text x="353" y="91" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">AIV ×48 · 显式管理</text>
+  <rect x="352" y="104" width="187" height="53" rx="4" fill="var(--kE,#fff)" stroke="var(--ko,#d5d9df)"/>
+  <text x="445.5" y="124" font-size="15" font-weight="650" text-anchor="middle" fill="var(--ka,#202124)">UB · 192 KiB / AIV</text>
+  <text x="445.5" y="142" font-size="12" font-weight="400" text-anchor="middle" fill="var(--kc,#59616d)">依赖读约 13 ns</text>
+  <text x="354" y="189" font-size="13" font-weight="600" text-anchor="start" fill="var(--ka,#202124)">MTE2 搬入 · MTE3 写回</text>
+  <path d="M445 220 V269" fill="none" stroke="var(--ke,#2469bd)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-memory-blue-end)" marker-start="url(#ascend-910c-memory-blue-start)"/>
+  </g>
+  <g data-paths="buffers scalar mte hbm fabric">
+  <rect x="41" y="270" width="513" height="68" rx="8" fill="var(--ku,#e3ecf8)" stroke="var(--ke,#2469bd)"/>
+  <text x="57" y="297" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">共享 L2 · 192 MB</text>
+  <text x="58" y="319" font-size="13" font-weight="600" text-anchor="start" fill="var(--ka,#202124)">标量依赖读 86–91 ns · MTE2 只读 5.33 TB/s</text>
+  </g>
+  <g data-paths="scalar mte hbm fabric">
+  <path d="M298 338 V377" fill="none" stroke="var(--kj,#594aa2)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-memory-dram-end)" marker-start="url(#ascend-910c-memory-dram-start)"/>
+  <rect x="41" y="378" width="513" height="78" rx="8" fill="var(--kA,#ece9f7)" stroke="var(--kj,#594aa2)"/>
+  <text x="57" y="405" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">本地 HBM · 65,536 MiB</text>
+  <text x="58" y="431" font-size="13" font-weight="600" text-anchor="start" fill="var(--ka,#202124)">只读 1.56 TB/s · copy 1.28 TB/s · 持续 2 秒 1.23 TB/s</text>
+  </g>
+  <g data-paths="scalar">
+  <rect x="592" y="18" width="485" height="192" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--kn,#9aa5b1)"/>
+  <text x="608" y="45" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">标量 pointer chasing · 128 B 随机环</text>
+  <text x="610" y="74" font-size="13" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">≤16 KB</text>
+  <text x="1057" y="74" font-size="13" font-weight="400" text-anchor="end" fill="var(--ka,#202124)">2.8 ns · 标量数据缓存</text>
+  <text x="610" y="117" font-size="13" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">64 KB–128 MB</text>
+  <text x="1057" y="117" font-size="13" font-weight="400" text-anchor="end" fill="var(--ka,#202124)">86–91 ns · L2</text>
+  <text x="610" y="160" font-size="13" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">384–512 MB</text>
+  <text x="1057" y="160" font-size="13" font-weight="400" text-anchor="end" fill="var(--ka,#202124)">155–165 ns · HBM</text>
+  <path d="M610 88 H1057" fill="none" stroke="var(--ko,#d5d9df)" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M610 88 H616.2" fill="none" stroke="var(--ke,#2469bd)" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M616.2 88 H616.2" fill="none" stroke="var(--ke,#2469bd)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M610 131 H1057" fill="none" stroke="var(--ko,#d5d9df)" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M610 131 H799.2" fill="none" stroke="var(--ke,#2469bd)" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M799.2 131 H810.2" fill="none" stroke="var(--ke,#2469bd)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M610 174 H1057" fill="none" stroke="var(--ko,#d5d9df)" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M610 174 H951.0" fill="none" stroke="var(--ke,#2469bd)" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M951.0 174 H973.0" fill="none" stroke="var(--ke,#2469bd)" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+  <g data-paths="mte">
+  <rect x="592" y="224" width="485" height="145" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--kn,#9aa5b1)"/>
+  <text x="608" y="251" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">GM → UB · 依赖搬运</text>
+  <text x="610" y="277" font-size="13" font-weight="600" text-anchor="start" fill="var(--ka,#202124)">原测块大小 32 B / 512 B / 8 KB / 64 KB</text>
+  <text x="610" y="299" font-size="13" font-weight="400" text-anchor="start" fill="var(--ka,#202124)">对应 128 / 259 / 354 / 456 ns</text>
+  <text x="610" y="329" font-size="13" font-weight="600" text-anchor="start" fill="var(--ka,#202124)">复测 32 B · 1–512 MiB 地址跨度：139.7–192.4 ns</text>
+  <text x="610" y="351" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">各档中位数 · 包含地址依赖与同步开销</text>
+  </g>
+  <g data-paths="hbm">
+  <rect x="592" y="383" width="485" height="93" rx="8" fill="var(--kC,#fbfcfd)" stroke="var(--kn,#9aa5b1)"/>
+  <text x="608" y="410" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">HBM 流量 · 256 MiB 设备内复制</text>
+  <text x="610" y="435" font-size="13" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">复测 630.5 GB/s 有效载荷 · 合计读写约 1.26 TB/s</text>
+  <text x="610" y="457" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">两种带宽按不同的字节计数口径表示</text>
+  </g>
+  <g data-paths="fabric">
+  <path d="M187 513 V476" fill="none" stroke="var(--kf,#b34f29)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-memory-fabric-end)"/>
+  <path d="M409 476 V513" fill="none" stroke="var(--kf,#b34f29)" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ascend-910c-memory-fabric-end)"/>
+  <rect x="23" y="514" width="550" height="95" rx="8" fill="var(--ky,#fdeee6)" stroke="var(--kf,#b34f29)"/>
+  <text x="39" y="541" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">片外可达 · SIO / HCCS_SW</text>
+  <text x="41" y="567" font-size="13" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">同模组 178 GB/s · 跨模组 137 GB/s（原测单向）</text>
+  <text x="41" y="591" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">双向复测的带宽与口径见实测摘要</text>
+  <rect x="592" y="514" width="485" height="95" rx="8" fill="var(--kx,#f1f2f4)" stroke="var(--kn,#9aa5b1)"/>
+  <text x="608" y="541" font-size="17" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">主机路径 · pinned 内存</text>
+  <text x="610" y="567" font-size="13" font-weight="650" text-anchor="start" fill="var(--ka,#202124)">原测 H2D 59 GB/s · D2H 42 GB/s</text>
+  <text x="610" y="591" font-size="12" font-weight="400" text-anchor="start" fill="var(--kc,#59616d)">复测 64 MiB：H2D 59.1 GB/s · D2H 41.4 GB/s</text>
+  </g>
+</svg>
+  </div>
+  <div class="fig-foot" style="gap:14px">
+    <a class="ascend-diagram-download" href="./memory-interconnect.svg" download>下载 SVG</a>
+    <button class="fig-btn" type="button" aria-controls="c910-m5-memory-art" aria-pressed="false">1:1</button>
+  </div>
+</figure>
+<section class="memory-metrics" aria-labelledby="m5-memory-metrics"><h4 id="m5-memory-metrics">实测延迟与带宽</h4><p id="m5-memory-metrics-note">延迟与带宽分别测量。MTE2 依赖时间包含同步，标量随机环另计。框架复制与拓扑查询分别报告。</p><p class="ascend-table-hint">横向滚动可查看全部列。</p><div class="ascend-table-scroll" role="region" tabindex="0" aria-labelledby="m5-memory-metrics"><table class="ascend-reader-table hygon-table" aria-labelledby="m5-memory-metrics" aria-describedby="m5-memory-metrics-note"><thead><tr><th scope="col">访问路径</th><th scope="col">延迟<small>ns / 步</small></th><th scope="col">带宽</th></tr></thead><tbody>
+<tr><th scope="row">GM → UB<small>32 B，64 / 512 MiB 地址跨度</small></th><td class="mem-latency">146.4 / 192.4</td><td class="">MTE2 依赖搬运，含同步</td></tr>
+<tr><th scope="row">L2<small>历史标量随机环</small></th><td class="mem-latency">86–91</td><td class="">5.33 TB/s<small>原测 48 核 MTE2 只读</small></td></tr>
+<tr><th scope="row">设备内 D2D<small>256 MiB，Tensor.copy_</small></th><td class="">—</td><td class="">633.0 GB/s<small>单份有效载荷；读写合计约 1.266 TB/s</small></td></tr>
+<tr><th scope="row">主机内存<small>64 MiB pinned</small></th><td class="">—</td><td class="">57.2 / 41.4 GB/s<small>H2D / D2H</small></td></tr>
+<tr><th scope="row">对端 NPU<small>拓扑 SIO</small></th><td class="">—</td><td class="">166.0 / 165.2 GB/s<small>256 MiB，框架复制双向分别计时</small></td></tr>
+<tr><th scope="row">跨模组 NPU<small>拓扑 HCCS_SW</small></th><td class="">—</td><td class="">135.1 / 134.8 GB/s<small>历史 256 MiB 框架复制</small></td></tr>
+</tbody></table></div></section>
+
+<details class="ascend-diagram-record"><summary>原图与完整标注</summary>
+<figure class="fig" data-fit="1" aria-label="存储层次：容量、延迟、带宽"><figcaption class="fig-cap"><span class="fig-cap-n">延迟为单核标量 pointer chasing 实测（128 B 节点随机环，3 次取最小），按 1800 MHz 折算周期；带宽为实测，另有标注的除外</span></figcaption><div class="fig-plate" style="--fw:1100"><svg class="fig-svg" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 41 1100 709" font-family="Noto Sans SC, sans-serif">
 <defs><marker id="ascend-memory-ah1baf7a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--kd)"/></marker><marker id="ascend-memory-ah6da7ec" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--kl)"/></marker></defs>
 <text x="20.0" y="74.0" font-size="11.5" fill="var(--kc)" text-anchor="start">核内是两套独立的显式管理缓冲，不是一条递进的缓存链：Cube 核的 L0A / L0B / L0C ↔ L1 与 Vector 核的 UB 互不相连，各自汇入共享的 L2，再接 HBM、其他 die 与主机</text>
 <text x="20.0" y="100.0" font-size="12.5" font-weight="bold" fill="var(--ka)" text-anchor="start">核内缓冲（软件显式管理）</text>
@@ -594,8 +1094,32 @@
 <text x="36.0" y="717.0" font-size="12" fill="var(--kb)" text-anchor="start">Little 定律：跑满显存需要在途 ≈ 1.28 TB/s × 165 ns ≈ 0.21 MB，48 个 Vector 核平均每个 ≈ 4.3 KB</text>
 <polyline points="280.0,259.0 280.0,278.0 150.0,278.0 150.0,313.0" fill="none" stroke="var(--kl)" stroke-width="1.4" marker-end="url(#ascend-memory-ah6da7ec)"/>
 <polyline points="820.0,259.0 820.0,288.0 190.0,288.0 190.0,313.0" fill="none" stroke="var(--kd)" stroke-width="1.4" marker-end="url(#ascend-memory-ah1baf7a)"/>
-</svg></div><div class="fig-foot"><button type="button" class="fig-btn" aria-pressed="false">1:1</button></div></figure></section>
-<section class="sec" id="m5-compute"><h3 class="sub-h">算力与 roofline</h3><figure class="fig" data-fit="1" aria-label="算力与 roofline"><figcaption class="fig-cap"><span class="fig-cap-n">Cube 为直接发 Mmad 的峰值（24 个 Cube 核），向量单元为 Axpy 外推（48 个 Vector 核）；库经 torch 调 CANN 算子库，8192³；AI Core 全程 1800 MHz</span></figcaption><div class="fig-plate" style="--fw:1100"><svg class="fig-svg" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 66 1100 628" font-family="Noto Sans SC, sans-serif">
+</svg></div><div class="fig-foot"><button type="button" class="fig-btn" aria-pressed="false">1:1</button></div></figure>
+</details>
+
+<details class="ascend-evidence"><summary><span>互连与主机路径明细</span><small>拓扑与跨设备复制</small></summary>
+<div class="ascend-evidence-content">
+<section class="sec" id="m5-interconnect"><h3 class="sub-h">互连与主机路径</h3>
+<p class="note">原跨设备复测采用框架 copy、双端同步和完整数据校验。同模组 SIO、跨模组 HCCS_SW 对应管理工具的查询路径。<a href="https://www.hiascend.com/doc_center/source/zh/HDK/2610/A3/A3npu/npusmia3_0072.html">Atlas A3 拓扑字段</a></p>
+</section>
+</div>
+</details>
+</section>
+<section class="sec" id="m5-compute"><h3 class="sub-h">算力与实测</h3>
+<section class="bw-rating" aria-labelledby="m5-compute-rates"><h4 id="m5-compute-rates">算子与指令实测</h4><p id="m5-compute-rates-note">表中区分框架算子、全局内存 AXPY 与单 AIC 指令探针。FP32 数值对照见下方摘要。</p><p class="ascend-table-hint">横向滚动可查看全部列。</p><div class="ascend-table-scroll" role="region" tabindex="0" aria-labelledby="m5-compute-rates"><table class="ascend-reader-table hygon-table" aria-labelledby="m5-compute-rates" aria-describedby="m5-compute-rates-note"><thead><tr><th scope="col">项目</th><th scope="col">工作负载</th><th scope="col">实测吞吐</th></tr></thead><tbody>
+<tr><th scope="row">BF16 / FP16 矩阵</th><td class="">4096³ · torch.mm</td><td class="rating-measured">321.2 / 318.1 TFLOPS</td></tr>
+<tr><th scope="row">INT8 矩阵</th><td class="">4096³ · B 行主序 / 列主序视图</td><td class="rating-measured">511.9 / 632.8 TOPS</td></tr>
+<tr><th scope="row">FP32 矩阵</th><td class="">2048³ · HF32 关闭 / 开启</td><td class="rating-measured">79.3 / 150.9 TFLOPS</td></tr>
+<tr><th scope="row">FP32 AXPY</th><td class="">3 个 64 MiB 张量</td><td class="rating-measured">0.508 TFLOPS</td></tr>
+<tr><th scope="row">单 AIC Mmad</th><td class="">FP16 → FP32 · 16×16×16</td><td class="rating-measured">7.25 TFLOPS</td></tr>
+</tbody></table></div></section><div class="cgrid ascend-reader-perf"><figure class="chart"><figcaption class="chart-h"><span class="chart-t">INT8 4096³ · 布局对照</span><span class="chart-u">TOPS</span></figcaption><div class="bars"><div class="brow"><span class="bname">B 行主序</span><span class="btrack" aria-hidden="true"><span class="bfill" style="width:73.13%"></span></span><span class="bval">511.9</span></div>
+<div class="brow"><span class="bname">B 列主序视图</span><span class="btrack" aria-hidden="true"><span class="bfill" style="width:90.39%"></span></span><span class="bval">632.8</span></div></div></figure><figure class="chart"><figcaption class="chart-h"><span class="chart-t">64 MiB D2D · 轮换总工作集</span><span class="chart-u">GB/s</span></figcaption><div class="bars"><div class="brow"><span class="bname">128 MiB</span><span class="btrack" aria-hidden="true"><span class="bfill" style="width:91.81%"></span></span><span class="bval">2,478.8</span></div>
+<div class="brow"><span class="bname">256 MiB</span><span class="btrack" aria-hidden="true"><span class="bfill" style="width:23.16%"></span></span><span class="bval">625.4</span></div>
+<div class="brow"><span class="bname">512 MiB</span><span class="btrack" aria-hidden="true"><span class="bfill" style="width:22.79%"></span></span><span class="bval">615.4</span></div></div></figure></div><p class="note">INT8 计时包含框架算子与输出分配。复制每次有效载荷固定为 64 MiB，图中横向标签是全部源与目标缓冲的合计。算法对复用与带宽的依赖可参见论文的算子对照。<a href="https://arxiv.org/html/2607.20120#S5">Ascend to Science，§5</a></p>
+
+<details class="ascend-evidence"><summary><span>原生指令、库吞吐与 Roofline 原测</span><small>原测 · 单 die</small></summary>
+<div class="ascend-evidence-content">
+<figure class="fig" data-fit="1" aria-label="算力与 roofline"><figcaption class="fig-cap"><span class="fig-cap-n">Cube 为直接发 Mmad 的峰值（24 个 Cube 核），向量单元为 Axpy 外推（48 个 Vector 核）；库经 torch 调 CANN 算子库，8192³；AI Core 全程 1800 MHz</span></figcaption><div class="fig-plate" style="--fw:1100"><svg class="fig-svg" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 66 1100 628" font-family="Noto Sans SC, sans-serif">
 <text x="20.0" y="100.0" font-size="13" font-weight="bold" fill="var(--ka)" text-anchor="start">各精度实测峰值（TFLOPS；INT8 为 TOPS）</text>
 <polyline points="160.0,134.0 160.0,374.0" fill="none" stroke="var(--kr)" stroke-width="1"/>
 <text x="160.0" y="389.0" font-size="11" fill="var(--kc)" text-anchor="middle">0</text>
@@ -683,11 +1207,80 @@
 <text x="36.0" y="621.0" font-size="12.5" font-weight="bold" fill="var(--ka)" text-anchor="start">Cube 单元与向量单元的分工</text>
 <text x="36.0" y="641.0" font-size="12" fill="var(--kb)" text-anchor="start">矩阵乘走 Cube 单元：BF16 / FP16 353 TFLOPS、INT8 705 TOPS、FP32 88.4 TFLOPS（原生 FP32 通路，为 BF16 的 1/4）</text>
 <text x="36.0" y="661.0" font-size="12" fill="var(--kb)" text-anchor="start">逐元素算子走向量单元：FP16 9.9、FP32 5.2 TFLOPS，只有 Cube 的 2.8% / 5.9%；算术强度 ≈ 0.17 时远在显存屋顶以下，几乎总是访存受限</text>
-</svg></div><div class="fig-foot"><button type="button" class="fig-btn" aria-pressed="false">1:1</button></div></figure></section>
-<section class="sec" id="m5-params"><h3 class="sub-h">参数表</h3><div class="dtable"><div class="dt-group">芯片</div>
+</svg></div><div class="fig-foot"><button type="button" class="fig-btn" aria-pressed="false">1:1</button></div></figure>
+</div>
+</details>
+
+<details class="ascend-evidence"><summary><span>INT8 布局与轮换复制明细</span><small>9 项 · 7 组 · 样本范围</small></summary>
+<div class="ascend-evidence-content">
+<section class="memory-metrics" aria-labelledby="bw-aligned-samples"><h4 id="bw-aligned-samples">INT8 与轮换复制实测</h4><p id="bw-aligned-samples-note">7 组 NPU event 测量。INT8→INT32、scale=1、无 bias，输入整数 −3 至 3。128³ 全量验证，其他规模验证 3 行的完整 K。轮换复制的总工作集按源和目标合计。</p><p class="ascend-table-hint">横向滚动可查看全部列。</p><div class="ascend-table-scroll" role="region" tabindex="0" aria-labelledby="bw-aligned-samples"><table class="ascend-reader-table hygon-table" aria-labelledby="bw-aligned-samples" aria-describedby="bw-aligned-samples-note"><thead><tr><th scope="col">操作 / 范围</th><th scope="col">有效吞吐</th><th scope="col">中位 μs</th><th scope="col">7 组范围 μs</th><th scope="col">正确性</th></tr></thead><tbody>
+<tr><th scope="row">128³ · B 行主序</th><td class="">0.13 TOPS</td><td class="">32.72</td><td class="">32.41–38.01</td><td class="">128 行与 CPU 一致</td></tr>
+<tr><th scope="row">1,024³ · B 行主序</th><td class="">53.05 TOPS</td><td class="">40.48</td><td class="">38.49–43.20</td><td class="">3 行与 CPU 一致</td></tr>
+<tr><th scope="row">2,048³ · B 行主序</th><td class="">374.68 TOPS</td><td class="">45.85</td><td class="">45.13–47.13</td><td class="">3 行与 CPU 一致</td></tr>
+<tr><th scope="row">2,048³ · B 列主序视图</th><td class="">430.90 TOPS</td><td class="">39.87</td><td class="">39.26–42.10</td><td class="">3 行与 CPU 一致</td></tr>
+<tr><th scope="row">4,096³ · B 行主序</th><td class="">511.92 TOPS</td><td class="">268.48</td><td class="">268.30–269.28</td><td class="">3 行与 CPU 一致</td></tr>
+<tr><th scope="row">4,096³ · B 列主序视图</th><td class="">632.76 TOPS</td><td class="">217.21</td><td class="">216.15–217.71</td><td class="">3 行与 CPU 一致</td></tr>
+<tr><th scope="row">1 对缓冲 · 128 MiB 总量</th><td class="">2478.8 GB/s</td><td class="">27.07</td><td class="">26.80–30.46</td><td class="">全量一致</td></tr>
+<tr><th scope="row">2 对缓冲 · 256 MiB 总量</th><td class="">625.4 GB/s</td><td class="">107.31</td><td class="">106.33–107.69</td><td class="">全量一致</td></tr>
+<tr><th scope="row">4 对缓冲 · 512 MiB 总量</th><td class="">615.4 GB/s</td><td class="">109.04</td><td class="">108.81–109.34</td><td class="">全量一致</td></tr>
+</tbody></table></div></section><p class="note"><a href="https://www.hiascend.com/en-sg/document/detail/en/Pytorch/2610/apiref/customapi/docs/en/custom_APIs/torch_npu/torch_npu-npu_quant_matmul.md">TorchNPU INT8 API</a></p>
+</div>
+</details>
+<section class="sec" id="m5-retest"><h3 class="sub-h">实测与 Profile</h3>
+<div id="same-probe"><h4>同协议实测</h4><p class="note">每项预热 5 次、测试 7 组，报告组均值的中位数和范围。</p><details class="ascend-evidence"><summary><span>同协议实测摘要</span><small>10 项 · 中位数及分组范围</small></summary>
+<div class="ascend-evidence-content">
+<p class="ascend-table-hint">横向滚动可查看全部列。</p><div class="ascend-table-scroll" tabindex="0" role="region" aria-label="同协议实测"><table class="ascend-evidence-table"><thead><tr><th scope="col">操作</th><th scope="col">吞吐或带宽</th><th scope="col">中位耗时（μs）</th><th scope="col">7 组耗时范围（μs）</th><th scope="col">校验</th></tr></thead><tbody>
+<tr><th scope="row">D2D · 16 MiB</th><td class="ascend-numeric">1436.7 GB/s</td><td class="ascend-numeric">11.7</td><td class="ascend-numeric">10.5–18.2</td><td class="ascend-numeric">全量一致</td></tr>
+<tr><th scope="row">D2D · 64 MiB</th><td class="ascend-numeric">2494.4 GB/s</td><td class="ascend-numeric">26.9</td><td class="ascend-numeric">26.7–27.2</td><td class="ascend-numeric">全量一致</td></tr>
+<tr><th scope="row">D2D · 256 MiB</th><td class="ascend-numeric">633.0 GB/s</td><td class="ascend-numeric">424.1</td><td class="ascend-numeric">423.9–424.2</td><td class="ascend-numeric">全量一致</td></tr>
+<tr><th scope="row">H2D · 64 MiB</th><td class="ascend-numeric">57.2 GB/s</td><td class="ascend-numeric">1173.7</td><td class="ascend-numeric">1168.4–1182.4</td><td class="ascend-numeric">全量一致</td></tr>
+<tr><th scope="row">D2H · 64 MiB</th><td class="ascend-numeric">41.4 GB/s</td><td class="ascend-numeric">1619.3</td><td class="ascend-numeric">1613.7–1622.6</td><td class="ascend-numeric">全量一致</td></tr>
+<tr><th scope="row">FP16 · 4096³</th><td class="ascend-numeric">318.1 TFLOPS</td><td class="ascend-numeric">432.0</td><td class="ascend-numeric">430.2–434.1</td><td class="ascend-numeric">抽查 3 行一致</td></tr>
+<tr><th scope="row">BF16 · 4096³</th><td class="ascend-numeric">321.2 TFLOPS</td><td class="ascend-numeric">427.9</td><td class="ascend-numeric">425.7–431.9</td><td class="ascend-numeric">抽查 3 行一致</td></tr>
+<tr><th scope="row">FP32 · 2048³ · HF32 关闭</th><td class="ascend-numeric">79.3 TFLOPS</td><td class="ascend-numeric">216.6</td><td class="ascend-numeric">216.1–221.2</td><td class="ascend-numeric">3 行最大绝对误差 3.88e-05</td></tr>
+<tr><th scope="row">FP32 · 2048³ · HF32 开启</th><td class="ascend-numeric">150.9 TFLOPS</td><td class="ascend-numeric">113.8</td><td class="ascend-numeric">113.4–114.4</td><td class="ascend-numeric">3 行最大绝对误差 0.0075</td></tr>
+<tr><th scope="row">FP32 AXPY · 3 × 64 MiB</th><td class="ascend-numeric">0.508 TFLOPS</td><td class="ascend-numeric">66.1</td><td class="ascend-numeric">65.3–69.0</td><td class="ascend-numeric">全量一致</td></tr>
+</tbody></table></div><p class="note">设备内复制、GEMM、AXPY 使用 NPU event。主机复制使用墙钟计时，每组后同步。带宽按单份有效载荷，GEMM 按 2MNK，AXPY 按每元素 2 FLOP。</p>
+</div>
+</details></div><p class="note">已发布的 Profile 摘要中 MatMulV2 和量化矩阵乘落在 AI_CORE，Axpy 落在 AI_VECTOR_CORE。</p>
+<details class="ascend-evidence"><summary><span>既有实测与 Profile</span><small>GEMM · Mmad · 缓存 · P2P</small></summary>
+<div class="ascend-evidence-content">
+<div class="dtable"><div class="dt-group">补充实测摘要</div><div class="dt-row"><div class="dt-k">BF16 / FP16 GEMM</div><div class="dt-v">8192³，BF16 305.1、FP16 305.3 TFLOPS；4096³ 分别为 321.8、321.6 TFLOPS。torch.mm，输入与输出同精度，每组 4–20 次、共 7 组，NPU event 计时；小整数输入，完整 K 抽查 3 行一致。原页库结果保留。</div><div class="dt-s"><span class="tag t-m">实测</span></div></div><div class="dt-row"><div class="dt-k">FP32 / HF32</div><div class="dt-v">2048³ 随机 FP32 输入：allow_hf32 关闭 82.2、开启 151.9 TFLOPS。3 行（6,144 个输出）对照 CPU FP64，最大绝对误差分别为 0.000129 与 0.024；256³ 全量核对。误差仅代表这组输入。</div><div class="dt-s"><span class="tag t-m">实测</span></div></div><div class="dt-row"><div class="dt-k">FP32 / INT8 算子</div><div class="dt-v">4096³：默认模式 FP32 torch.mm 85.2 TFLOPS；INT8 npu_quant_matmul 504.2 TOPS，ND 布局、scale=1、INT32 输出。大矩阵完整 K 抽查 3 行，INT8 128³ 全量一致；算子吞吐不等于原生指令峰值。</div><div class="dt-s"><span class="tag t-m">实测</span></div></div><div class="dt-row"><div class="dt-k">Cube 指令探针</div><div class="dt-v">单 AIC Ascend C Mmad，FP16×FP16→FP32、16×16×16、4 条 L0C lane × 1,024 轮：7.25 TFLOPS，256 组；1,024 个输出全量一致。计时器标定 49.93 MHz；含循环、同步和 lane 复用的写后写依赖，未证明峰值，机器码尚未解码。</div><div class="dt-s"><span class="tag t-m">实测</span></div></div><div class="dt-row"><div class="dt-k">GM → UB 依赖搬运</div><div class="dt-v">32 B，4 KiB 步距，依赖链 1,024 次；地址跨度 1 / 16 / 64 / 256 / 512 MiB 的净耗时中位数依次为 139.8 / 139.7 / 146.4 / 187.1 / 192.4 ns。每档 64 组，扣除无 MTE2 对照。包含同步与地址依赖；不能当成独立 L2 命中延迟，原页 L2 数据保留。</div><div class="dt-s"><span class="tag t-m">实测</span></div></div><div class="dt-row"><div class="dt-k">设备内与主机复制</div><div class="dt-v">256 MiB 设备内 copy：单份载荷 630.5 GB/s；若将读取和写入字节相加，约 1.26 TB/s。64 MiB pinned 主机内存，主机→设备 59.1、设备→主机 41.4 GB/s；双端全量核对。与原页测试实现和计量口径可能不同。</div><div class="dt-s"><span class="tag t-m">实测</span></div></div><div class="dt-row"><div class="dt-k">跨芯片复制</div><div class="dt-v">256 MiB 框架复制，同模组双向实测为 166.0 / 165.2 GB/s，拓扑为 SIO。跨模组双向实测为 135.1 / 134.8 GB/s，拓扑为 HCCS_SW。设备访问查询均为 true，框架 copy、双端同步墙钟计时、全量一致；拓扑查询不单独证明本次 copy 的硬件通路。</div><div class="dt-s"><span class="tag t-m">实测</span></div></div><div class="dt-row"><div class="dt-k">Profile</div><div class="dt-v">2048³ FP32：MatMulV2 / AI_CORE，平均 209.476 μs；INT8：QuantBatchMatmulV3 / AI_CORE，平均 43.254 μs；2048² AXPY：AI_VECTOR_CORE，平均 13.020 μs。每项 4 次。profile 任务耗时与 event 批量计时口径不同。</div><div class="dt-s"><span class="tag t-m">实测</span></div></div></div>
+</div>
+</details>
+</section>
+</section>
+
+<section class="sec" id="m5-params"><h3 class="sub-h">参数表</h3>
+<div class="dtable ascend-reader-params">
+<div class="dt-group">芯片</div>
+<div class="dt-row"><div class="dt-k">架构与目标</div><div class="dt-v">AIC-C-220 · Ascend910_9382。</div><div class="dt-s"><span class="tag t-q">查询</span></div></div>
+<div class="dt-row"><div class="dt-k">范围</div><div class="dt-v">单 die 24 AIC + 48 AIV，每模组两 die。</div><div class="dt-s"><span class="tag t-q">查询</span></div></div>
+<div class="dt-row"><div class="dt-k">功耗</div><div class="dt-v">原记录模组额定 949.2 W。</div><div class="dt-s"><span class="tag t-q">查询</span></div></div>
+<div class="dt-group">AI Core</div>
+<div class="dt-row"><div class="dt-k">分离调度</div><div class="dt-v">各核有独立 Scalar，AIC 运行矩阵、AIV 运行向量。</div><div class="dt-s"><span class="tag t-a">架构</span></div></div>
+<div class="dt-row"><div class="dt-k">片上缓冲</div><div class="dt-v">L1 512 KiB、L0A / L0B 各 64 KiB、L0C 128 KiB、UB 192 KiB。</div><div class="dt-s"><span class="tag t-s">SDK</span></div></div>
+<div class="dt-group">存储</div>
+<div class="dt-row"><div class="dt-k">末级缓存</div><div class="dt-v">192 MB，设备属性报告值。</div><div class="dt-s"><span class="tag t-q">查询</span></div></div>
+<div class="dt-row"><div class="dt-k">显存</div><div class="dt-v">65,536 MiB / die，原管理工具记录口径。</div><div class="dt-s"><span class="tag t-q">查询</span></div></div>
+<div class="dt-group">算力</div>
+<div class="dt-row"><div class="dt-k">INT8 矩阵</div><div class="dt-v">4096³ 的行主序、列主序视图与完整校验口径。<a href="#bw-aligned-samples">查看分组实测</a></div><div class="dt-s"><span class="tag t-m">实测</span></div></div>
+<div class="dt-group">互连</div>
+<div class="dt-row"><div class="dt-k">节点路径</div><div class="dt-v">模组内 SIO，跨模组 HCCS_SW。</div><div class="dt-s"><span class="tag t-q">查询</span></div></div>
+<div class="dt-row"><div class="dt-k">复制接口</div><div class="dt-v"><a href="https://www.hiascend.com/doc_center/source/en/CANNCommunityEdition/900/API/runtimeapi/aclpythondevg_01_0121.html">CANN ACL 异步复制</a>定义 D2D、H2D 和 D2H 方向，本站实测使用 Tensor.copy_。</div><div class="dt-s"><span class="tag t-a">架构</span></div></div>
+</div>
+
+<details class="ascend-evidence"><summary><span>公开资料与对应口径</span><small>架构 · 容量 · 拓扑 · Profile</small></summary>
+<div class="ascend-evidence-content">
+<ul class="deflist"><li><span class="k">架构</span><span class="v"><a href="https://www.hiascend.com/en-sg/document/detail/en/CANNCommunityEdition/910/programug/Ascendcopdevg/docs/en/guide/programming_guide/advanced_programming/hardware_implementation/basic_architecture.md">Cube / Vector 分离模式与典型流水</a></span></li><li><span class="k">芯片规格</span><span class="v"><a href="https://www.hiascend.com/doc_center/source/en/CANNCommunityEdition/900/API/ascendcopapi/atlasascendc_api_07_1030.html">GetCoreNumAic</a> · <a href="https://www.hiascend.com/en-sg/document/detail/en/canncommercial/800/apiref/ascendcopapi/atlasascendc_api_07_1034.html">GetCoreMemSize（字节）</a></span></li><li><span class="k">互连</span><span class="v"><a href="https://www.hiascend.com/doc_center/source/zh/HDK/2610/A3/A3npu/npusmia3_0072.html">本代拓扑字段与查询口径</a></span></li><li><span class="k">Profiler</span><span class="v"><a href="https://www.hiascend.com/doc_center/source/en/CANNCommunityEdition/910/devaids/Profiling/atlasprofiling_16_0069.html">msprof 指令利用率与产品支持字段</a></span></li><li><span class="k">封装与节点</span><span class="v"><a href="https://arxiv.org/html/2506.12708v2#S3.SS3.SSS1">华为 CloudMatrix384 论文 §3.3</a></span></li></ul>
+</div>
+</details>
+<details class="ascend-evidence"><summary><span>补充架构参数</span><small>芯片 · AI Core · 存储 · 互连</small></summary>
+<div class="ascend-evidence-content">
+<div class="dtable"><div class="dt-group">芯片</div>
 <div class="dt-row"><div class="dt-k">架构、SoC 版本</div><div class="dt-v">AIC‑C‑220（NpuArch 2201），SoC 版本 Ascend910_9382；没有“计算能力”一类的版本号</div><div class="dt-s"><span class="tag t-q">查询</span></div></div>
 <div class="dt-row"><div class="dt-k">核数</div><div class="dt-v">每 die 24 个 Cube 核（AIC）+ 48 个 Vector 核（AIV）+ 6 个 AI CPU。Cube 与 Vector 分开调度（cube_vector_combine=split），配比固定 1:2</div><div class="dt-s"><span class="tag t-q">查询</span><span class="tag t-m">实测</span></div></div>
-<div class="dt-row"><div class="dt-k">die 与模组</div><div class="dt-v">一个模组 2 个 die，同模组两个 die 经 SIO 直连；整机 8 个模组共 16 个 die 经 HCCS 交换机全互连，本机属于一个 384 die 的 SuperPod</div><div class="dt-s"><span class="tag t-q">查询</span></div></div>
+<div class="dt-row"><div class="dt-k">die 与模组</div><div class="dt-v">一个模组有两个 die，同模组通过 SIO 相连，跨模组通过 HCCS 交换。</div><div class="dt-s"><span class="tag t-q">查询</span></div></div>
 <div class="dt-row"><div class="dt-k">AI Core 频率</div><div class="dt-v">最高 1800 MHz，空载 800 MHz。FP16、FP32 矩阵乘、HBM 拷贝、向量加满载都稳定在 1800 MHz，未见降频</div><div class="dt-s"><span class="tag t-q">查询</span><span class="tag t-m">实测</span></div></div>
 <div class="dt-row"><div class="dt-k">功耗</div><div class="dt-v">模组额定 949.2 W（DCMI 的 soc_rated_power，npu‑smi 不打印这一项）。模组空载约 176 W；FP16 矩阵乘满载 561–569 W（额定的 59–60%），FP32 矩阵乘 403–406 W，向量加 311–327 W，HBM 拷贝 266–268 W（都是两个 die 合计）</div><div class="dt-s"><span class="tag t-m">实测</span></div></div>
 <div class="dt-row"><div class="dt-k">并发粒度</div><div class="dt-v">一个核同时只跑一个 block：blockDim ≤ 48（AIV）或 ≤ 24（AIC）为一波，超出按波排队；grid（coreDim）上限 65,535——下发给硬件调度器的 SQE 头里 blockDim 是 uint16_t，65,536 表示不出来，运行时直接拒绝。延迟只能靠核内流水线之间的异步与双缓冲掩盖</div><div class="dt-s"><span class="tag t-m">实测</span></div></div>
@@ -714,7 +1307,10 @@
 <div class="dt-group">互连</div>
 <div class="dt-row"><div class="dt-k">SIO</div><div class="dt-v">同模组两个 die 直连；实测 P2P 单向 178 GB/s</div><div class="dt-s"><span class="tag t-q">查询</span><span class="tag t-m">实测</span></div></div>
 <div class="dt-row"><div class="dt-k">HCCS</div><div class="dt-v">每 die 7 条链路、每条 4 lane，link speed 224；16 个 die 经 HCCS 交换机全互连，实测跨模组 P2P 单向 137 GB/s</div><div class="dt-s"><span class="tag t-q">查询</span><span class="tag t-m">实测</span></div></div>
-<div class="dt-row"><div class="dt-k">主机</div><div class="dt-v">pinned 内存实测 主机→die 59 GB/s，die→主机 42 GB/s。NPU 在 sysfs 里只有一个 2.5 GT/s ×1 的 PCI 管理功能，数据面不走 PCIe</div><div class="dt-s"><span class="tag t-q">查询</span><span class="tag t-m">实测</span></div></div></div></section></section>
+<div class="dt-row"><div class="dt-k">主机</div><div class="dt-v">pinned 内存实测 主机→die 59 GB/s，die→主机 42 GB/s。</div><div class="dt-s"><span class="tag t-q">查询</span><span class="tag t-m">实测</span></div></div></div>
+</div>
+</details>
+</section></section>
 </main>
 <footer class="hardware-footer wrap"><span>© 2026 ZIXU WANG / HARDWARE REFERENCE<br>
 图表及数据参考 <a href="https://page.linspace.xyz/hardware" target="_blank" rel="noopener noreferrer">linspace</a>，原作者的标注尚未在本站逐项复测。</span><a href="#hardware-main">回到正文 ↑</a></footer>
