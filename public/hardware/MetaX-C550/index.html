@@ -6,7 +6,12 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../source.css?v=20261125-2">
 <link rel="stylesheet" href="../hardware.css?v=20261125-12">
-<script defer src="../hardware.js?v=20261125-4"></script></head>
+<script defer src="../hardware.js?v=20261125-4"></script><link rel="stylesheet" href="../tensor.css?v=1">
+<script defer src="../tensor.js?v=1"></script>
+
+<link rel="stylesheet" href="../../assets/section-rail.css?v=3">
+<script defer src="../../assets/section-rail.js?v=3"></script>
+</head>
 <body><a class="skip-link" href="#hardware-main">跳至正文</a>
 <header class="portfolio-nav"><a class="portfolio-brand" href="../../index.html">zixu <span>/ SYSTEMS ENGINEER</span></a>
 <nav aria-label="个人网站导航"><a href="../../work/index.html">项目成果</a><a href="../../writing/index.html">技术文章</a><a href="../index.html">硬件架构</a><a href="../../index.html#about">关于</a><a href="../../index.html#contact">联系</a></nav>
@@ -14,7 +19,7 @@
 <main class="wrap" id="hardware-main"><div class="reader-nav">
 <nav class="crumbs" aria-label="当前位置"><a href="../index.html">硬件架构</a><span>沐曦</span><span aria-current="page">MetaX C550</span></nav>
 <div class="reader-actions"><details class="device-switch"><summary>切换设备</summary>
-<nav aria-label="选择设备"><a href="../Ascend-910B/index.html">Ascend 910B</a><a href="../Ascend-910C/index.html">Ascend 910C</a><a href="../H20-3e/index.html">H20-3e</a><a href="../Hygon-BW1000/index.html">Hygon BW1000</a><a href="../Hygon-BW1101/index.html">Hygon BW1101</a><span aria-current="page">MetaX C550</span><a href="../MTT-S5000/index.html">MTT S5000</a><a href="../PPU-ZW810E/index.html">PPU-ZW810E</a></nav></details><a class="compare-link" href="../compare/index.html">七卡横向对比</a></div></div><section class="panel" id="view-m3" aria-labelledby="device-title" data-c="metax"><div class="phead"><span class="pkicker">沐曦 · xcore1002</span><h1 id="device-title">MetaX C550</h1><p class="plede">MetaX C550 没有公开的架构资料，SM 内部结构与缓存的共用关系主要由微基准推断；一个 warp 为 64 线程。</p></div><div class="legend"><span class="legend-l">数据标注</span><span class="tag t-m">实测</span><span class="tag t-q">查询</span><span class="tag t-a">架构</span><span class="tag t-s">SDK</span><span class="tag t-i">推断</span></div><div class="stats"><div class="stat"><span class="stat-k">计算单元</span><span class="stat-n"><span class="stat-v">104</span><span class="stat-u">SM</span></span></div><div class="stat"><span class="stat-k">BF16 矩阵</span><span class="stat-n"><span class="stat-v">292</span><span class="stat-u">TFLOPS</span></span></div><div class="stat"><span class="stat-k">INT8 矩阵</span><span class="stat-n"><span class="stat-v">582</span><span class="stat-u">TOPS</span></span></div><div class="stat"><span class="stat-k">FP32 向量</span><span class="stat-n"><span class="stat-v">18.0</span><span class="stat-u">TFLOPS</span></span></div><div class="stat"><span class="stat-k">copy 带宽</span><span class="stat-n"><span class="stat-v">1.50</span><span class="stat-u">TB/s</span></span></div><div class="stat"><span class="stat-k">显存</span><span class="stat-n"><span class="stat-v">65,536</span><span class="stat-u">MiB · HBM2e</span></span></div><div class="stat"><span class="stat-k">末级缓存</span><span class="stat-n"><span class="stat-v">8</span><span class="stat-u">MB</span></span></div><div class="stat"><span class="stat-k">功耗</span><span class="stat-n"><span class="stat-v">450</span><span class="stat-u">W</span></span></div></div><nav class="jump"><a href="#m3-chip">芯片结构</a><a href="#m3-sm">SM 内部</a><a href="#m3-limits">资源上限</a><a href="#m3-memory">存储层次</a><a href="#m3-compute">算力</a><a href="#m3-params">完整参数</a></nav><section class="sec" id="m3-chip"><h3 class="sub-h">芯片结构</h3><figure class="fig" data-fit="1" aria-label="MetaX C550 芯片结构：104 个 SM（macainfo 称 AP）的分布与片外连接"><figcaption class="fig-cap"><span class="fig-cap-t">104 个 SM（macainfo 称 AP）的分布与片外连接</span><span class="fig-cap-n">指令集 xcore1002（芯片 MXC500） · 计算能力 8.0（原生接口 10.2） · SM 最高 1371 MHz（DPM 档位 450–1371） · 功耗上限 450 W · 显存 HBM2e 65,536 MiB</span></figcaption><div class="fig-plate" style="--fw:1100"><svg class="fig-svg" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 48 1100 736" font-family="Noto Sans SC, sans-serif">
+<nav aria-label="选择设备"><a href="../Ascend-910B/index.html">Ascend 910B</a><a href="../Ascend-910C/index.html">Ascend 910C</a><a href="../H20-3e/index.html">H20-3e</a><a href="../Hygon-BW1000/index.html">Hygon BW1000</a><a href="../Hygon-BW1101/index.html">Hygon BW1101</a><span aria-current="page">MetaX C550</span><a href="../MTT-S5000/index.html">MTT S5000</a><a href="../PPU-ZW810E/index.html">PPU-ZW810E</a></nav></details><a class="compare-link" href="../compare/index.html">横向对比</a></div></div><section class="panel" id="view-m3" aria-labelledby="device-title" data-c="metax"><div class="phead"><span class="pkicker">沐曦 · xcore1002</span><h1 id="device-title">MetaX C550</h1><p class="plede">MetaX C550 没有公开的架构资料，SM 内部结构与缓存的共用关系主要由微基准推断；一个 warp 为 64 线程。</p></div><div class="legend"><span class="legend-l">数据标注</span><span class="tag t-m">实测</span><span class="tag t-q">查询</span><span class="tag t-a">架构</span><span class="tag t-s">SDK</span><span class="tag t-i">推断</span></div><div class="stats"><div class="stat"><span class="stat-k">计算单元</span><span class="stat-n"><span class="stat-v">104</span><span class="stat-u">SM</span></span></div><div class="stat"><span class="stat-k">BF16 矩阵</span><span class="stat-n"><span class="stat-v">292</span><span class="stat-u">TFLOPS</span></span></div><div class="stat"><span class="stat-k">INT8 矩阵</span><span class="stat-n"><span class="stat-v">582</span><span class="stat-u">TOPS</span></span></div><div class="stat"><span class="stat-k">FP32 向量</span><span class="stat-n"><span class="stat-v">18.0</span><span class="stat-u">TFLOPS</span></span></div><div class="stat"><span class="stat-k">copy 带宽</span><span class="stat-n"><span class="stat-v">1.50</span><span class="stat-u">TB/s</span></span></div><div class="stat"><span class="stat-k">显存</span><span class="stat-n"><span class="stat-v">65,536</span><span class="stat-u">MiB · HBM2e</span></span></div><div class="stat"><span class="stat-k">末级缓存</span><span class="stat-n"><span class="stat-v">8</span><span class="stat-u">MB</span></span></div><div class="stat"><span class="stat-k">功耗</span><span class="stat-n"><span class="stat-v">450</span><span class="stat-u">W</span></span></div></div><nav class="jump"><a href="#m3-chip">芯片结构</a><a href="#m3-sm">SM 内部</a><a href="#tensor">张量单元</a><a href="#m3-limits">资源上限</a><a href="#m3-memory">存储层次</a><a href="#m3-compute">算力</a><a href="#m3-params">完整参数</a></nav><section class="sec" id="m3-chip"><h3 class="sub-h">芯片结构</h3><figure class="fig" data-fit="1" aria-label="MetaX C550 芯片结构：104 个 SM（macainfo 称 AP）的分布与片外连接"><figcaption class="fig-cap"><span class="fig-cap-t">104 个 SM（macainfo 称 AP）的分布与片外连接</span><span class="fig-cap-n">指令集 xcore1002（芯片 MXC500） · 计算能力 8.0（原生接口 10.2） · SM 最高 1371 MHz（DPM 档位 450–1371） · 功耗上限 450 W · 显存 HBM2e 65,536 MiB</span></figcaption><div class="fig-plate" style="--fw:1100"><svg class="fig-svg" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 48 1100 736" font-family="Noto Sans SC, sans-serif">
 <rect x="120.0" y="132.0" width="860.0" height="488.0" rx="16" fill="var(--kC)" stroke="var(--kb)" stroke-width="1.4"/>
 <polyline points="384.0,87.0 436.0,87.0" fill="none" stroke="var(--kf)" stroke-width="2.2"/>
 <polyline points="564.0,87.0 616.0,87.0" fill="none" stroke="var(--kf)" stroke-width="2.2"/>
@@ -476,6 +481,49 @@
 <polyline points="340.0,433.0 340.0,411.0" fill="none" stroke="var(--kc)" stroke-width="1.4" marker-end="url(#metax-sm-ah6b7685)"/>
 <polyline points="231.0,486.0 237.0,486.0 237.0,549.0 243.0,549.0" fill="none" stroke="var(--kc)" stroke-width="1.4" marker-end="url(#metax-sm-ah6b7685)"/>
 </svg></div><div class="fig-foot"><button type="button" class="fig-btn" aria-pressed="false">1:1</button></div></figure></section>
+<section class="sec tensor-chapter" id="tensor" aria-labelledby="tensor-title">
+<h3 class="sub-h" id="tensor-title">张量单元</h3>
+<p class="tensor-intro">一个 64 线程 warp 共同执行 MMA。PEU 的划分来自微基准，矩阵内建接口来自 MACA SDK。</p>
+<div class="tensor-box" data-tensor-switch>
+<fieldset class="tensor-picker" aria-label="张量单元视图" hidden>
+  <label><input type="radio" name="tensor-view" value="flow" checked><span>数据路径</span></label>
+  <label><input type="radio" name="tensor-view" value="isa"><span>指令与精度</span></label>
+  <label><input type="radio" name="tensor-view" value="measurement"><span>吞吐与并发</span></label>
+</fieldset>
+<section class="tensor-pane" data-tensor-pane="flow" aria-label="数据路径">
+<div class="tensor-lane"><h4>MMA · 1 个 warp</h4><ol class="tensor-flow"><li><small>操作数</small>逐线程搬运 → 共享内存 → 寄存器 A / B</li><li><small>矩阵运算</small>PEU · __builtin_mxc_mma_*</li><li><small>累加与结果</small>寄存器累加器</li></ol></div>
+</section>
+<section class="tensor-pane" data-tensor-pane="isa" aria-label="指令与精度">
+<div class="tensor-scroll" role="region" aria-label="指令与精度" tabindex="0">
+<table class="tensor-table" aria-label="指令与精度">
+  <thead><tr><th scope="col">指令</th><th scope="col">协作单位</th><th scope="col">输入与形状 M×N×K</th><th scope="col">累加</th></tr></thead>
+  <tbody>
+<tr><th scope="row">MMA 内建</th><td>64 线程</td><td>BF16 / FP16、INT8 示例 · 16×16×16；另有 TF32、FP32、FP64 测点</td><td>累加片段位于寄存器，类型随内建变体</td></tr>
+  </tbody>
+</table>
+</div><p>E4M3 内建在已检查的汇编中转换为 FP16，再执行两条 FP16 MMA。按转换路径记录，并与原生 FP8 状态分开。</p>
+</section>
+<section class="tensor-pane" data-tensor-pane="measurement" aria-label="吞吐与并发">
+<div class="tensor-scroll" role="region" aria-label="矩阵吞吐" tabindex="0">
+<table class="tensor-table" aria-label="矩阵吞吐">
+  <thead><tr><th scope="col">输入</th><th scope="col">原生指令微基准</th><th scope="col">库 GEMM / 框架算子</th><th scope="col">Triton GEMM</th></tr></thead>
+  <tbody>
+<tr><th scope="row">BF16</th><td><strong>292 TFLOPS</strong><small>MMA 内建 · 寄存器常驻</small></td><td><strong>248 TFLOPS</strong><small>矩阵库 · 8192³</small></td><td><strong>135 TFLOPS</strong><small>普通 load 流水 · 8192³</small></td></tr>
+<tr><th scope="row">FP16</th><td><strong>292 TFLOPS</strong><small>MMA 内建 · 寄存器常驻</small></td><td><strong>241 TFLOPS</strong><small>矩阵库 · 8192³</small></td><td>—</td></tr>
+<tr><th scope="row">INT8</th><td><strong>582 TOPS</strong><small>MMA 内建 · 寄存器常驻</small></td><td><strong>449 TOPS</strong><small>torch._int_mm · B 列主序</small></td><td><strong>178 TOPS</strong><small>Triton GEMM</small></td></tr>
+<tr><th scope="row">FP32</th><td><strong>36.5 TFLOPS</strong><small>MMA 内建 · 寄存器常驻</small></td><td>—</td><td>—</td></tr>
+  </tbody>
+</table>
+</div><p>104 SM 的既有微基准以寄存器常驻片段发射 MMA。每 SM 4 个 warp 达到该测试的峰值。MMA 内建测试为 1,371 MHz，库 GEMM 受功耗上限约束时约为 1,200 MHz。</p><p>— 表示该栏暂无可列记录。</p>
+</section>
+</div>
+<details class="tensor-notes">
+<summary>测量口径与来源</summary>
+<p>指令微基准按表中驻留位置或执行规模计量。库或框架算子与 Triton GEMM 的数值按各自输入形状、布局和计量范围记录。</p>
+
+<p><a href="#m3-compute">原算力与测试口径</a> · <a href="#m3-params">相关实验记录</a></p>
+</details>
+</section>
 <section class="sec" id="m3-limits"><h3 class="sub-h">执行资源上限与占用率</h3><figure class="fig" data-fit="1" aria-label="执行资源上限与占用率速算"><figcaption class="fig-cap"><span class="fig-cap-n">上限为设备查询；每 SM 驻留数为实测，与占用率 API 一致；三张图为实测</span></figcaption><div class="fig-plate" style="--fw:1100"><svg class="fig-svg" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 54 1100 829" font-family="Noto Sans SC, sans-serif">
 <rect x="20.0" y="76.0" width="480.0" height="108.0" rx="6" fill="var(--ks)" stroke="var(--kv)" stroke-width="1.2"/>
 <rect x="20.0" y="76.0" width="4.0" height="108.0" rx="0" fill="var(--kd)" stroke="none" stroke-width="1.2"/>

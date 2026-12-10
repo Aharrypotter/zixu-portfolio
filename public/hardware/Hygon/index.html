@@ -6,14 +6,17 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../source.css?v=20261125-2">
 <link rel="stylesheet" href="../hardware.css?v=20261125-12">
-<script defer src="../hardware.js?v=20261125-4"></script></head>
+<script defer src="../hardware.js?v=20261125-4"></script>
+<link rel="stylesheet" href="../../assets/section-rail.css?v=3">
+<script defer src="../../assets/section-rail.js?v=3"></script>
+</head>
 <body><a class="skip-link" href="#hardware-main">跳至正文</a>
 <header class="portfolio-nav"><a class="portfolio-brand" href="../../index.html">zixu <span>/ SYSTEMS ENGINEER</span></a>
 <nav aria-label="个人网站导航"><a href="../../work/index.html">项目成果</a><a href="../../writing/index.html">技术文章</a><a href="../index.html">硬件架构</a><a href="../../index.html#about">关于</a><a href="../../index.html#contact">联系</a></nav>
 <button type="button" class="theme" id="theme" aria-label="切换为深色主题">LIGHT</button></header>
 <main class="wrap" id="hardware-main"><div class="reader-nav"><nav class="crumbs" aria-label="当前位置"><a href="../index.html">硬件架构</a><span aria-current="page">海光</span></nav></div>
 <header class="catalog-heading"><h1>海光 DCU</h1><p>按型号查看计算单元、存储层次与设备实验。</p></header>
-<nav class="device-grid hygon-models" aria-label="海光设备目录"><a class="device-card" href="../Hygon-BW1101/index.html">
+<nav class="device-grid hygon-models" aria-label="海光设备目录" id="device-catalog" data-section-nav="海光设备"><a class="device-card" href="../Hygon-BW1101/index.html">
 <span class="card-meta">海光 · gfx938</span>
 <h2>Hygon BW1101</h2><span class="card-arrow" aria-hidden="true">↗</span>
 <span class="card-topics">CU 结构 · FP8 算力与互连</span>
@@ -22,7 +25,7 @@
 <h2>Hygon BW1000</h2><span class="card-arrow" aria-hidden="true">↗</span>
 <span class="card-topics">CU 结构 · HBM 显存</span>
 </a></nav>
-<a class="compare-entry" href="./compare.html"><div><h2>BW1000 vs BW1101</h2>
+<a class="compare-entry" id="family-comparison" data-section-nav="型号对比入口" href="./compare.html"><div><h2>BW1000 vs BW1101</h2>
 <p>并排查看 CU 分组、矩阵数据路径和原生精度。</p></div><span aria-hidden="true">→</span></a></main>
 <footer class="hardware-footer wrap"><span>© 2026 ZIXU WANG / HARDWARE REFERENCE<br>
 BW1101 来自本站设备查询与实验。BW1000 图表参考 <a href="https://page.linspace.xyz/hardware">linspace</a>。</span><a href="#hardware-main">回到正文 ↑</a></footer>

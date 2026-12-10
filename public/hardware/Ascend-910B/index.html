@@ -2,7 +2,12 @@
 <script defer src="../ascend-diagrams.js?v=2"></script>
 <link rel="stylesheet" href="./ascend-reader.css?v=1">
 <script defer src="./ascend-reader.js?v=1"></script>
-</head><body><a class="skip-link" href="#hardware-main">跳至正文</a><header class="portfolio-nav"><a class="portfolio-brand" href="../../index.html">zixu <span>/ SYSTEMS ENGINEER</span></a><nav aria-label="个人网站导航"><a href="../../work/index.html">项目成果</a><a href="../../writing/index.html">技术文章</a><a href="../index.html">硬件架构</a><a href="../../index.html#about">关于</a><a href="../../index.html#contact">联系</a></nav><button type="button" class="theme" id="theme" aria-label="切换为深色主题">LIGHT</button></header><main class="wrap ascend-page" id="hardware-main"><div class="reader-nav"><nav class="crumbs" aria-label="当前位置"><a href="../index.html">硬件架构</a><span><a href="../Ascend/index.html">华为昇腾</a></span><span aria-current="page">Ascend 910B</span></nav><div class="reader-actions"><nav class="model-switch" aria-label="昇腾型号"><span aria-current="page">910B</span><a href="../Ascend-910C/index.html">910C</a><a href="../Ascend/compare.html">型号对比</a></nav><details class="device-switch"><summary>切换设备</summary><nav aria-label="选择设备"><span aria-current="page">Ascend 910B</span><a href="../Ascend-910C/index.html">Ascend 910C</a><a href="../H20-3e/index.html">H20-3e</a><a href="../Hygon-BW1000/index.html">Hygon BW1000</a><a href="../Hygon-BW1101/index.html">Hygon BW1101</a><a href="../MetaX-C550/index.html">MetaX C550</a><a href="../MTT-S5000/index.html">MTT S5000</a><a href="../PPU-ZW810E/index.html">PPU-ZW810E</a></nav></details><a class="compare-link" href="../compare/index.html">七卡横向对比</a></div></div><section class="panel" aria-labelledby="device-title" data-c="ascend"><div class="phead"><span class="pkicker">华为昇腾 · Ascend 910B4-1</span><h1 id="device-title">Ascend 910B</h1><p class="plede">以 910B4-1 单卡为单位，查看 AIC/AIV、矩阵运算、显存和互连的实测表现。</p></div><div class="legend"><span class="legend-l">数据标注</span><span class="tag t-m">实测</span><span class="tag t-q">查询</span><span class="tag t-a">架构</span><span class="tag t-s">SDK</span></div><div class="stats">
+<link rel="stylesheet" href="../tensor.css?v=1">
+<script defer src="../tensor.js?v=1"></script>
+
+<link rel="stylesheet" href="../../assets/section-rail.css?v=3">
+<script defer src="../../assets/section-rail.js?v=3"></script>
+</head><body><a class="skip-link" href="#hardware-main">跳至正文</a><header class="portfolio-nav"><a class="portfolio-brand" href="../../index.html">zixu <span>/ SYSTEMS ENGINEER</span></a><nav aria-label="个人网站导航"><a href="../../work/index.html">项目成果</a><a href="../../writing/index.html">技术文章</a><a href="../index.html">硬件架构</a><a href="../../index.html#about">关于</a><a href="../../index.html#contact">联系</a></nav><button type="button" class="theme" id="theme" aria-label="切换为深色主题">LIGHT</button></header><main class="wrap ascend-page" id="hardware-main"><div class="reader-nav"><nav class="crumbs" aria-label="当前位置"><a href="../index.html">硬件架构</a><span><a href="../Ascend/index.html">华为昇腾</a></span><span aria-current="page">Ascend 910B</span></nav><div class="reader-actions"><nav class="model-switch" aria-label="昇腾型号"><span aria-current="page">910B</span><a href="../Ascend-910C/index.html">910C</a><a href="../Ascend/compare.html">型号对比</a></nav><details class="device-switch"><summary>切换设备</summary><nav aria-label="选择设备"><span aria-current="page">Ascend 910B</span><a href="../Ascend-910C/index.html">Ascend 910C</a><a href="../H20-3e/index.html">H20-3e</a><a href="../Hygon-BW1000/index.html">Hygon BW1000</a><a href="../Hygon-BW1101/index.html">Hygon BW1101</a><a href="../MetaX-C550/index.html">MetaX C550</a><a href="../MTT-S5000/index.html">MTT S5000</a><a href="../PPU-ZW810E/index.html">PPU-ZW810E</a></nav></details><a class="compare-link" href="../compare/index.html">横向对比</a></div></div><section class="panel" aria-labelledby="device-title" data-c="ascend"><div class="phead"><span class="pkicker">华为昇腾 · Ascend 910B4-1</span><h1 id="device-title">Ascend 910B</h1><p class="plede">以 910B4-1 单卡为单位，查看 AIC/AIV、矩阵运算、显存和互连的实测表现。</p></div><div class="legend"><span class="legend-l">数据标注</span><span class="tag t-m">实测</span><span class="tag t-q">查询</span><span class="tag t-a">架构</span><span class="tag t-s">SDK</span></div><div class="stats">
 <div class="stat"><span class="stat-k">计算单元</span><span class="stat-n"><span class="stat-v">20 + 40</span><span class="stat-u">AIC + AIV</span></span></div>
 <div class="stat"><span class="stat-k">BF16 矩阵</span><span class="stat-n"><span class="stat-v">245.2</span><span class="stat-u">TFLOPS</span></span></div>
 <div class="stat"><span class="stat-k">INT8 矩阵</span><span class="stat-n"><span class="stat-v">415.8</span><span class="stat-u">TOPS</span></span></div>
@@ -12,7 +17,7 @@
 <div class="stat"><span class="stat-k">末级缓存</span><span class="stat-n"><span class="stat-v">168</span><span class="stat-u">MiB</span></span></div>
 <div class="stat"><span class="stat-k">功耗</span><span class="stat-n"><span class="stat-v">—</span><span class="stat-u">W</span></span></div>
 </div>
-<nav class="jump" aria-label="本页目录"><a href="#chip">芯片结构</a><a href="#core">AI Core 内部</a><a href="#limits">资源上限</a><a href="#memory">存储层次</a><a href="#compute">算力</a><a href="#method">完整参数</a></nav>
+<nav class="jump" aria-label="本页目录"><a href="#chip">芯片结构</a><a href="#core">AI Core 内部</a><a href="#tensor">张量单元</a><a href="#limits">资源上限</a><a href="#memory">存储层次</a><a href="#compute">算力</a><a href="#method">完整参数</a></nav>
 <section class="sec" id="chip"><h3 class="sub-h">芯片结构</h3>
 <figure class="fig" data-fit="1" data-path-explorer aria-labelledby="b910-chip-cap">
   <figcaption class="fig-cap" id="b910-chip-cap">
@@ -492,7 +497,50 @@
 <p class="b910-note">Cube 核和 Vector 核各有执行与搬运路径。图示为架构层面的概念关系，不表示所有算子均使用同一种指令序列。<a href="https://www.hiascend.com/en-sg/document/detail/en/CANNCommunityEdition/910/programug/Ascendcopdevg/docs/en/guide/programming_guide/advanced_programming/hardware_implementation/basic_architecture.md">CANN 硬件架构文档</a></p>
 </div>
 </details>
-</section><section class="sec" id="limits"><h3 class="sub-h">执行资源与调度上限</h3>
+</section><section class="sec tensor-chapter" id="tensor" aria-labelledby="tensor-title">
+<h3 class="sub-h" id="tensor-title">张量单元</h3>
+<p class="tensor-intro">Cube 以 AIC 调度，20 AIC / 设备。输入和累加值分别驻留在显式管理的 L0 缓冲区。</p>
+<div class="tensor-box" data-tensor-switch>
+<fieldset class="tensor-picker" aria-label="张量单元视图" hidden>
+  <label><input type="radio" name="tensor-view" value="flow" checked><span>数据路径</span></label>
+  <label><input type="radio" name="tensor-view" value="isa"><span>指令与精度</span></label>
+  <label><input type="radio" name="tensor-view" value="measurement"><span>吞吐与并发</span></label>
+</fieldset>
+<section class="tensor-pane" data-tensor-pane="flow" aria-label="数据路径">
+<div class="tensor-lane"><h4>Mmad · 单个 AIC</h4><ol class="tensor-flow"><li><small>操作数</small>GM → MTE2 → L1 → MTE1 → L0A / L0B</li><li><small>矩阵运算</small>AIC · Cube · Mmad</li><li><small>累加与结果</small>L0C 累加 → Fixpipe 搬出</li></ol></div>
+</section>
+<section class="tensor-pane" data-tensor-pane="isa" aria-label="指令与精度">
+<div class="tensor-scroll" role="region" aria-label="指令与精度" tabindex="0">
+<table class="tensor-table" aria-label="指令与精度">
+  <thead><tr><th scope="col">指令</th><th scope="col">协作单位</th><th scope="col">输入与形状 M×N×K</th><th scope="col">累加</th></tr></thead>
+  <tbody>
+<tr><th scope="row">Mmad</th><td>1 个 AIC</td><td>单核探针 · 16×16×16</td><td>FP16 输入 · FP32 累加</td></tr>
+  </tbody>
+</table>
+</div><p>本站已测的 Mmad 及量化算子记录未覆盖 FP8。</p>
+</section>
+<section class="tensor-pane" data-tensor-pane="measurement" aria-label="吞吐与并发">
+<div class="tensor-scroll" role="region" aria-label="矩阵吞吐" tabindex="0">
+<table class="tensor-table" aria-label="矩阵吞吐">
+  <thead><tr><th scope="col">输入</th><th scope="col">原生指令微基准</th><th scope="col">库 GEMM / 框架算子</th><th scope="col">Triton GEMM</th></tr></thead>
+  <tbody>
+<tr><th scope="row">BF16</th><td>—</td><td><strong>245.2 TFLOPS</strong><small>torch.mm · 4096³</small></td><td>—</td></tr>
+<tr><th scope="row">FP16</th><td><strong>6.67 TFLOPS/AIC</strong><small>单核 · 16×16×16</small></td><td><strong>244.2 TFLOPS</strong><small>torch.mm · 4096³</small></td><td>—</td></tr>
+<tr><th scope="row">INT8</th><td>—</td><td><strong>415.8 / 484.8 TOPS</strong><small>4096³ · B 行主序 / 列主序视图</small></td><td>—</td></tr>
+<tr><th scope="row">FP32</th><td>—</td><td><strong>64.6 TFLOPS</strong><small>torch.mm · 2048³ · HF32 关闭</small></td><td>—</td></tr>
+  </tbody>
+</table>
+</div><p>单设备的 4096³ 矩阵乘记录来自 torch.mm。同协议 Mmad 探针使用 4 条 L0C lane，包含循环、同步与 lane 复用开销。</p><p>— 表示该栏暂无可列记录。</p>
+</section>
+</div>
+<details class="tensor-notes">
+<summary>测量口径与来源</summary>
+<p>指令微基准按表中驻留位置或执行规模计量。库或框架算子与 Triton GEMM 的数值按各自输入形状、布局和计量范围记录。</p>
+
+<p><a href="#compute">原算力与测试口径</a> · <a href="#deep-probes">相关实验记录</a> · <a href="https://www.hiascend.com/document/detail/en/CANNCommunityEdition/910/API/ascendcopapi/docs/en/api/SIMD-API/basic_api/cube_compute_TensorAPI/mmad_compute_key_features/UnitFlag.md">CANN Mmad 与 Fixpipe</a> · <a href="../Ascend/compare.html#performance">910B / 910C 同协议对比</a></p>
+</details>
+</section>
+<section class="sec" id="limits"><h3 class="sub-h">执行资源与调度上限</h3>
 <div class="dtable ascend-reader-params">
 <div class="dt-group">每个逻辑设备</div>
 <div class="dt-row"><div class="dt-k">AIC / AIV</div><div class="dt-v">20 / 40，按单逻辑设备计。</div><div class="dt-s"><span class="tag t-q">查询</span></div></div>

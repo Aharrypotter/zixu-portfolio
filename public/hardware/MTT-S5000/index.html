@@ -7,7 +7,12 @@
 <link rel="stylesheet" href="../source.css?v=20261125-2">
 <link rel="stylesheet" href="../hardware.css?v=20261125-12">
 <link rel="stylesheet" href="s5000-overview.css?v=20261207-9">
-<script defer src="../hardware.js?v=20261125-4"></script></head>
+<script defer src="../hardware.js?v=20261125-4"></script><link rel="stylesheet" href="../tensor.css?v=1">
+<script defer src="../tensor.js?v=1"></script>
+
+<link rel="stylesheet" href="../../assets/section-rail.css?v=3">
+<script defer src="../../assets/section-rail.js?v=3"></script>
+</head>
 <body><a class="skip-link" href="#hardware-main">跳至正文</a>
 <header class="portfolio-nav"><a class="portfolio-brand" href="../../index.html">zixu <span>/ SYSTEMS ENGINEER</span></a>
 <nav aria-label="个人网站导航"><a href="../../work/index.html">项目成果</a><a href="../../writing/index.html">技术文章</a><a href="../index.html">硬件架构</a><a href="../../index.html#about">关于</a><a href="../../index.html#contact">联系</a></nav>
@@ -15,7 +20,7 @@
 <main class="wrap" id="hardware-main"><div class="reader-nav">
 <nav class="crumbs" aria-label="当前位置"><a href="../index.html">硬件架构</a><span>摩尔线程</span><span aria-current="page">MTT S5000</span></nav>
 <div class="reader-actions"><details class="device-switch"><summary>切换设备</summary>
-<nav aria-label="选择设备"><a href="../Ascend-910B/index.html">Ascend 910B</a><a href="../Ascend-910C/index.html">Ascend 910C</a><a href="../H20-3e/index.html">H20-3e</a><a href="../Hygon-BW1000/index.html">Hygon BW1000</a><a href="../Hygon-BW1101/index.html">Hygon BW1101</a><a href="../MetaX-C550/index.html">MetaX C550</a><span aria-current="page">MTT S5000</span><a href="../PPU-ZW810E/index.html">PPU-ZW810E</a></nav></details><a class="compare-link" href="../compare/index.html">七卡横向对比</a></div></div><section class="panel" id="view-m2" aria-labelledby="device-title" data-c="mtt"><div class="phead"><span class="pkicker">摩尔线程 · PH1</span><h1 id="device-title">MTT S5000</h1><p class="plede">MTT S5000 没有公开的架构资料，SM 内部结构与缓存的共用关系主要由微基准推断。</p></div><div class="legend"><span class="legend-l">数据标注</span><span class="tag t-m">实测</span><span class="tag t-q">查询</span><span class="tag t-a">架构</span><span class="tag t-s">SDK</span><span class="tag t-i">推断</span></div><div class="stats s5000-stats"><div class="stat"><span class="stat-k">活动 SM</span><span class="stat-n"><span class="stat-v">60</span><span class="stat-u">SM</span></span></div><div class="stat"><span class="stat-k">BF16 矩阵实测</span><span class="stat-n"><span class="stat-v">458</span><span class="stat-u">TFLOPS</span></span></div><a class="stat s5000-stat-link" href="#m2-fp8"><span class="stat-k">FP8 矩阵实测</span><span class="stat-n"><span class="stat-v">917</span><span class="stat-u">TFLOPS</span></span></a><div class="stat"><span class="stat-k">INT8 矩阵实测</span><span class="stat-n"><span class="stat-v">918</span><span class="stat-u">TOPS</span></span></div><div class="stat"><span class="stat-k">FP32 向量实测</span><span class="stat-n"><span class="stat-v">27.4</span><span class="stat-u">TFLOPS</span></span></div><div class="stat"><span class="stat-k">拷贝带宽实测</span><span class="stat-n"><span class="stat-v">1.39</span><span class="stat-u">TB/s</span></span></div><div class="stat"><span class="stat-k">显存</span><span class="stat-n"><span class="stat-v">81,920</span><span class="stat-u">MiB · GDDR6</span></span></div><div class="stat"><span class="stat-k">L2（设备查询）</span><span class="stat-n"><span class="stat-v">60</span><span class="stat-u">MiB</span></span></div><div class="stat"><span class="stat-k">功耗上限</span><span class="stat-n"><span class="stat-v">950</span><span class="stat-u">W</span></span></div></div><nav class="jump"><a href="#m2-chip">芯片结构</a><a href="#m2-sm">SM 内部</a><a href="#m2-limits">资源上限</a><a href="#m2-memory">存储层次与互连</a><a href="#m2-compute">算力</a><a href="#m2-fp8">FP8</a><a href="#m2-params">完整参数</a></nav><section class="sec" id="m2-chip"><h3 class="sub-h">芯片结构</h3>
+<nav aria-label="选择设备"><a href="../Ascend-910B/index.html">Ascend 910B</a><a href="../Ascend-910C/index.html">Ascend 910C</a><a href="../H20-3e/index.html">H20-3e</a><a href="../Hygon-BW1000/index.html">Hygon BW1000</a><a href="../Hygon-BW1101/index.html">Hygon BW1101</a><a href="../MetaX-C550/index.html">MetaX C550</a><span aria-current="page">MTT S5000</span><a href="../PPU-ZW810E/index.html">PPU-ZW810E</a></nav></details><a class="compare-link" href="../compare/index.html">横向对比</a></div></div><section class="panel" id="view-m2" aria-labelledby="device-title" data-c="mtt"><div class="phead"><span class="pkicker">摩尔线程 · PH1</span><h1 id="device-title">MTT S5000</h1><p class="plede">MTT S5000 没有公开的架构资料，SM 内部结构与缓存的共用关系主要由微基准推断。</p></div><div class="legend"><span class="legend-l">数据标注</span><span class="tag t-m">实测</span><span class="tag t-q">查询</span><span class="tag t-a">架构</span><span class="tag t-s">SDK</span><span class="tag t-i">推断</span></div><div class="stats s5000-stats"><div class="stat"><span class="stat-k">活动 SM</span><span class="stat-n"><span class="stat-v">60</span><span class="stat-u">SM</span></span></div><div class="stat"><span class="stat-k">BF16 矩阵实测</span><span class="stat-n"><span class="stat-v">458</span><span class="stat-u">TFLOPS</span></span></div><a class="stat s5000-stat-link" href="#m2-fp8"><span class="stat-k">FP8 矩阵实测</span><span class="stat-n"><span class="stat-v">917</span><span class="stat-u">TFLOPS</span></span></a><div class="stat"><span class="stat-k">INT8 矩阵实测</span><span class="stat-n"><span class="stat-v">918</span><span class="stat-u">TOPS</span></span></div><div class="stat"><span class="stat-k">FP32 向量实测</span><span class="stat-n"><span class="stat-v">27.4</span><span class="stat-u">TFLOPS</span></span></div><div class="stat"><span class="stat-k">拷贝带宽实测</span><span class="stat-n"><span class="stat-v">1.39</span><span class="stat-u">TB/s</span></span></div><div class="stat"><span class="stat-k">显存</span><span class="stat-n"><span class="stat-v">81,920</span><span class="stat-u">MiB · GDDR6</span></span></div><div class="stat"><span class="stat-k">L2（设备查询）</span><span class="stat-n"><span class="stat-v">60</span><span class="stat-u">MiB</span></span></div><div class="stat"><span class="stat-k">功耗上限</span><span class="stat-n"><span class="stat-v">950</span><span class="stat-u">W</span></span></div></div><nav class="jump"><a href="#m2-chip">芯片结构</a><a href="#m2-sm">SM 内部</a><a href="#tensor">张量单元</a><a href="#m2-limits">资源上限</a><a href="#m2-memory">存储层次与互连</a><a href="#m2-compute">算力</a><a href="#m2-fp8">FP8</a><a href="#m2-params">完整参数</a></nav><section class="sec" id="m2-chip"><h3 class="sub-h">芯片结构</h3>
 <figure class="fig s5000-figure s5000-topology-figure" data-compact data-fit="1">
   <figcaption class="fig-cap">
     <span class="fig-cap-t">60 个 SM 的缓存分组与八卡互连</span>
@@ -1467,6 +1472,51 @@
 <polyline points="556.0,553.0 556.0,577.0" fill="none" stroke="var(--kf)" stroke-width="2" marker-end="url(#mtt-sm-aheb6834)"/>
 <polyline points="663.0,667.0 672.0,667.0 672.0,520.0 663.0,520.0" fill="none" stroke="var(--kf)" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#mtt-sm-aheb6834)"/>
 </svg></div><div class="fig-foot"><button type="button" class="fig-btn" aria-pressed="false">1:1</button></div></figure>
+</details>
+</section>
+<section class="sec tensor-chapter" id="tensor" aria-labelledby="tensor-title">
+<h3 class="sub-h" id="tensor-title">张量单元</h3>
+<p class="tensor-intro">TCE 支持以 4 个 warp 为一组的 SQMMA，也支持逐 warp 的 WMMA。TME 将张量块异步搬入共享内存。</p>
+<div class="tensor-box" data-tensor-switch>
+<fieldset class="tensor-picker" aria-label="张量单元视图" hidden>
+  <label><input type="radio" name="tensor-view" value="flow" checked><span>数据路径</span></label>
+  <label><input type="radio" name="tensor-view" value="isa"><span>指令与精度</span></label>
+  <label><input type="radio" name="tensor-view" value="measurement"><span>吞吐与并发</span></label>
+</fieldset>
+<section class="tensor-pane" data-tensor-pane="flow" aria-label="数据路径">
+<div class="tensor-lane"><h4>SQMMA · 4 个 warp</h4><ol class="tensor-flow"><li><small>操作数</small>TME → 共享内存 A / B → 描述符</li><li><small>矩阵运算</small>TCE · SQMMA</li><li><small>累加与结果</small>寄存器累加器</li></ol></div>
+<div class="tensor-lane"><h4>WMMA · 1 个 warp</h4><ol class="tensor-flow"><li><small>操作数</small>共享内存 → mp_31 上的普通 LMA.LD → 寄存器片段</li><li><small>矩阵运算</small>TCE · WMMA</li><li><small>累加与结果</small>寄存器累加器</li></ol></div>
+</section>
+<section class="tensor-pane" data-tensor-pane="isa" aria-label="指令与精度">
+<div class="tensor-scroll" role="region" aria-label="指令与精度" tabindex="0">
+<table class="tensor-table" aria-label="指令与精度">
+  <thead><tr><th scope="col">指令</th><th scope="col">协作单位</th><th scope="col">输入与形状 M×N×K</th><th scope="col">累加</th></tr></thead>
+  <tbody>
+<tr><th scope="row">SQMMA</th><td>4 个 warp</td><td>已验证 FP8 · 64×64×64（示例）</td><td>FP32</td></tr>
+<tr><th scope="row">WMMA</th><td>1 个 warp</td><td>已验证 FP8 · 16×16×16（示例）</td><td>FP32</td></tr>
+  </tbody>
+</table>
+</div><p>E4M3 和 E5M2 的同格式输入均通过 WMMA、SQMMA 指令与正确性验证。下方 FP8 微基准值沿用原记录，库和 Triton 的分格式结果单独列出。</p>
+</section>
+<section class="tensor-pane" data-tensor-pane="measurement" aria-label="吞吐与并发">
+<div class="tensor-scroll" role="region" aria-label="矩阵吞吐" tabindex="0">
+<table class="tensor-table" aria-label="矩阵吞吐">
+  <thead><tr><th scope="col">输入</th><th scope="col">原生指令微基准</th><th scope="col">库 GEMM / 框架算子</th><th scope="col">Triton GEMM</th></tr></thead>
+  <tbody>
+<tr><th scope="row">BF16</th><td><strong>458 TFLOPS</strong><small>SQMMA · 共享内存常驻</small></td><td><strong>377 TFLOPS</strong><small>muBLAS · 8192³</small></td><td>—</td></tr>
+<tr><th scope="row">FP16</th><td><strong>460 TFLOPS</strong><small>SQMMA · 共享内存常驻</small></td><td><strong>368 TFLOPS</strong><small>muBLAS · 8192³</small></td><td>—</td></tr>
+<tr><th scope="row">FP8</th><td><strong>917 TFLOPS</strong><small>既有 SQMMA · 共享内存常驻</small></td><td><strong>707 / 720 TFLOPS</strong><small>E4M3 / E5M2 · 8192³</small></td><td><strong>127.5–129.0 / 127.1–128.0 TFLOPS</strong><small>E4M3 / E5M2 · 1024×4096×4096</small></td></tr>
+<tr><th scope="row">INT8</th><td><strong>918 TOPS</strong><small>SQMMA · 共享内存常驻</small></td><td>—</td><td><strong>最高 258 TOPS</strong><small>8192³ · B 为 [K,N]</small></td></tr>
+  </tbody>
+</table>
+</div><p>既有 SQMMA 吞吐以 60 SM、操作数常驻共享内存测得。扫描每 SM 1 与 2 个 4-warp program，2 个时吞吐更高。</p><p>— 表示该栏暂无可列记录。</p>
+</section>
+</div>
+<details class="tensor-notes">
+<summary>测量口径与来源</summary>
+<p>指令微基准按表中驻留位置或执行规模计量。库或框架算子与 Triton GEMM 的数值按各自输入形状、布局和计量范围记录。</p>
+<p id="tensor-audit">linspace 记录的 SQMMA 微基准为 BF16 443.1、FP8 E4M3 886.8 TFLOPS。测试批次与时钟口径在对上之前，本页保留既有测点。 <a href="https://page.linspace.xyz/hardware">linspace 原记录</a></p>
+<p><a href="#m2-compute">原算力与测试口径</a> · <a href="#m2-fp8">相关实验记录</a></p>
 </details>
 </section>
 <section class="sec" id="m2-limits"><h3 class="sub-h">执行资源上限与占用率</h3><figure class="fig" data-fit="1" aria-label="执行资源上限与占用率速算"><figcaption class="fig-cap"><span class="fig-cap-n">上限为设备查询；每 SM 驻留数为实测，与占用率 API 不一致；两张图按实测规律计算</span></figcaption><div class="fig-plate" style="--fw:1100"><svg class="fig-svg" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 54 1100 712" font-family="Noto Sans SC, sans-serif">

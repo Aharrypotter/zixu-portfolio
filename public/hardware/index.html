@@ -6,14 +6,17 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./source.css?v=20261125-2">
 <link rel="stylesheet" href="./hardware.css?v=20261125-12">
-<script defer src="./hardware.js?v=20261125-4"></script></head>
+<script defer src="./hardware.js?v=20261125-4"></script>
+<link rel="stylesheet" href="../assets/section-rail.css?v=3">
+<script defer src="../assets/section-rail.js?v=3"></script>
+</head>
 <body><a class="skip-link" href="#hardware-main">跳至正文</a>
 <header class="portfolio-nav"><a class="portfolio-brand" href="../index.html">zixu <span>/ SYSTEMS ENGINEER</span></a>
 <nav aria-label="个人网站导航"><a href="../work/index.html">项目成果</a><a href="../writing/index.html">技术文章</a><a href="./index.html">硬件架构</a><a href="../index.html#about">关于</a><a href="../index.html#contact">联系</a></nav>
 <button type="button" class="theme" id="theme" aria-label="切换为深色主题">LIGHT</button></header>
 <main class="wrap" id="hardware-main"><header class="catalog-heading"><h1>硬件架构</h1>
-<p>选择设备，查看执行单元、存储层次和完整参数。</p></header>
-<nav class="device-grid" aria-label="设备目录">
+<p>选择设备，查看执行单元、张量计算路径、存储层次和实测参数。</p></header>
+<nav class="device-grid" aria-label="设备目录" id="device-catalog" data-section-nav="设备目录">
 <section class="device-card device-card--family" aria-labelledby="ascend-card-title"><span class="card-meta">华为昇腾 · 2 款型号</span><h2 id="ascend-card-title"><a href="./Ascend/index.html">昇腾 Ascend<span class="card-arrow" aria-hidden="true">↗</span></a></h2><div class="card-models"><a href="./Ascend-910B/index.html">910B</a><a href="./Ascend-910C/index.html">910C</a></div></section>
 <a class="device-card" href="./H20-3e/index.html">
 <span class="card-meta">NVIDIA · Hopper</span>
@@ -40,9 +43,14 @@
 <h2>PPU-ZW810E</h2><span class="card-arrow" aria-hidden="true">↗</span>
 <span class="card-topics">SM 结构 · HBM 显存</span>
 </a>
+<a class="device-card" href="./TsingMicro-TX8110/index.html">
+<span class="card-meta">清微智能 · 即将支持</span>
+<h2>TsingMicro TX8110</h2><span class="card-arrow" aria-hidden="true">↗</span>
+<span class="card-topics">Tile · SPM · GEMM</span>
+</a>
 </nav>
-<a class="compare-entry" href="./compare/index.html"><div><h2>横向对比</h2>
-<p>并排查看七款加速卡的带宽、延迟和矩阵运算吞吐。</p></div><span aria-hidden="true">→</span></a></main>
+<a class="compare-entry" id="device-comparison" data-section-nav="横向对比入口" href="./compare/index.html"><div><h2>横向对比</h2>
+<p>按精度比较八款设备的矩阵运算，并查看带宽与延迟图。</p></div><span aria-hidden="true">→</span></a></main>
 <footer class="hardware-footer wrap"><span>© 2026 ZIXU WANG / HARDWARE REFERENCE<br>
 BW1101 与 910B 记录包含本站设备查询与实验。其他设备的图表参考 <a href="https://page.linspace.xyz/hardware">linspace</a>。</span><a href="#hardware-main">回到正文 ↑</a></footer>
 </body></html>

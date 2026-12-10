@@ -1,0 +1,181 @@
+.tensor-box {
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.tensor-chapter .tensor-intro {
+  max-width: 76ch;
+  margin: 0 0 14px;
+  color: var(--fg2);
+}
+
+.tensor-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 14px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--card2);
+}
+
+.tensor-picker[hidden],
+.tensor-pane[hidden],
+.tensor-picker:not([hidden]) ~ .tensor-pane .tensor-precision-heading {
+  display: none;
+}
+
+.tensor-picker label {
+  position: relative;
+}
+
+.tensor-picker input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.tensor-picker span {
+  display: block;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: .84rem;
+}
+
+.tensor-picker input:checked + span {
+  color: var(--accent);
+  border-color: var(--accent);
+  box-shadow: inset 0 -2px var(--accent);
+  font-weight: 650;
+}
+
+.tensor-picker input:focus-visible + span,
+.tensor-scroll:focus-visible,
+.tensor-notes summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.tensor-pane {
+  padding: 16px;
+}
+
+.tensor-pane h4 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+.tensor-lane + .tensor-lane {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.tensor-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tensor-flow li {
+  position: relative;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: var(--card2);
+  overflow-wrap: anywhere;
+}
+
+.tensor-flow li:nth-child(2) {
+  border-top: 2px solid var(--accent);
+}
+
+.tensor-flow li:not(:last-child)::after {
+  position: absolute;
+  inset: 50% auto auto 100%;
+  width: 16px;
+  height: 7px;
+  background: var(--accent);
+  clip-path: polygon(0 41%, 61% 41%, 61% 0, 100% 50%, 61% 100%, 61% 59%, 0 59%);
+  transform: translateY(-50%);
+  content: "";
+}
+
+.tensor-flow small,
+.tensor-table small {
+  display: block;
+  color: var(--fg2);
+}
+
+.tensor-flow small {
+  margin-bottom: 3px;
+}
+
+.tensor-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.tensor-table {
+  width: 100%;
+  min-width: 540px;
+  border-collapse: collapse;
+  font-size: .86rem;
+}
+
+.tensor-table th,
+.tensor-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tensor-table thead th {
+  background: var(--card2);
+}
+
+.tensor-notes {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.tensor-notes summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.tensor-notes p,
+.tensor-pane p {
+  color: var(--fg2);
+  margin: 10px 0 0;
+}
+
+.tensor-notes a,
+.tensor-table a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+@media (max-width: 600px) {
+  .tensor-flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tensor-flow li:not(:last-child)::after {
+    inset: 100% auto auto 22px;
+    transform: translateY(4px) rotate(90deg);
+  }
+}

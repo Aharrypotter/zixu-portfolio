@@ -6,7 +6,12 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../source.css?v=20261125-2">
 <link rel="stylesheet" href="../hardware.css?v=20261125-12">
-<script defer src="../hardware.js?v=20261125-4"></script></head>
+<script defer src="../hardware.js?v=20261125-4"></script><link rel="stylesheet" href="../tensor.css?v=1">
+<script defer src="../tensor.js?v=1"></script>
+
+<link rel="stylesheet" href="../../assets/section-rail.css?v=3">
+<script defer src="../../assets/section-rail.js?v=3"></script>
+</head>
 <body><a class="skip-link" href="#hardware-main">跳至正文</a>
 <header class="portfolio-nav"><a class="portfolio-brand" href="../../index.html">zixu <span>/ SYSTEMS ENGINEER</span></a>
 <nav aria-label="个人网站导航"><a href="../../work/index.html">项目成果</a><a href="../../writing/index.html">技术文章</a><a href="../index.html">硬件架构</a><a href="../../index.html#about">关于</a><a href="../../index.html#contact">联系</a></nav>
@@ -14,7 +19,7 @@
 <main class="wrap" id="hardware-main"><div class="reader-nav">
 <nav class="crumbs" aria-label="当前位置"><a href="../index.html">硬件架构</a><span>阿里平头哥</span><span aria-current="page">PPU-ZW810E</span></nav>
 <div class="reader-actions"><details class="device-switch"><summary>切换设备</summary>
-<nav aria-label="选择设备"><a href="../Ascend-910B/index.html">Ascend 910B</a><a href="../Ascend-910C/index.html">Ascend 910C</a><a href="../H20-3e/index.html">H20-3e</a><a href="../Hygon-BW1000/index.html">Hygon BW1000</a><a href="../Hygon-BW1101/index.html">Hygon BW1101</a><a href="../MetaX-C550/index.html">MetaX C550</a><a href="../MTT-S5000/index.html">MTT S5000</a><span aria-current="page">PPU-ZW810E</span></nav></details><a class="compare-link" href="../compare/index.html">七卡横向对比</a></div></div><section class="panel" id="view-m1" aria-labelledby="device-title" data-c="ppu"><div class="phead"><span class="pkicker">阿里平头哥 · Beethoven</span><h1 id="device-title">PPU-ZW810E</h1><p class="plede">PPU 没有框图式的架构文档与 ISA 手册，SM 内部结构由微基准推断，再与 asight 给出的单元层级和常量互相印证。</p></div><div class="legend"><span class="legend-l">数据标注</span><span class="tag t-m">实测</span><span class="tag t-q">查询</span><span class="tag t-a">架构</span><span class="tag t-s">SDK</span><span class="tag t-i">推断</span></div><div class="stats"><div class="stat"><span class="stat-k">计算单元</span><span class="stat-n"><span class="stat-v">64</span><span class="stat-u">SM</span></span></div><div class="stat"><span class="stat-k">BF16 矩阵</span><span class="stat-n"><span class="stat-v">139</span><span class="stat-u">TFLOPS</span></span></div><div class="stat"><span class="stat-k">INT8 矩阵</span><span class="stat-n"><span class="stat-v">278</span><span class="stat-u">TOPS</span></span></div><div class="stat"><span class="stat-k">FP32 向量</span><span class="stat-n"><span class="stat-v">27.7</span><span class="stat-u">TFLOPS</span></span></div><div class="stat"><span class="stat-k">copy 带宽</span><span class="stat-n"><span class="stat-v">2.07</span><span class="stat-u">TB/s</span></span></div><div class="stat"><span class="stat-k">显存</span><span class="stat-n"><span class="stat-v">97,920</span><span class="stat-u">MiB · HBM</span></span></div><div class="stat"><span class="stat-k">末级缓存</span><span class="stat-n"><span class="stat-v">64</span><span class="stat-u">MB（LLC）</span></span></div><div class="stat"><span class="stat-k">功耗</span><span class="stat-n"><span class="stat-v">400</span><span class="stat-u">W</span></span></div></div><nav class="jump"><a href="#m1-chip">芯片结构</a><a href="#m1-sm">SM 内部</a><a href="#m1-limits">资源上限</a><a href="#m1-memory">存储层次</a><a href="#m1-compute">算力</a><a href="#m1-params">完整参数</a></nav><section class="sec" id="m1-chip"><h3 class="sub-h">芯片结构</h3><figure class="fig" data-fit="1" aria-label="PPU-ZW810E 芯片结构：64 个 SM 的分布与片外连接"><figcaption class="fig-cap"><span class="fig-cap-t">64 个 SM 的分布与片外连接</span><span class="fig-cap-n">Beethoven 架构 · 计算能力 8.0 · SM 最高 1700 MHz · 功耗上限 400 W · 显存 HBM（Samsung）97,920 MiB</span></figcaption><div class="fig-plate" style="--fw:1100"><svg class="fig-svg" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 48 1100 796" font-family="Noto Sans SC, sans-serif">
+<nav aria-label="选择设备"><a href="../Ascend-910B/index.html">Ascend 910B</a><a href="../Ascend-910C/index.html">Ascend 910C</a><a href="../H20-3e/index.html">H20-3e</a><a href="../Hygon-BW1000/index.html">Hygon BW1000</a><a href="../Hygon-BW1101/index.html">Hygon BW1101</a><a href="../MetaX-C550/index.html">MetaX C550</a><a href="../MTT-S5000/index.html">MTT S5000</a><span aria-current="page">PPU-ZW810E</span></nav></details><a class="compare-link" href="../compare/index.html">横向对比</a></div></div><section class="panel" id="view-m1" aria-labelledby="device-title" data-c="ppu"><div class="phead"><span class="pkicker">阿里平头哥 · Beethoven</span><h1 id="device-title">PPU-ZW810E</h1><p class="plede">PPU 没有框图式的架构文档与 ISA 手册，SM 内部结构由微基准推断，再与 asight 给出的单元层级和常量互相印证。</p></div><div class="legend"><span class="legend-l">数据标注</span><span class="tag t-m">实测</span><span class="tag t-q">查询</span><span class="tag t-a">架构</span><span class="tag t-s">SDK</span><span class="tag t-i">推断</span></div><div class="stats"><div class="stat"><span class="stat-k">计算单元</span><span class="stat-n"><span class="stat-v">64</span><span class="stat-u">SM</span></span></div><div class="stat"><span class="stat-k">BF16 矩阵</span><span class="stat-n"><span class="stat-v">139</span><span class="stat-u">TFLOPS</span></span></div><div class="stat"><span class="stat-k">INT8 矩阵</span><span class="stat-n"><span class="stat-v">278</span><span class="stat-u">TOPS</span></span></div><div class="stat"><span class="stat-k">FP32 向量</span><span class="stat-n"><span class="stat-v">27.7</span><span class="stat-u">TFLOPS</span></span></div><div class="stat"><span class="stat-k">copy 带宽</span><span class="stat-n"><span class="stat-v">2.07</span><span class="stat-u">TB/s</span></span></div><div class="stat"><span class="stat-k">显存</span><span class="stat-n"><span class="stat-v">97,920</span><span class="stat-u">MiB · HBM</span></span></div><div class="stat"><span class="stat-k">末级缓存</span><span class="stat-n"><span class="stat-v">64</span><span class="stat-u">MB（LLC）</span></span></div><div class="stat"><span class="stat-k">功耗</span><span class="stat-n"><span class="stat-v">400</span><span class="stat-u">W</span></span></div></div><nav class="jump"><a href="#m1-chip">芯片结构</a><a href="#m1-sm">SM 内部</a><a href="#tensor">张量单元</a><a href="#m1-limits">资源上限</a><a href="#m1-memory">存储层次</a><a href="#m1-compute">算力</a><a href="#m1-params">完整参数</a></nav><section class="sec" id="m1-chip"><h3 class="sub-h">芯片结构</h3><figure class="fig" data-fit="1" aria-label="PPU-ZW810E 芯片结构：64 个 SM 的分布与片外连接"><figcaption class="fig-cap"><span class="fig-cap-t">64 个 SM 的分布与片外连接</span><span class="fig-cap-n">Beethoven 架构 · 计算能力 8.0 · SM 最高 1700 MHz · 功耗上限 400 W · 显存 HBM（Samsung）97,920 MiB</span></figcaption><div class="fig-plate" style="--fw:1100"><svg class="fig-svg" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 48 1100 796" font-family="Noto Sans SC, sans-serif">
 <rect x="120.0" y="132.0" width="860.0" height="510.0" rx="16" fill="var(--kC)" stroke="var(--kb)" stroke-width="1.4"/>
 <polyline points="384.0,87.0 436.0,87.0" fill="none" stroke="var(--kf)" stroke-width="2.2"/>
 <polyline points="564.0,87.0 616.0,87.0" fill="none" stroke="var(--kf)" stroke-width="2.2"/>
@@ -487,6 +492,48 @@
 <polyline points="556.0,675.0 556.0,701.0" fill="none" stroke="var(--kf)" stroke-width="2" marker-end="url(#ppu-sm-aheb6834)"/>
 <polyline points="663.0,793.0 672.0,793.0 672.0,642.0 663.0,642.0" fill="none" stroke="var(--kf)" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#ppu-sm-aheb6834)"/>
 </svg></div><div class="fig-foot"><button type="button" class="fig-btn" aria-pressed="false">1:1</button></div></figure></section>
+<section class="sec tensor-chapter" id="tensor" aria-labelledby="tensor-title">
+<h3 class="sub-h" id="tensor-title">张量单元</h3>
+<p class="tensor-intro">64 个 SM 中有 20 个能执行 MMA。每个 warp 独立发出 v.mma，AIU 负责把张量块送入共享内存。</p>
+<div class="tensor-box" data-tensor-switch>
+<fieldset class="tensor-picker" aria-label="张量单元视图" hidden>
+  <label><input type="radio" name="tensor-view" value="flow" checked><span>数据路径</span></label>
+  <label><input type="radio" name="tensor-view" value="isa"><span>指令与精度</span></label>
+  <label><input type="radio" name="tensor-view" value="measurement"><span>吞吐与并发</span></label>
+</fieldset>
+<section class="tensor-pane" data-tensor-pane="flow" aria-label="数据路径">
+<div class="tensor-lane"><h4>v.mma · 1 个 warp</h4><ol class="tensor-flow"><li><small>操作数</small>AIU → 共享内存 → tsm.ld.swzl → 寄存器 A / B</li><li><small>矩阵运算</small>MMA‑SM · v.mma</li><li><small>累加与结果</small>寄存器 C / D</li></ol></div>
+</section>
+<section class="tensor-pane" data-tensor-pane="isa" aria-label="指令与精度">
+<div class="tensor-scroll" role="region" aria-label="指令与精度" tabindex="0">
+<table class="tensor-table" aria-label="指令与精度">
+  <thead><tr><th scope="col">指令</th><th scope="col">协作单位</th><th scope="col">输入与形状 M×N×K</th><th scope="col">累加</th></tr></thead>
+  <tbody>
+<tr><th scope="row">v.mma</th><td>1 warp</td><td>BF16 / FP16 · m16n16k16；TF32 · m16n16k8；INT8</td><td>FP16 路径已测 FP32 累加</td></tr>
+  </tbody>
+</table>
+</div><p>既有记录未发现原生 FP8 MMA，FP8 回退路径需按编译结果核对。</p>
+</section>
+<section class="tensor-pane" data-tensor-pane="measurement" aria-label="吞吐与并发">
+<div class="tensor-scroll" role="region" aria-label="矩阵吞吐" tabindex="0">
+<table class="tensor-table" aria-label="矩阵吞吐">
+  <thead><tr><th scope="col">输入</th><th scope="col">原生指令微基准</th><th scope="col">库 GEMM / 框架算子</th><th scope="col">Triton GEMM</th></tr></thead>
+  <tbody>
+<tr><th scope="row">BF16</th><td><strong>139 TFLOPS</strong><small>20 个 MMA‑SM</small></td><td><strong>135 TFLOPS</strong><small>acBLAS · 8192³</small></td><td><strong>94 / 118 TFLOPS</strong><small>AIU / cp.async · 8192³</small></td></tr>
+<tr><th scope="row">FP16</th><td><strong>139 TFLOPS</strong><small>20 个 MMA‑SM</small></td><td><strong>135 TFLOPS</strong><small>acBLAS · 8192³</small></td><td>—</td></tr>
+<tr><th scope="row">INT8</th><td><strong>278 TOPS</strong><small>20 个 MMA‑SM</small></td><td><strong>269 TOPS</strong><small>torch._int_mm</small></td><td>—</td></tr>
+  </tbody>
+</table>
+</div><p>既有测试的矩阵负载频率为 1,686–1,699 MHz。BF16 和 INT8 在一个 CTA 有 16 个 warp 时达到峰值，FP16（FP32 累加）和 TF32 在 8 个 warp 时达到各自峰值。</p><p>— 表示该栏暂无可列记录。</p>
+</section>
+</div>
+<details class="tensor-notes">
+<summary>测量口径与来源</summary>
+<p>指令微基准按表中驻留位置或执行规模计量。库或框架算子与 Triton GEMM 的数值按各自输入形状、布局和计量范围记录。</p>
+
+<p><a href="#m1-compute">原算力与测试口径</a> · <a href="#m1-params">相关实验记录</a></p>
+</details>
+</section>
 <section class="sec" id="m1-limits"><h3 class="sub-h">执行资源上限与占用率</h3><figure class="fig" data-fit="1" aria-label="执行资源上限与占用率速算"><figcaption class="fig-cap"><span class="fig-cap-n">上限为设备查询，并用实测驻留 CTA 数核对；占用率曲线按设备参数计算，num_warps 表为实测</span></figcaption><div class="fig-plate" style="--fw:1100"><svg class="fig-svg" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 54 1100 678" font-family="Noto Sans SC, sans-serif">
 <rect x="20.0" y="76.0" width="480.0" height="108.0" rx="6" fill="var(--ks)" stroke="var(--kv)" stroke-width="1.2"/>
 <rect x="20.0" y="76.0" width="4.0" height="108.0" rx="0" fill="var(--kd)" stroke="none" stroke-width="1.2"/>

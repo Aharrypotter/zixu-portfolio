@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="TsingMicro TX8110 架构预览。了解单卡与单芯的关系、Tile 和 SPM 数据路径，以及单芯矩阵吞吐。">
+<title>TsingMicro TX8110 · 硬件架构 · zixu</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../source.css?v=20261125-2">
+<link rel="stylesheet" href="../hardware.css?v=20261125-12">
+<link rel="stylesheet" href="../tensor.css?v=1">
+<link rel="stylesheet" href="./tx8110.css?v=1">
+<script defer src="../hardware.js?v=20261125-4"></script>
+<script defer src="../tensor.js?v=1"></script>
+
+<link rel="stylesheet" href="../../assets/section-rail.css?v=3">
+<script defer src="../../assets/section-rail.js?v=3"></script>
+</head>
+<body>
+<a class="skip-link" href="#hardware-main">跳至正文</a>
+<header class="portfolio-nav">
+  <a class="portfolio-brand" href="../../index.html">zixu <span>/ SYSTEMS ENGINEER</span></a>
+  <nav aria-label="个人网站导航">
+    <a href="../../work/index.html">项目成果</a>
+    <a href="../../writing/index.html">技术文章</a>
+    <a href="../index.html">硬件架构</a>
+    <a href="../../index.html#about">关于</a>
+    <a href="../../index.html#contact">联系</a>
+  </nav>
+  <button type="button" class="theme" id="theme" aria-label="切换为深色主题">LIGHT</button>
+</header>
+<main class="wrap" id="hardware-main">
+  <div class="reader-nav">
+    <nav class="crumbs" aria-label="当前位置">
+      <a href="../index.html">硬件架构</a><span aria-current="page">TX8110</span>
+    </nav>
+    <a href="../compare/index.html#cmp-tensor">横向对比</a>
+  </div>
+  <section class="panel" aria-labelledby="device-title">
+    <header class="phead">
+      <span class="pkicker">清微智能 · 即将支持</span>
+      <h1 id="device-title">TsingMicro TX8110</h1>
+      <p class="plede">以 TX8110-256-00 为例，从整卡的四个逻辑设备，到单芯的 Tile、SPM 与 GEMM 引擎。</p>
+    </header>
+    <nav class="jump" aria-label="本页目录">
+      <a href="#chip">芯片结构</a><a href="#tile">Tile 与调度</a><a href="#tensor">张量单元</a><a href="#memory">存储与互连</a><a href="#measurement">测量计划</a>
+    </nav>
+    <section class="sec tensor-chapter" id="chip" aria-labelledby="chip-title">
+      <h3 class="sub-h" id="chip-title">芯片结构</h3>
+      <p class="tensor-intro">参考卡包含四个芯片。系统分别枚举四个 PCIe 逻辑设备，每个设备有自己的 DDR，矩阵吞吐按单芯记录。</p>
+      <figure class="tensor-box tensor-pane tx-board" aria-labelledby="tx-board-title">
+        <figcaption class="tx-board-header" id="tx-board-title">
+          <strong>TX8110-256-00</strong>
+          <span>整卡 4 芯 · DDR 合计 256 GiB</span>
+        </figcaption>
+        <div class="tx-board-host"><strong>主机</strong><span>每芯各一条 PCIe Gen4 ×8 链路</span></div>
+        <ol class="tx-board-grid" aria-label="四个独立的芯片与 DDR">
+          <li><strong>芯片 1</strong><span>16 个 Tile</span><small>本地 DDR 64 GiB</small></li>
+          <li><strong>芯片 2</strong><span>16 个 Tile</span><small>本地 DDR 64 GiB</small></li>
+          <li><strong>芯片 3</strong><span>16 个 Tile</span><small>本地 DDR 64 GiB</small></li>
+          <li><strong>芯片 4</strong><span>16 个 Tile</span><small>本地 DDR 64 GiB</small></li>
+        </ol>
+        <p class="note">图中编号用于说明逻辑关系。单芯容量按参考记录的 68,719,476,736 字节换算，四芯容量为设备容量之和。</p>
+      </figure>
+    </section>
+    <section class="sec tensor-chapter" id="tile" aria-labelledby="tile-title">
+      <h3 class="sub-h" id="tile-title">Tile 与调度</h3>
+      <p class="tensor-intro">一个 Tile 将标量、向量、矩阵计算和显式搬运组织在同一块 SPM 周围。参考记录给出每 Tile 3,014,656 字节 SPM，即 2.875 MiB。</p>
+      <dl class="hygon-open">
+        <div><dt>标量核</dt><dd>RISC‑V 标量核负责地址计算和指令发射。</dd></div>
+        <div><dt>向量单元</dt><dd>16 lane，执行逐元素计算、归约与类型转换。</dd></div>
+        <div><dt>GEMM 引擎</dt><dd>每 Tile 一个，直接读取 SPM 中的矩阵分块，部分和存回 SPM。</dd></div>
+        <div><dt>DMA</dt><dd>以块为单位在本地 DDR 与 SPM 之间搬运。计算和搬运通过同步衔接。</dd></div>
+      </dl>
+      <details class="tensor-notes">
+        <summary>查看 program 调度测点</summary>
+        <p>在参考页的固定自旋负载测试中，一批 16 个 program 可占满 16 个 Tile，第 17 个 program 开始进入下一批。</p>
+        <div class="tensor-scroll" role="region" aria-label="单芯 program 调度测点" tabindex="0">
+          <table class="tensor-table" aria-label="单芯 program 调度测点">
+            <thead><tr><th scope="col">program 数</th><th scope="col">16</th><th scope="col">17</th><th scope="col">32</th><th scope="col">48</th><th scope="col">64</th></tr></thead>
+            <tbody><tr><th scope="row">墙钟时间</th><td>0.88 ms</td><td>1.56 ms</td><td>1.57 ms</td><td>2.30 ms</td><td>3.01 ms</td></tr></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+    <section class="sec tensor-chapter" id="tensor" aria-labelledby="tensor-title">
+      <h3 class="sub-h" id="tensor-title">张量单元</h3>
+      <p class="tensor-intro">参考记录中，Triton 的 <code>tl.dot</code> 生成 <code>tx.gemm</code>。矩阵输入分块与累加结果都驻留在 SPM，打开 <code>psum</code> 后可以继续累加。</p>
+      <div class="tensor-box" data-tensor-switch>
+        <fieldset class="tensor-picker" aria-label="张量单元视图" hidden>
+          <label><input type="radio" name="tensor-view" value="flow" checked><span>数据路径</span></label>
+          <label><input type="radio" name="tensor-view" value="measurement"><span>吞吐与精度</span></label>
+        </fieldset>
+        <section class="tensor-pane" data-tensor-pane="flow" aria-label="Tile 内的矩阵计算">
+          <h4>从本地 DDR 到矩阵引擎</h4>
+          <ol class="tensor-flow">
+            <li><small>操作数</small>DDR → Rdma → SPM 中的 A / B 分块</li>
+            <li><small>矩阵运算</small>Tile 内的 GEMM 引擎 · <code>tx.gemm</code></li>
+            <li><small>累加与结果</small>SPM 内 <code>psum</code> 与输出同址，Wdma 搬回 DDR</li>
+          </ol>
+        </section>
+        <section class="tensor-pane" data-tensor-pane="measurement" aria-label="单芯矩阵计算">
+          <h4>单芯矩阵吞吐</h4>
+          <div class="tensor-scroll" role="region" aria-label="TX8110 单芯矩阵吞吐" tabindex="0">
+            <table class="tensor-table">
+              <thead><tr><th scope="col">输入</th><th scope="col">SPM 常驻微基准</th><th scope="col">框架 / 库 GEMM<small>8192³</small></th><th scope="col">Triton GEMM<small>4096³</small></th></tr></thead>
+              <tbody>
+                <tr><th scope="row">BF16</th><td><strong>55.4 TFLOPS</strong></td><td>3.4 TFLOPS</td><td>22.3 TFLOPS<small>512×512×512 分块</small></td></tr>
+                <tr><th scope="row">FP16</th><td><strong>55.5 TFLOPS</strong></td><td>2.7 TFLOPS</td><td>—</td></tr>
+                <tr><th scope="row">FP32<small>按 TF32 精度计算</small></th><td><strong>34.2 TFLOPS</strong></td><td>1.6 TFLOPS</td><td>—</td></tr>
+                <tr><th scope="row">INT8</th><td><strong>180.2 TOPS</strong><small>INT32 累加</small></td><td>2.4 TOPS</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>第一列吞吐来自操作数和累加值常驻 SPM 的循环。另两列是完整矩阵乘，采用不同形状和实现。BF16 与 FP16 路径使用 FP32 累加。</p>
+        </section>
+      </div>
+      <details class="tensor-notes">
+        <summary>测试边界与待复核项</summary>
+        <p>参考页另有 BF16 并发扫描记录，16 个 program 测到 57.1 TFLOPS。上表的 55.4 TFLOPS 沿用 SPM 常驻微基准汇总口径。</p>
+        <p>FP8 路径记录约 0.1 TFLOPS，所生成的指令和累加类型仍待核对。表中 — 表示暂无该口径的数据。</p>
+      </details>
+    </section>
+    <section class="sec tensor-chapter" id="memory" aria-labelledby="memory-title">
+      <h3 class="sub-h" id="memory-title">存储与互连</h3>
+      <p class="tensor-intro">SPM 由软件显式管理。参考页对普通 load 的测量反映了测试路径下的访存行为，缓存结构仍待本站核对。</p>
+      <div class="tensor-box tensor-pane">
+        <div class="tensor-scroll" role="region" aria-label="参考页存储与传输测点" tabindex="0">
+          <table class="tensor-table">
+            <thead><tr><th scope="col">路径</th><th scope="col">读数</th><th scope="col">测量口径</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">片上 SPM</th><td>2.875 MiB / Tile</td><td>每芯 16 个 Tile，合计 46 MiB</td></tr>
+              <tr><th scope="row">本地 DDR</th><td>64 GiB / 芯</td><td>参考环境报告可分配约 56 GB，沿用其标注单位</td></tr>
+              <tr><th scope="row">DDR 标量依赖读</th><td>501–519 ns</td><td>4 KB 至 64 MB 区间扫描</td></tr>
+              <tr><th scope="row">DDR 只读</th><td>114.9 GB/s</td><td>单芯、连续只读</td></tr>
+              <tr><th scope="row">DDR 拷贝</th><td>131.3 GB/s</td><td>框架拷贝，读、写各 1 GB，沿用参考页带宽口径</td></tr>
+              <tr><th scope="row">主机 ⇄ 芯片</th><td>12.7 / 14.8 GB/s</td><td>主机到芯片 / 芯片到主机，页锁定 64 MB 缓冲</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>参考环境中的跨芯张量拷贝中止，芯间带宽暂缺。</p>
+      </div>
+    </section>
+    <section class="sec tensor-chapter" id="measurement" aria-labelledby="measurement-title">
+      <h3 class="sub-h" id="measurement-title">测量计划</h3>
+      <p class="tensor-intro">本站复测优先核对单芯的设备属性、BF16 的三种计算口径，以及主机和设备之间的传输。</p>
+      <dl class="hygon-open">
+        <div><dt>设备与拓扑</dt><dd>核对设备标识、每芯 Tile 数、显存和 SPM 容量，明确单 Tile、单芯和整卡的统计范围。</dd></div>
+        <div><dt>指令与正确性</dt><dd>检查 <code>tl.dot</code> 的编译产物，记录各精度的实际指令、累加类型、矩阵形状与数值误差。</dd></div>
+        <div><dt>矩阵吞吐</dt><dd>分别测量 SPM 常驻微基准、库 GEMM 和 Triton GEMM，记录频率、输入布局与重复测量范围。</dd></div>
+      </dl>
+      <details class="tensor-notes">
+        <summary>资料来源</summary>
+        <p>芯片结构、编译路径和性能表依据 linspace 的 TX8110 记录。厂商资料用于辨识 TX81 产品系列，FlagOS 文档提供 TX8110 运行环境。</p>
+        <p><a href="https://page.linspace.xyz/hardware">linspace TX8110 记录</a> · <a href="https://www.tsingmicro.com/resources/doc/2064603004434509825?cate=%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C">清微智能 TX81 产品资料</a> · <a href="https://flagos-ai.github.io/release-info/zh-cn/runtime/tsingmicro-tsm5.6.3/">FlagOS TX8110 运行时资料</a></p>
+      </details>
+    </section>
+  </section>
+</main>
+<footer class="hardware-footer wrap"><span>© 2026 ZIXU WANG / HARDWARE REFERENCE</span><a href="#hardware-main">回到正文 ↑</a></footer>
+</body>
+</html>

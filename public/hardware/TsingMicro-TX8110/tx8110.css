@@ -1,0 +1,98 @@
+.tx-board {
+  margin: 0;
+}
+
+.tx-board-header,
+.tx-board-host {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+}
+
+.tx-board-header {
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tx-board-header span,
+.tx-board-host span,
+.tx-board-grid small {
+  color: var(--fg2);
+  font-size: .82rem;
+}
+
+.tx-board-host {
+  position: relative;
+  justify-content: center;
+  margin: 16px auto 24px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  background: var(--card2);
+}
+
+.tx-board-host::after {
+  position: absolute;
+  inset: 100% auto auto 50%;
+  width: 1px;
+  height: 25px;
+  background: var(--accent);
+  content: "";
+}
+
+.tx-board-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--accent);
+  list-style: none;
+}
+
+.tx-board-grid li {
+  position: relative;
+  display: grid;
+  gap: 3px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  background: var(--card2);
+  text-align: center;
+}
+
+.tx-board-grid li::before {
+  position: absolute;
+  inset: -13px auto auto 50%;
+  width: 1px;
+  height: 12px;
+  background: var(--accent);
+  content: "";
+}
+
+@media (max-width: 600px) {
+  .tx-board-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .tx-board-grid::before {
+    position: absolute;
+    inset: 0 auto 0 50%;
+    width: 1px;
+    background: var(--accent);
+    content: "";
+  }
+
+  .tx-board-grid li::before {
+    inset: 50% auto auto 100%;
+    width: 6px;
+    height: 1px;
+  }
+
+  .tx-board-grid li:nth-child(even)::before {
+    inset: 50% 100% auto auto;
+  }
+}

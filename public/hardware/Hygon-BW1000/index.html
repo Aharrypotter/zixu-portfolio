@@ -7,7 +7,12 @@
 <link rel="stylesheet" href="../source.css?v=20261125-2">
 <link rel="stylesheet" href="../hardware.css?v=20261125-12">
 <link rel="stylesheet" href="./measurements.css?v=20261204-3">
-<script defer src="../hardware.js?v=20261125-4"></script></head>
+<script defer src="../hardware.js?v=20261125-4"></script><link rel="stylesheet" href="../tensor.css?v=1">
+<script defer src="../tensor.js?v=1"></script>
+
+<link rel="stylesheet" href="../../assets/section-rail.css?v=3">
+<script defer src="../../assets/section-rail.js?v=3"></script>
+</head>
 <body><a class="skip-link" href="#hardware-main">跳至正文</a>
 <header class="portfolio-nav"><a class="portfolio-brand" href="../../index.html">zixu <span>/ SYSTEMS ENGINEER</span></a>
 <nav aria-label="个人网站导航"><a href="../../work/index.html">项目成果</a><a href="../../writing/index.html">技术文章</a><a href="../index.html">硬件架构</a><a href="../../index.html#about">关于</a><a href="../../index.html#contact">联系</a></nav>
@@ -15,7 +20,7 @@
 <main class="wrap" id="hardware-main"><div class="reader-nav">
 <nav class="crumbs" aria-label="当前位置"><a href="../index.html">硬件架构</a><span><a href="../Hygon/index.html">海光</a></span><span aria-current="page">Hygon BW1000</span></nav>
 <div class="reader-actions"><nav class="model-switch" aria-label="海光型号"><a href="../Hygon-BW1101/index.html">BW1101</a><span aria-current="page">BW1000</span><a href="../Hygon/compare.html">型号对比</a></nav><details class="device-switch"><summary>切换设备</summary>
-<nav aria-label="选择设备"><a href="../Ascend-910B/index.html">Ascend 910B</a><a href="../Ascend-910C/index.html">Ascend 910C</a><a href="../H20-3e/index.html">H20-3e</a><span aria-current="page">Hygon BW1000</span><a href="../Hygon-BW1101/index.html">Hygon BW1101</a><a href="../MetaX-C550/index.html">MetaX C550</a><a href="../MTT-S5000/index.html">MTT S5000</a><a href="../PPU-ZW810E/index.html">PPU-ZW810E</a></nav></details><a class="compare-link" href="../compare/index.html">七卡横向对比</a></div></div><section class="panel bw1000-page" id="view-m4" aria-labelledby="device-title" data-c="hygon"><div class="phead"><span class="pkicker">海光 · gfx936</span><h1 id="device-title">Hygon BW1000</h1><p class="plede">从 8 组共 80 个 CU 出发，查看 gfx936 的执行单元、HBM 存储、卡间互连，以及矩阵与向量算力。</p></div><div class="legend"><span class="legend-l">数据标注</span><span class="tag t-m">实测</span><span class="tag t-q">查询</span><span class="tag t-a">架构</span><span class="tag t-s">SDK</span><span class="tag t-i">推断</span></div><div class="stats"><div class="stat"><span class="stat-k">计算单元</span><span class="stat-n"><span class="stat-v">80</span><span class="stat-u">CU</span></span></div><div class="stat"><span class="stat-k">BF16 矩阵峰值</span><span class="stat-n"><span class="stat-v">437</span><span class="stat-u">TFLOPS</span></span></div><div class="stat"><span class="stat-k">INT8 矩阵峰值</span><span class="stat-n"><span class="stat-v">873</span><span class="stat-u">TOPS</span></span></div><div class="stat"><span class="stat-k">FP32 向量峰值</span><span class="stat-n"><span class="stat-v">14.8</span><span class="stat-u">TFLOPS</span></span></div><div class="stat"><span class="stat-k">显存拷贝带宽</span><span class="stat-n"><span class="stat-v">1.36</span><span class="stat-u">TB/s</span></span></div><div class="stat"><span class="stat-k">显存</span><span class="stat-n"><span class="stat-v">65,520</span><span class="stat-u">MiB · HBM</span></span></div><div class="stat"><span class="stat-k">末级缓存</span><span class="stat-n"><span class="stat-v">8</span><span class="stat-u">MiB</span></span></div><div class="stat"><span class="stat-k">功耗上限</span><span class="stat-n"><span class="stat-v">1000</span><span class="stat-u">W</span></span></div></div><nav class="jump" aria-label="本页目录"><a href="#m4-chip">芯片结构</a><a href="#m4-cu">CU 内部</a><a href="#m4-limits">资源上限</a><a href="#m4-memory">存储层次</a><a href="#m4-compute">算力</a><a href="#m4-params">完整参数</a></nav>
+<nav aria-label="选择设备"><a href="../Ascend-910B/index.html">Ascend 910B</a><a href="../Ascend-910C/index.html">Ascend 910C</a><a href="../H20-3e/index.html">H20-3e</a><span aria-current="page">Hygon BW1000</span><a href="../Hygon-BW1101/index.html">Hygon BW1101</a><a href="../MetaX-C550/index.html">MetaX C550</a><a href="../MTT-S5000/index.html">MTT S5000</a><a href="../PPU-ZW810E/index.html">PPU-ZW810E</a></nav></details><a class="compare-link" href="../compare/index.html">横向对比</a></div></div><section class="panel bw1000-page" id="view-m4" aria-labelledby="device-title" data-c="hygon"><div class="phead"><span class="pkicker">海光 · gfx936</span><h1 id="device-title">Hygon BW1000</h1><p class="plede">从 8 组共 80 个 CU 出发，查看 gfx936 的执行单元、HBM 存储、卡间互连，以及矩阵与向量算力。</p></div><div class="legend"><span class="legend-l">数据标注</span><span class="tag t-m">实测</span><span class="tag t-q">查询</span><span class="tag t-a">架构</span><span class="tag t-s">SDK</span><span class="tag t-i">推断</span></div><div class="stats"><div class="stat"><span class="stat-k">计算单元</span><span class="stat-n"><span class="stat-v">80</span><span class="stat-u">CU</span></span></div><div class="stat"><span class="stat-k">BF16 矩阵峰值</span><span class="stat-n"><span class="stat-v">437</span><span class="stat-u">TFLOPS</span></span></div><div class="stat"><span class="stat-k">INT8 矩阵峰值</span><span class="stat-n"><span class="stat-v">873</span><span class="stat-u">TOPS</span></span></div><div class="stat"><span class="stat-k">FP32 向量峰值</span><span class="stat-n"><span class="stat-v">14.8</span><span class="stat-u">TFLOPS</span></span></div><div class="stat"><span class="stat-k">显存拷贝带宽</span><span class="stat-n"><span class="stat-v">1.36</span><span class="stat-u">TB/s</span></span></div><div class="stat"><span class="stat-k">显存</span><span class="stat-n"><span class="stat-v">65,520</span><span class="stat-u">MiB · HBM</span></span></div><div class="stat"><span class="stat-k">末级缓存</span><span class="stat-n"><span class="stat-v">8</span><span class="stat-u">MiB</span></span></div><div class="stat"><span class="stat-k">功耗上限</span><span class="stat-n"><span class="stat-v">1000</span><span class="stat-u">W</span></span></div></div><nav class="jump" aria-label="本页目录"><a href="#m4-chip">芯片结构</a><a href="#m4-cu">CU 内部</a><a href="#tensor">张量单元</a><a href="#m4-limits">资源上限</a><a href="#m4-memory">存储层次</a><a href="#m4-compute">算力</a><a href="#m4-params">完整参数</a></nav>
 <section class="sec" id="m4-chip"><h3 class="sub-h">芯片结构</h3>
 <figure class="fig" data-fit="1" aria-label="整卡逻辑拓扑">
 <figcaption class="fig-cap"><span class="fig-cap-t">整卡逻辑拓扑</span><span class="fig-cap-n">左侧从 SE、CU 读到共享 L2 与 HBM，右侧看本卡的 PCIe 和 HSW。XCC 为运行时枚举，HBM 堆栈为封装推断。</span></figcaption>
@@ -810,6 +815,49 @@
 <dt>描述符与软件流水</dt><dd>原测 <code>TensorDescriptor.load</code> 降为逐元素 <code>global_load</code>，带宽 0.02 TB/s，普通路径 0.80 TB/s。BF16 GEMM 8192³ 的 <code>num_stages=1/2/3</code> 分别为 164 / 122 / 102 TFLOP/s。</dd>
 </dl>
 </div>
+</details>
+</section>
+<section class="sec tensor-chapter" id="tensor" aria-labelledby="tensor-title">
+<h3 class="sub-h" id="tensor-title">张量单元</h3>
+<p class="tensor-intro">gfx936 的 v_mmac 由一个 wave64 协作执行。本站现有 Triton 记录用普通 ds_read 把操作数从 LDS 装入寄存器。</p>
+<div class="tensor-box" data-tensor-switch>
+<fieldset class="tensor-picker" aria-label="张量单元视图" hidden>
+  <label><input type="radio" name="tensor-view" value="flow" checked><span>数据路径</span></label>
+  <label><input type="radio" name="tensor-view" value="isa"><span>指令与精度</span></label>
+  <label><input type="radio" name="tensor-view" value="measurement"><span>吞吐与并发</span></label>
+</fieldset>
+<section class="tensor-pane" data-tensor-pane="flow" aria-label="数据路径">
+<div class="tensor-lane"><h4>v_mmac · 1 个 wave64</h4><ol class="tensor-flow"><li><small>操作数</small>全局内存 → LDS → ds_read → VGPR A / B</li><li><small>矩阵运算</small>CU · v_mmac</li><li><small>累加与结果</small>VGPR 累加片段</li></ol></div>
+</section>
+<section class="tensor-pane" data-tensor-pane="isa" aria-label="指令与精度">
+<div class="tensor-scroll" role="region" aria-label="指令与精度" tabindex="0">
+<table class="tensor-table" aria-label="指令与精度">
+  <thead><tr><th scope="col">指令</th><th scope="col">协作单位</th><th scope="col">输入与形状 M×N×K</th><th scope="col">累加</th></tr></thead>
+  <tbody>
+<tr><th scope="row">v_mmac</th><td>64 线程</td><td>BF16 / FP16 示例 · 16×16×16；也有 TF32、FP32、FP64、INT8、INT4 测点</td><td>累加片段位于 VGPR，类型随指令变体</td></tr>
+  </tbody>
+</table>
+</div><p>gfx936 的记录显示汇编器拒绝 v_mmac 的 fp8 / bf8 变体，本站尚未验证硬件 FP8 路径。</p>
+</section>
+<section class="tensor-pane" data-tensor-pane="measurement" aria-label="吞吐与并发">
+<div class="tensor-scroll" role="region" aria-label="矩阵吞吐" tabindex="0">
+<table class="tensor-table" aria-label="矩阵吞吐">
+  <thead><tr><th scope="col">输入</th><th scope="col">原生指令微基准</th><th scope="col">库 GEMM / 框架算子</th><th scope="col">Triton GEMM</th></tr></thead>
+  <tbody>
+<tr><th scope="row">BF16</th><td><strong>437 / 482.67 TFLOPS</strong><small>80 CU · 两种指令探针</small></td><td><strong>303 TFLOPS</strong><small>库 GEMM · 8192³</small></td><td><strong>最高 164 TFLOPS</strong><small>Triton GEMM</small></td></tr>
+<tr><th scope="row">FP16</th><td><strong>437 TFLOPS</strong><small>80 CU · 原测点</small></td><td><strong>302 TFLOPS</strong><small>库 GEMM · 8192³</small></td><td>—</td></tr>
+<tr><th scope="row">INT8</th><td><strong>873 TOPS</strong><small>80 CU · 原测点</small></td><td><strong>704 TOPS</strong><small>torch._int_mm · B 行主序</small></td><td><strong>212 TOPS</strong><small>Triton GEMM</small></td></tr>
+<tr><th scope="row">FP32</th><td><strong>59.6 TFLOPS</strong><small>80 CU · 原测点</small></td><td><strong>55.2 TFLOPS</strong><small>库 GEMM · 8192³</small></td><td>—</td></tr>
+  </tbody>
+</table>
+</div><p>指令表保留 80 CU 下不同探针的 BF16 437 与 482.67 TFLOPS。另列 1.5 GHz 模型推导值。</p><p>— 表示该栏暂无可列记录。</p>
+</section>
+</div>
+<details class="tensor-notes">
+<summary>测量口径与来源</summary>
+<p>指令微基准按表中驻留位置或执行规模计量。库或框架算子与 Triton GEMM 的数值按各自输入形状、布局和计量范围记录。</p>
+
+<p><a href="#m4-compute">原算力与测试口径</a> · <a href="#m4-instruction">相关实验记录</a> · <a href="../Hygon/compare.html#precision">海光型号对比</a></p>
 </details>
 </section>
 <section class="sec" id="m4-limits"><h3 class="sub-h">执行资源上限与占用率</h3>
